@@ -172,7 +172,9 @@ pub(crate) fn draw(ctx: &egui::Context, scene: &Scene<'_>, view_state: &mut View
             };
             (answer, (send, None))
         }
-        LibraryDialog::Removal { .. } | LibraryDialog::RemoveMissing { .. } => return,
+        LibraryDialog::Removal { .. }
+        | LibraryDialog::RemoveMissing { .. }
+        | LibraryDialog::CategoryKind { .. } => return,
     };
     match answer {
         Some(Answer::Cancel) => view_state.library.dialog = None,

@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Aus der Bibliothek entfernen? Verwendete Titel bleiben erhalten; keine Datei wird angetastet.
 library-remove-missing-confirm = Entfernen
 library-remove-missing-none = { $name } hat keine unbenutzten Titel mit fehlender Datei.
+library-kind-title = Art in { $kind } ändern
+library-kind-question = { $count ->
+    [one] { $count } Titel in „{ $name }“ hat eine andere Art. Auch ihn in { $kind } ändern?
+   *[other] { $count } Titel in „{ $name }“ haben eine andere Art. Auch sie in { $kind } ändern?
+}
+library-kind-subcategories = Titel in den Unterkategorien behalten ihre Art.
+library-kind-tracks-too = Auch die Titel ändern
+library-kind-category-only = Nur die Kategorie
 library-remove-title = { $count ->
     [one] { $count } Titel aus der Bibliothek entfernen?
    *[other] { $count } Titel aus der Bibliothek entfernen?

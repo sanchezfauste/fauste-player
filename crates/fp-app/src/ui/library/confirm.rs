@@ -6,8 +6,8 @@
 
 use egui::{RichText, vec2};
 use fp_model::{
-    CategoryId, Command, Library, ModelError, RemovalImpact, TrackId, category_deletion,
-    missing_tracks, removal_impact,
+    CategoryId, Command, Library, ModelError, RemovalImpact, TrackId, TrackKind, category_deletion,
+    category_kind_changes, missing_tracks, removal_impact,
 };
 
 use super::super::app::{Scene, ViewState, error_text};
@@ -112,6 +112,86 @@ pub(crate) fn ask_remove_missing(
     view_state.library.dialog = Some(LibraryDialog::RemoveMissing { category, count });
 }
 
+/// Starts a change of `category`'s kind (LB13): the current kind changes
+/// nothing; with no track of another kind under it, it is sent at once;
+/// otherwise the question asks whether its tracks take it too.
+pub(crate) fn ask_category_kind(
+    scene: &Scene<'_>,
+    view_state: &mut ViewState,
+    category: CategoryId,
+    kind: TrackKind,
+) {
+    if scene
+        .state
+        .categories
+        .get(category)
+        .is_none_or(|c| c.kind == kind)
+    {
+        return;
+    }
+    let count = category_kind_changes(scene.state, category, kind);
+    if count == 0 {
+        scene.ctl.send(Command::SetCategoryKind {
+            category,
+            kind,
+            tracks: false,
+        });
+        return;
+    }
+    view_state.library.dialog = Some(LibraryDialog::CategoryKind {
+        category,
+        kind,
+        count,
+    });
+}
+
+/// Draws the kind question, if open, and sends the answer.
+fn draw_category_kind(ctx: &egui::Context, scene: &Scene<'_>, view_state: &mut ViewState) {
+    let Some(LibraryDialog::CategoryKind {
+        category,
+        kind,
+        count,
+    }) = view_state.library.dialog.clone()
+    else {
+        return;
+    };
+    let Some(name) = scene.state.categories.get(category).map(|c| c.name.clone()) else {
+        view_state.library.dialog = None;
+        return;
+    };
+    let t = scene.i18n;
+    let kind_name = t.tr(super::category_dialog::kind_key(kind));
+    let title = t.tr_args("library-kind-title", &[("kind", kind_name.clone().into())]);
+    let lines = vec![
+        t.tr_args(
+            "library-kind-question",
+            &[
+                ("count", count.into()),
+                ("name", name.into()),
+                ("kind", kind_name.into()),
+            ],
+        ),
+        t.tr("library-kind-subcategories"),
+    ];
+    let only = t.tr("library-kind-category-only");
+    let too = t.tr("library-kind-tracks-too");
+    let tracks = match ask_with(ctx, scene, title, lines, Some(&only), &too) {
+        Some(Answer::Confirm) => true,
+        Some(Answer::Other) => false,
+        Some(Answer::Cancel) => {
+            view_state.library.dialog = None;
+            return;
+        }
+        None => return,
+    };
+    view_state.library.dialog = None;
+    scene.ctl.send(Command::SetCategoryKind {
+        category,
+        kind,
+        tracks,
+    });
+}
+
 /// Draws the *Remove missing tracks…* question, if open. The model counts
 /// again when the command arrives, so tracks that became used or came back
 /// meanwhile are kept.
@@ -158,6 +238,7 @@ pub(crate) fn draw_confirmations(
     view_state: &mut ViewState,
 ) {
     draw_remove_missing(ctx, scene, view_state);
+    draw_category_kind(ctx, scene, view_state);
     if !matches!(
         view_state.library.dialog,
         Some(LibraryDialog::Removal { .. })
@@ -280,6 +361,28 @@ fn ask(
     lines: Vec<String>,
     confirm: &str,
 ) -> Option<bool> {
+    ask_with(ctx, scene, title, lines, None, confirm).map(|a| a == Answer::Confirm)
+}
+
+/// A button of `ask_with`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Answer {
+    Cancel,
+    /// The button between *Cancel* and the confirm one.
+    Other,
+    Confirm,
+}
+
+/// `ask` with an optional `other` button between *Cancel* and `confirm`.
+/// `None` keeps the question open.
+fn ask_with(
+    ctx: &egui::Context,
+    scene: &Scene<'_>,
+    title: String,
+    lines: Vec<String>,
+    other: Option<&str>,
+    confirm: &str,
+) -> Option<Answer> {
     let t = scene.i18n;
     let width = (ctx.content_rect().width() - 48.0).clamp(280.0, 420.0);
     let mut answer = None;
@@ -312,15 +415,20 @@ fn ask(
             ui.add_space(4.0);
             ui.horizontal(|ui| {
                 if button(ui, &t.tr("library-dialog-cancel"), None) {
-                    answer = Some(false);
+                    answer = Some(Answer::Cancel);
+                }
+                if let Some(other) = other
+                    && button(ui, other, None)
+                {
+                    answer = Some(Answer::Other);
                 }
                 if button(ui, confirm, Some(theme::ON_AIR_ROW)) {
-                    answer = Some(true);
+                    answer = Some(Answer::Confirm);
                 }
             });
         });
     if answer.is_none() && modal.should_close() {
-        answer = Some(false);
+        answer = Some(Answer::Cancel);
     }
     answer
 }

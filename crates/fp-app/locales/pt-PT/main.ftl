@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Remover da biblioteca? As faixas em uso são mantidas; nenhum ficheiro é tocado.
 library-remove-missing-confirm = Remover
 library-remove-missing-none = { $name } não tem faixas sem uso a que falte o ficheiro.
+library-kind-title = Mudar o tipo para { $kind }
+library-kind-question = { $count ->
+    [one] { $count } faixa de «{ $name }» tem outro tipo. Mudá-la também para { $kind }?
+   *[other] { $count } faixas de «{ $name }» têm outro tipo. Mudá-las também para { $kind }?
+}
+library-kind-subcategories = As faixas das suas subcategorias mantêm o seu tipo.
+library-kind-tracks-too = Mudar também as faixas
+library-kind-category-only = Só a categoria
 library-remove-title = { $count ->
     [one] Remover { $count } faixa da biblioteca?
    *[other] Remover { $count } faixas da biblioteca?

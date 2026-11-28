@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Voleu treure-les de la biblioteca? Les pistes en ús es conserven; no es toca cap fitxer.
 library-remove-missing-confirm = Treu
 library-remove-missing-none = { $name } no té pistes sense ús amb el fitxer absent.
+library-kind-title = Canvia el tipus a { $kind }
+library-kind-question = { $count ->
+    [one] { $count } pista de «{ $name }» té un altre tipus. Vols canviar-la també a { $kind }?
+   *[other] { $count } pistes de «{ $name }» tenen un altre tipus. Vols canviar-les també a { $kind }?
+}
+library-kind-subcategories = Les pistes de les seves subcategories conserven el seu tipus.
+library-kind-tracks-too = Canvia també les pistes
+library-kind-category-only = Només la categoria
 library-remove-title = { $count ->
     [one] Vols treure { $count } pista de la biblioteca?
    *[other] Vols treure { $count } pistes de la biblioteca?

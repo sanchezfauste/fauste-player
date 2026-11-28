@@ -102,7 +102,8 @@ pub use layout::{
     Panel, settle_layout,
 };
 pub use library_rules::{
-    OnAirHolds, RemovalImpact, category_deletion, missing_tracks, removal_impact,
+    OnAirHolds, RemovalImpact, category_deletion, category_kind_changes, missing_tracks,
+    removal_impact,
 };
 pub use library_view::{
     LibraryColumn, LibraryColumnWidth, LibrarySelection, LibrarySort, LibraryView,

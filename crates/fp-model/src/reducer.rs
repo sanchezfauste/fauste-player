@@ -515,13 +515,11 @@ fn apply_command(state: &mut AppState, command: Command) -> Result<Vec<EngineAct
                 .ok_or(ModelError::UnknownCategory(category))?
                 .color = color;
         }
-        Command::SetCategoryKind { category, kind } => {
-            state
-                .categories
-                .get_mut(category)
-                .ok_or(ModelError::UnknownCategory(category))?
-                .kind = kind;
-        }
+        Command::SetCategoryKind {
+            category,
+            kind,
+            tracks,
+        } => crate::library_rules::set_category_kind(state, category, kind, tracks)?,
         Command::SetWatchedFolder { category, folder } => {
             if state.categories.get(category).is_none() {
                 return Err(ModelError::UnknownCategory(category));

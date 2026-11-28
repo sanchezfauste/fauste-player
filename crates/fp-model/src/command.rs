@@ -328,10 +328,12 @@ pub enum Command {
         category: crate::ids::CategoryId,
         color: Option<crate::cartwall::CartColor>,
     },
-    /// Only the kind new tracks take; tracks already filed keep theirs.
+    /// LB13: the kind new tracks take; with `tracks`, the tracks filed
+    /// directly under it take it too (a subcategory's keep theirs).
     SetCategoryKind {
         category: crate::ids::CategoryId,
         kind: crate::track::TrackKind,
+        tracks: bool,
     },
     /// LB19: the folder `category` watches (`None`: none). Refused when
     /// another category watches the same folder.
