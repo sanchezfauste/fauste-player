@@ -5,7 +5,8 @@ changes apply at once and are saved automatically.
 
 The window has one size (900 × 640, smaller on a small screen) whatever the
 section, and the section scrolls inside it. Every section lines its labels up
-in one column.
+in one column. It opens in the middle of the screen; drag its header to move
+it (it stays on the screen and keeps its place until the app closes).
 
 The Players, Meters, Analysis, Loudness, Automation and Keyboard shortcuts sections have a
 **Restore defaults** button in their header. It asks for confirmation and then
