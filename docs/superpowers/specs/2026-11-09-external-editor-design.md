@@ -77,8 +77,9 @@ Anti-goals (a failure even if it works):
 
 - **EE1. Setting.** `Config` gets an optional path to the editor's
   program, empty by default (rule 4: a `Config` field with a documented
-  default and lenient loading). Settings shows it in the Library section
-  as a path field with a **Choose…** button (the native file picker,
+  default and lenient loading). Settings shows it in the General section
+  (moved from Library on 2026-11-28: the playlists and the players start
+  it too) as a path field with a **Choose…** button (the native file picker,
   through `Platform::pick_file`, off the UI thread) and a **Clear**
   button. A path that is not absolute is ignored and logged when loaded,
   as for watched folders. Not shown on Android.

@@ -569,7 +569,7 @@ shoot_guide() {
     # Settings, one capture per section (the list on the left).
     click "$settings_x" 17
     n=0
-    for section in outputs players meters analysis loudness playlists cartwall library automation shortcuts midi remote; do
+    for section in general outputs players meters analysis loudness playlists cartwall library automation shortcuts midi remote; do
         click 600 $((291 + n * 36))
         park
         capture "$guide/settings-$section.png" 900x640+510+220
@@ -626,7 +626,7 @@ shoot_automation() {
     read -r _ settings_x < <(topbar_buttons) \
         || die "cannot find the Settings button in the top bar"
     click "$settings_x" 17
-    click 600 579
+    click 600 615
     x xdotool mousemove --window "$win" 1000 600
     sleep 0.3
     for _ in 1 2 3 4 5; do x xdotool click 5; sleep 0.2; done

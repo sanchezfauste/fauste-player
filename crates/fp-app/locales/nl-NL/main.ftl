@@ -197,6 +197,7 @@ schedule-playlist-name = Programmering
 settings-title = Instellingen
 settings-close = Sluiten
 settings-back = Terug naar de onderdelen
+settings-tab-general = Algemeen
 settings-tab-outputs = Audio-uitgangen
 settings-tab-players = Spelers
 settings-tab-analysis = Analyse

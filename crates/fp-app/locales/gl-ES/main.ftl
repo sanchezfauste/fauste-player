@@ -197,6 +197,7 @@ schedule-playlist-name = Grella
 settings-title = Configuración
 settings-close = Pechar
 settings-back = Volver ás seccións
+settings-tab-general = Xeral
 settings-tab-outputs = Saídas de audio
 settings-tab-players = Reprodutores
 settings-tab-analysis = Análise

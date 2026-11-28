@@ -210,7 +210,7 @@ fn binding_a_shortcut_shows_and_resolves_the_conflict() {
 #[test]
 fn choosing_spanish_switches_the_interface() {
     let (mut h, fake) = harness(state(1, 0));
-    open_section(&mut h, "Players");
+    open_section(&mut h, "General");
     h.get_by_role_and_label(Role::ComboBox, "Language")
         .scroll_to_me();
     h.run_steps(5);
@@ -249,7 +249,7 @@ fn an_unregistered_language_shows_as_system() {
     let mut s = state(1, 0);
     s.config.ui.language = Some("xx-YY".to_owned());
     let (mut h, _fake) = harness(s);
-    open_section(&mut h, "Players");
+    open_section(&mut h, "General");
     h.get_by_role_and_label(Role::ComboBox, "Language")
         .scroll_to_me();
     h.run_steps(5);
@@ -1304,7 +1304,7 @@ fn the_language_list_stays_inside_a_narrow_settings_window() {
     let mut s = state(1, 0);
     s.config.ui.language = Some("nl-NL".to_owned());
     let (mut h, _) = support::harness_sized(s, egui::vec2(NARROW, 700.0), |ui| ui);
-    open_section(&mut h, "Players");
+    open_section(&mut h, "General");
     let right = content_right(NARROW);
     let rect = h.get_by_value("Nederlands").rect();
     assert!(
@@ -1546,4 +1546,14 @@ fn the_least_shared_buffer_shown_is_what_the_device_takes() {
             None => assert_eq!(floored, 0, "{largest}"),
         }
     }
+}
+
+#[test]
+fn players_no_longer_shows_the_language() {
+    let (mut h, _fake) = harness(state(1, 0));
+    open_section(&mut h, "Players");
+    assert!(
+        h.query_by_role_and_label(Role::ComboBox, "Language")
+            .is_none()
+    );
 }

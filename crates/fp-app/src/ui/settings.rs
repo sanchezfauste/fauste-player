@@ -22,6 +22,7 @@ mod automation;
 pub(crate) mod carts;
 mod columns;
 mod devices;
+mod general;
 mod keys;
 mod library;
 mod loudness;
@@ -63,6 +64,7 @@ pub(crate) fn window_size(screen: egui::Vec2) -> egui::Vec2 {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub(crate) enum Section {
+    General,
     #[default]
     Outputs,
     Players,
@@ -499,6 +501,7 @@ fn body(
                         set_body_right(ui);
                         set_stacked(ui, deps.phone);
                         match st.section {
+                            Section::General => general::section(ui, scene, st),
                             Section::Outputs => {
                                 st.load_devices(deps.backends, ctx);
                                 outputs(ui, scene, st);
@@ -509,7 +512,7 @@ fn body(
                             Section::Loudness => loudness::section(ui, scene, deps.unmeasured),
                             Section::Playlists => playlists(ui, scene, st),
                             Section::Cartwall => carts::section(ui, scene, st),
-                            Section::Library => library::section(ui, scene, view_state, st),
+                            Section::Library => library::section(ui, scene, view_state),
                             #[cfg(not(target_os = "android"))]
                             Section::Automation => {
                                 automation::section(ui, scene, view_state, st);
@@ -644,6 +647,7 @@ fn button(ui: &mut Ui, text: &str) -> bool {
 
 /// Every section: its nav glyph and its title.
 const SECTIONS: &[(Section, &str, &str)] = &[
+    (Section::General, icon::GEAR_SIX, "settings-tab-general"),
     (Section::Outputs, icon::SPEAKER_HIGH, "settings-tab-outputs"),
     (
         Section::Players,
@@ -690,7 +694,11 @@ fn restorable(section: Section) -> Option<SettingsSection> {
         Section::Shortcuts => Some(SettingsSection::Shortcuts),
         #[cfg(not(target_os = "android"))]
         Section::Automation => Some(SettingsSection::Automation),
-        Section::Outputs | Section::Playlists | Section::Cartwall | Section::Library => None,
+        Section::General
+        | Section::Outputs
+        | Section::Playlists
+        | Section::Cartwall
+        | Section::Library => None,
         #[cfg(not(target_os = "android"))]
         Section::Midi | Section::Remote => None,
     }
@@ -1812,33 +1820,6 @@ fn players(ui: &mut Ui, scene: &Scene<'_>, st: &mut SettingsState) {
         if slider(ui, &mut warning, 0.0..=60.0, 1.0, " s", &label) {
             update(scene, |c| c.players.end_warning_secs = warning);
         }
-    });
-    let configured = config.ui.language.clone();
-    // A tag no locale is registered for behaves as "System" and shows so.
-    let current = configured
-        .as_deref()
-        .and_then(crate::i18n::locale)
-        .map(|l| l.tag);
-    labelled_row(ui, &t.tr("settings-language-title"), None, |ui, label| {
-        // "System", then every language in its own name, in registry order.
-        let system = t.tr("settings-language-system");
-        let mut choices = vec![(None, system.as_str())];
-        choices.extend(crate::i18n::LOCALES.iter().map(|l| (Some(l.tag), l.name)));
-        let shown = choices
-            .iter()
-            .find(|(tag, _)| current == *tag)
-            .map_or(system.as_str(), |(_, n)| *n)
-            .to_owned();
-        fitted_combo(ui, "language", shown.clone(), Some(260.0), |ui| {
-            for (tag, name) in &choices {
-                let on = current == *tag;
-                if ui.selectable_label(on, *name).clicked() && configured.as_deref() != *tag {
-                    let tag = tag.map(str::to_owned);
-                    update(scene, |c| c.ui.language = tag);
-                }
-            }
-        })
-        .labelled_by(label);
     });
 }
 

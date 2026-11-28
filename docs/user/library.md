@@ -202,7 +202,7 @@ Preparing material often means trimming or fixing a file in an audio editor.
 Fauste Player helps with both halves.
 
 **Open in external editor** (the row menu of the library and of playlist rows)
-starts the program you chose in [Settings → Library](settings.md#library) with
+starts the program you chose in [Settings → General](settings.md#general) with
 the track's file. It acts on one track. The entry is dimmed, with the reason
 as its tooltip, when no editor is set, when the file is missing or unreadable,
 or when the track is *sounding*: the current track of a player (playing or

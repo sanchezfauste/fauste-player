@@ -197,6 +197,7 @@ schedule-playlist-name = Graella
 settings-title = Configuració
 settings-close = Tancar
 settings-back = Tornar a les seccions
+settings-tab-general = General
 settings-tab-outputs = Sortides d'àudio
 settings-tab-players = Reproductors
 settings-tab-analysis = Anàlisi

@@ -10,9 +10,9 @@ it (it stays on the screen and keeps its place until the app closes).
 
 The Players, Meters, Analysis, Loudness, Automation and Keyboard shortcuts sections have a
 **Restore defaults** button in their header. It asks for confirmation and then
-resets only that section (Players keeps the number of players and the
-language; Shortcuts has no other reset button). Audio outputs, Playlists,
-Cartwall, Library, MIDI and Remote have none.
+resets only that section (Players keeps the number of players; Shortcuts
+has no other reset button). General, Audio outputs, Playlists, Cartwall,
+Library, MIDI and Remote have none.
 
 ## Settings pending
 
@@ -55,6 +55,32 @@ paused or stopped starts. **Cancel** (or `Esc`) keeps waiting.
 
 The limits and the engine tuning are edited in the configuration file with
 the application closed (see [Data and backups](data-and-backups.md)).
+
+## General
+
+![Settings, General: the interface language and the external editor](../images/guide/settings-general.png)
+
+What belongs to no single part of the app.
+
+**Language** is a drop-down list: **System** (follow the operating system),
+then every language the interface is available in, each in its own name
+(English first, then alphabetically: for example Español). The interface
+switches at once. A system language with no translation of its own uses the
+closest one (Canadian French uses French, Brazilian Portuguese uses
+Portuguese), and English otherwise. A language in the settings file that
+the interface does not have shows as **System** and follows the operating
+system.
+
+The interface in every language, English and Spanish included, was produced
+with AI and may contain errors. **About** carries a general disclaimer that
+covers all of them. Corrections are welcome as issues or pull requests.
+
+**External editor** is the audio editor that *Open in external editor* starts
+with a track's file: the program's path (or *None*), **Choose…** to pick it
+and **Clear** to remove it. On macOS an application bundle (`.app`) can be
+chosen. If the program cannot be started, a notice says so. The row is not
+shown on Android, nor in the Flatpak and snap builds. See [When a file
+changes](library.md#when-a-file-changes).
 
 ## Audio outputs
 
@@ -105,11 +131,10 @@ the device is reopened when it comes back (see
 
 ## Players
 
-![Settings, Players: number of players, default mode, crossfade time, fade stop time, automatic mix, cue-in and cue-out, end-of-track warning and language](../images/guide/settings-players.png)
+![Settings, Players: number of players, default mode, crossfade time, fade stop time, automatic mix, cue-in and cue-out, and end-of-track warning](../images/guide/settings-players.png)
 
 | Setting | Default | Meaning |
 |---|---|---|
-| Language | System | Interface language |
 | Number of players | 4 | Columns on the main screen (a player on air cannot be removed). The number applies when you release the slider; a number typed into the box applies when you press Enter or leave the box, and Escape cancels it |
 | Default mode | CONT | The mode players start in |
 | Crossfade time | 1000 ms | How long the track on air fades out when you press Play (next) while it plays, and for Previous track. Does not apply to a player whose Main output is bit-perfect |
@@ -238,18 +263,6 @@ this section only (normalization on). Normalization is on for new installations;
   off), up and down arrows for the shown ones, and **Default columns**. See
   [Playlists](playlists.md).
 
-**Language:** a drop-down list: **System** (follow the operating system),
-then every language the interface is available in, each in its own name
-(English first, then alphabetically: for example Español). The interface
-switches at once. A system language with no translation of its own uses the
-closest one (Canadian French uses French, Brazilian Portuguese uses
-Portuguese), and English otherwise. A language in the settings file that
-the interface does not have shows as **System** and follows the operating
-system.
-
-The interface in every language, English and Spanish included, was produced
-with AI and may contain errors. **About** carries a general disclaimer that
-covers all of them. Corrections are welcome as issues or pull requests.
 
 ## Cartwall
 
@@ -266,12 +279,6 @@ its missing tracks, without opening the library window. See
 [Library](library.md#categories) and
 [Watched folders](library.md#watched-folders).
 
-**External editor** is the audio editor that *Open in external editor* starts
-with a track's file: the program's path (or *None*), **Choose…** to pick it
-and **Clear** to remove it. On macOS an application bundle (`.app`) can be
-chosen. If the program cannot be started, a notice says so. The row is not
-shown on Android, nor in the Flatpak and snap builds. See [When a file
-changes](library.md#when-a-file-changes).
 
 ## Automation
 

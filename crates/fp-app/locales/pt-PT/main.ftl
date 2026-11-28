@@ -197,6 +197,7 @@ schedule-playlist-name = Grelha
 settings-title = Definições
 settings-close = Fechar
 settings-back = Voltar às secções
+settings-tab-general = Geral
 settings-tab-outputs = Saídas de áudio
 settings-tab-players = Leitores
 settings-tab-analysis = Análise

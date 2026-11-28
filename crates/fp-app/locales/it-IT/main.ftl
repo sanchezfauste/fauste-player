@@ -197,6 +197,7 @@ schedule-playlist-name = Palinsesto
 settings-title = Impostazioni
 settings-close = Chiudi
 settings-back = Torna alle sezioni
+settings-tab-general = Generale
 settings-tab-outputs = Uscite audio
 settings-tab-players = Lettori
 settings-tab-analysis = Analisi
