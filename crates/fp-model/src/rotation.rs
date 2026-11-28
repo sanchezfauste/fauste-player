@@ -150,6 +150,37 @@ pub(crate) fn create(
     Ok(())
 }
 
+/// MW3: a copy of `id`'s steps under `name`, inserted right after it.
+pub(crate) fn duplicate(
+    state: &mut AppState,
+    id: RotationId,
+    name: &str,
+) -> Result<(), ModelError> {
+    let index = state
+        .rotations
+        .list
+        .iter()
+        .position(|r| r.id == id)
+        .ok_or(ModelError::UnknownRotation(id))?;
+    let name = checked_name(name)?;
+    let steps = state
+        .rotations
+        .list
+        .get(index)
+        .map(|r| r.steps.clone())
+        .unwrap_or_default();
+    let new = state.ids.rotation();
+    state.rotations.list.insert(
+        index + 1,
+        Rotation {
+            id: new,
+            name,
+            steps,
+        },
+    );
+    Ok(())
+}
+
 pub(crate) fn update(state: &mut AppState, rotation: Rotation) -> Result<(), ModelError> {
     let name = checked_name(&rotation.name)?;
     check_steps(&rotation.steps)?;

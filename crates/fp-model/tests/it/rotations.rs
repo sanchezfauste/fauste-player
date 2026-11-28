@@ -182,3 +182,54 @@ fn from_parts_repairs_a_dangling_default() {
         None
     );
 }
+
+/// Windows spec MW3: a copy of a rotation right after it.
+#[test]
+fn duplicate_rotation_copies_its_steps_after_it() {
+    let mut s = state();
+    let a = create(&mut s, "A", vec![music(2, 5), music(0, 1)]).unwrap();
+    create(&mut s, "B", vec![music(1, 1)]).unwrap();
+    let default = s.rotations.default_id();
+    apply(
+        &mut s,
+        Command::DuplicateRotation {
+            rotation: a,
+            name: " A (copy) ".into(),
+        },
+    )
+    .unwrap();
+    let names: Vec<&str> = s.rotations.iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(names, ["A", "A (copy)", "B"]);
+    let copy = s.rotations.iter().nth(1).unwrap();
+    assert_ne!(copy.id, a);
+    assert_eq!(copy.steps, s.rotations.get(a).unwrap().steps);
+    assert_eq!(s.rotations.default_id(), default);
+}
+
+#[test]
+fn duplicating_an_unknown_rotation_is_refused() {
+    let mut s = state();
+    create(&mut s, "A", vec![music(1, 1)]).unwrap();
+    assert_eq!(
+        apply(
+            &mut s,
+            Command::DuplicateRotation {
+                rotation: RotationId(999),
+                name: "X".into(),
+            },
+        ),
+        Err(ModelError::UnknownRotation(RotationId(999)))
+    );
+    let a = s.rotations.iter().next().unwrap().id;
+    assert_eq!(
+        apply(
+            &mut s,
+            Command::DuplicateRotation {
+                rotation: a,
+                name: " ".into(),
+            },
+        ),
+        Err(ModelError::EmptyRotationName)
+    );
+    assert_eq!(s.rotations.iter().count(), 1);
+}

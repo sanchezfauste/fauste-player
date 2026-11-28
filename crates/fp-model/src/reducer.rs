@@ -383,6 +383,9 @@ fn apply_command(state: &mut AppState, command: Command) -> Result<Vec<EngineAct
         }
         Command::CreateRotation { name, steps } => crate::rotation::create(state, &name, steps)?,
         Command::UpdateRotation(rotation) => crate::rotation::update(state, rotation)?,
+        Command::DuplicateRotation { rotation, name } => {
+            crate::rotation::duplicate(state, rotation, &name)?
+        }
         Command::SetFillerRotation(rotation) => {
             crate::filler::set_rotation(state, rotation, &mut out)?
         }

@@ -209,6 +209,12 @@ pub enum Command {
     /// AU28: the rotation the music filler plays (`None`: the default);
     /// its generated rows not yet played are replaced.
     SetFillerRotation(Option<crate::ids::RotationId>),
+    /// Windows spec MW3: a copy of a rotation's steps under `name`, right
+    /// after it; the default does not change.
+    DuplicateRotation {
+        rotation: crate::ids::RotationId,
+        name: String,
+    },
     /// AU4: the rotation the filler falls back on.
     SetDefaultRotation(crate::ids::RotationId),
     /// Automation spec AU9: a new day template with no blocks, after the
