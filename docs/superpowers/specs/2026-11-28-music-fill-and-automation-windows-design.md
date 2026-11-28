@@ -1,6 +1,6 @@
 # Music fill and Automation windows — design
 
-Status: draft for approval (2026-11-28). Desktop only: Android has neither automation
+Status: approved (2026-11-28). Desktop only: Android has neither automation
 nor the music fill.
 
 ## 1. Intent
