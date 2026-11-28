@@ -590,3 +590,117 @@ fn after_a_pause_the_last_song_before_the_block_still_fits() {
     }
     assert!(bad.is_empty(), "{bad:?}");
 }
+
+/// Reported on air (2026-11-28): a rotation of music 2–5 then a station ID
+/// 1–1 played up to five IDs back to back a few minutes before each
+/// block. Near a block the queue is fitted again and rows leave it; the
+/// rotation's steps of those rows must not be spent without playing.
+#[test]
+fn a_one_to_one_station_id_never_plays_twice_in_a_row_before_blocks() {
+    use fp_model::rotation::{Rotation, RotationStep, StepSource};
+    let mut bad = Vec::new();
+    // Seeds 1 and 7 played IDs back to back before the fix.
+    for seed in 0..8u64 {
+        let blocks = (10..=13).map(|h| (h, 0, vec![song(1)])).collect();
+        let mut r = Rig::new(blocks);
+        r.s.rng = fp_model::SplitMix64(seed);
+        let add = |r: &mut Rig, name: &str, kind| {
+            fp_model::apply(
+                &mut r.s,
+                Command::CreateCategory {
+                    parent: None,
+                    name: name.into(),
+                    color: None,
+                    kind,
+                },
+            )
+            .unwrap();
+            r.s.categories.iter().find(|c| c.name == name).unwrap().id
+        };
+        let music = add(&mut r, "Current", fp_model::TrackKind::Music);
+        let ids = add(&mut r, "IDs", fp_model::TrackKind::Voice);
+        // As on air: the music step's category is empty (its songs sit in
+        // its parent), so the step plays its stand-in, any music; six
+        // songs, the default separation rules.
+        let other = add(&mut r, "Music", fp_model::TrackKind::Music);
+        r.s.config.automation = fp_model::Config::default().automation;
+        for n in 2..=40u64 {
+            if n > 7 {
+                r.s.library.remove(TrackId(n));
+                continue;
+            }
+            let t = r.s.library.get_mut(TrackId(n)).unwrap();
+            t.duration_secs = 240.0 + (n * 53 % 580) as f64;
+            t.category = Some(other);
+        }
+        for n in 901..=903u64 {
+            let mut t = fp_model::Track::new(TrackId(n), format!("/id/{n}.wav").into());
+            t.duration_secs = 1.4;
+            t.kind = fp_model::TrackKind::Voice;
+            t.category = Some(ids);
+            r.s.library.insert(t);
+        }
+        let id = r.s.rotations.default_id().unwrap();
+        r.apply(Command::UpdateRotation(Rotation {
+            id,
+            name: "Music".into(),
+            steps: vec![
+                RotationStep {
+                    source: StepSource::Category(music),
+                    min: 2,
+                    max: 5,
+                },
+                RotationStep {
+                    source: StepSource::Category(ids),
+                    min: 1,
+                    max: 1,
+                },
+            ],
+        }));
+        r.at_hms(9, 0, 0);
+        r.apply(Command::StartAutomation);
+        let played = play_both_until(&mut r, today().and_hms_opt(13, 59, 0).unwrap());
+        for pair in played.windows(2) {
+            if pair[0] > 900 && pair[1] > 900 {
+                bad.push((seed, played.clone()));
+                break;
+            }
+        }
+    }
+    assert!(bad.is_empty(), "IDs back to back: {bad:?}");
+}
+
+/// Runs the rig a second at a time to `until`, ending the Log's and the
+/// filler's songs when their length has played; the filler's tracks in
+/// the order they started.
+fn play_both_until(r: &mut Rig, until: chrono::NaiveDateTime) -> Vec<u64> {
+    let (log, filler) = (r.schedule_player(), r.filler_player());
+    let mut started: std::collections::HashMap<fp_model::PlayerId, (fp_model::EntryId, f64)> =
+        std::collections::HashMap::new();
+    let mut played = Vec::new();
+    while r.s.local_now < until {
+        for player in [log, filler] {
+            let p = r.player(player).clone();
+            let (Some(entry), Some(track)) = (p.current, r.playing(player)) else {
+                continue;
+            };
+            if p.transport != fp_model::Transport::Playing || p.fading {
+                continue;
+            }
+            let slot = started.entry(player).or_insert((entry, 0.0));
+            if slot.0 != entry {
+                *slot = (entry, 0.0);
+            }
+            if slot.1 == 0.0 && player == filler {
+                played.push(track.0);
+            }
+            slot.1 += 1.0;
+            if slot.1 >= r.s.library.get(track).unwrap().duration_secs {
+                r.end_current(player);
+            }
+        }
+        let next = r.s.local_now + chrono::TimeDelta::seconds(1);
+        r.at(next);
+    }
+    played
+}

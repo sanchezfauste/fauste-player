@@ -3,7 +3,7 @@
 //! rotation and trims what it played. The playlist is never listed with
 //! the operator's playlists.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use crate::command::EngineAction;
 use crate::ids::{EntryId, PlayerId, PlaylistId, RotationId};
@@ -37,6 +37,12 @@ pub struct FillerState {
     /// `current_since` on by its length when the song plays on, so the
     /// rows ahead start later.
     pub paused_since: Option<NaiveDateTime>,
+    /// For each generated row not yet played, the cursor as it stood
+    /// before the row was chosen (runtime only): rows that leave the
+    /// queue unplayed give their rotation turns back, so the rotation goes
+    /// on from the last row kept (a station ID step of 1 never plays twice
+    /// in a row because the songs between were chosen again).
+    pub rewind: HashMap<EntryId, RotationCursor>,
 }
 
 /// Creates the filler (a stopped player last in `players` and an empty
@@ -68,6 +74,7 @@ pub fn ensure(state: &mut AppState, playlist_name: &str) -> Vec<EngineAction> {
         unfitted: 0,
         fitted_for: None,
         paused_since: None,
+        rewind: HashMap::new(),
     });
     vec![EngineAction::AddPlayer { player }]
 }
@@ -154,6 +161,11 @@ pub(crate) fn settle(state: &mut AppState, out: &mut Vec<EngineAction>) {
         return;
     };
     note_current(state, &f);
+    // Rows the operator removed give nothing back.
+    if let Some(filler) = state.filler.as_mut() {
+        let generated = &filler.generated;
+        filler.rewind.retain(|e, _| generated.contains(e));
+    }
     trim(state, &f, out);
     drop_beyond(state, &f, out);
     refit(state, out);
@@ -352,11 +364,8 @@ fn refit(state: &mut AppState, out: &mut Vec<EngineAction>) {
     }
     if let Some(filler) = state.filler.as_mut() {
         filler.fitted_for = current;
-        filler.generated.retain(|e| !drop.contains(e));
     }
-    if !drop.is_empty() {
-        crate::reducer::take_out_entries(state, &drop, out);
-    }
+    take_back(state, &drop, out);
 }
 
 /// AU25: before automation starts the stopped filler for a coming block,
@@ -390,10 +399,7 @@ pub(crate) fn requeue(state: &mut AppState, out: &mut Vec<EngineAction>) {
     if drop.is_empty() {
         return;
     }
-    crate::reducer::take_out_entries(state, &drop, out);
-    if let Some(filler) = state.filler.as_mut() {
-        filler.generated.retain(|e| !drop.contains(e));
-    }
+    take_back(state, &drop, out);
     top_up(state);
 }
 
@@ -438,12 +444,30 @@ fn drop_beyond(state: &mut AppState, f: &FillerState, out: &mut Vec<EngineAction
         }
         covered |= covers(state, e, start, block);
     }
+    take_back(state, &drop, out);
+}
+
+/// Takes generated rows that will not play out of the list, and moves the
+/// cursor back to where it stood before the first of them (in list order)
+/// was chosen: their rotation turns are chosen again.
+fn take_back(state: &mut AppState, drop: &HashSet<EntryId>, out: &mut Vec<EngineAction>) {
     if drop.is_empty() {
         return;
     }
-    crate::reducer::take_out_entries(state, &drop, out);
+    let first = state.filler.as_ref().and_then(|f| {
+        let list = state.playlists.get(f.playlist)?;
+        list.entries
+            .iter()
+            .filter(|e| drop.contains(&e.id))
+            .find_map(|e| f.rewind.get(&e.id).cloned())
+    });
+    crate::reducer::take_out_entries(state, drop, out);
     if let Some(filler) = state.filler.as_mut() {
         filler.generated.retain(|e| !drop.contains(e));
+        filler.rewind.retain(|e, _| !drop.contains(e));
+        if let Some(cursor) = first {
+            filler.cursor = cursor;
+        }
     }
 }
 
@@ -471,6 +495,7 @@ fn trim(state: &mut AppState, f: &FillerState, out: &mut Vec<EngineAction>) {
     crate::reducer::take_out_entries(state, &drop, out);
     if let Some(filler) = state.filler.as_mut() {
         filler.generated.retain(|e| !drop.contains(e));
+        filler.rewind.retain(|e, _| !drop.contains(e));
     }
 }
 
@@ -546,6 +571,7 @@ fn top_up(state: &mut AppState) {
         });
         let mut seen = planned.clone();
         seen.extend(ahead.iter().copied());
+        let before = cursor.clone();
         let found = crate::rotation_cursor::next_track_fitted(
             state,
             &mut cursor,
@@ -570,7 +596,7 @@ fn top_up(state: &mut AppState) {
             covered = covers(state, entry, end, b);
         }
         end += millis(lead_secs(state, entry));
-        added.push(entry);
+        added.push((entry, before));
     }
     state.rng = rng;
     // AR13: whether stopped or with its last row on air, a filler with no
@@ -582,12 +608,13 @@ fn top_up(state: &mut AppState) {
         .is_some_and(|p| p.next.is_none());
     if let Some(filler) = state.filler.as_mut() {
         filler.cursor = cursor;
-        filler.generated.extend(added.iter().copied());
+        filler.generated.extend(added.iter().map(|(e, _)| *e));
+        filler.rewind.extend(added.iter().cloned());
         filler.starved = starved && ahead.is_empty() && added.is_empty();
         filler.unfitted += unfitted;
     }
     if player_next_empty
-        && let Some(first) = added.first().copied()
+        && let Some(first) = added.first().map(|(e, _)| *e)
         && let Some(p) = state.players.iter_mut().find(|p| p.id == f.player)
     {
         p.next = Some(first);
@@ -638,6 +665,7 @@ pub(crate) fn set_rotation(
         filler.rotation = rotation;
         filler.cursor = RotationCursor::new(start);
         filler.generated.retain(|e| !drop.contains(e));
+        filler.rewind.clear();
     }
     Ok(())
 }

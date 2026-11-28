@@ -231,6 +231,14 @@ hand plays in full.
   during the fade (a wrong length) leaves no silence: the block starts
   then, at most `automation.block_fade_ms` early *(my call, simulated-air
   run 2026-11-18)*.
+- **AU25b.** **Rows chosen again keep the rotation's order.** When the
+  queue is fitted again before a block (AU25), or rows that would start
+  after it leave the queue (AU27), the rows that leave give their
+  rotation turns back: the rotation goes on from the last row kept, as
+  if the removed rows had never been chosen. A step of 1–1 (a station
+  ID between songs) therefore never plays twice in a row because the
+  songs between were chosen again. *(Found on air, 2026-11-28: up to
+  five IDs back to back a few minutes before each block.)*
 - **AU25.** **No fragments.** When the time left before a block is short, the
   filler chooses the last songs so that the faded part is small (at most
   `automation.max_fade_cut_secs` after the block's start) and never
