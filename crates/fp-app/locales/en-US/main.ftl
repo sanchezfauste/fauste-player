@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Remove them from the library? Tracks in use are kept; no file is touched.
 library-remove-missing-confirm = Remove
 library-remove-missing-none = { $name } has no unused tracks with a missing file.
+library-kind-title = Change the kind to { $kind }
+library-kind-question = { $count ->
+    [one] { $count } track in “{ $name }” has another kind. Change it to { $kind } too?
+   *[other] { $count } tracks in “{ $name }” have another kind. Change them to { $kind } too?
+}
+library-kind-subcategories = Tracks in its subcategories keep their kind.
+library-kind-tracks-too = Change the tracks too
+library-kind-category-only = Only the category
 library-remove-title = { $count ->
     [one] Remove { $count } track from the library?
    *[other] Remove { $count } tracks from the library?

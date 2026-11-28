@@ -228,8 +228,13 @@ Rules (pure functions in `fp-model`, one test each):
   move together. *(My call.)* **Move to category ▸** lists categories only,
   and **Uncategorised**.
 - **LB13.** A track that joins a category takes the category's kind; the
-  kind can then be changed on the track. Changing a category's kind does not
-  change its tracks.
+  kind can then be changed on the track. Changing a category's kind asks,
+  when some tracks filed directly under it have another kind, whether they
+  take the new kind too (*Change the tracks too*, *Only the category*,
+  *Cancel*); with none, it changes at once. Tracks in its subcategories are
+  never touched (a subcategory has its own kind). Choosing the current kind
+  does nothing. *(Amended 2026-11-28: it never changed the tracks before,
+  which looked as if the list did not refresh.)*
 
 ### 5.1b Implementation notes (plan 2)
 

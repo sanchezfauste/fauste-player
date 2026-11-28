@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Rimuoverli dalla libreria? I brani in uso vengono mantenuti; nessun file viene toccato.
 library-remove-missing-confirm = Rimuovi
 library-remove-missing-none = { $name } non ha brani inutilizzati con il file mancante.
+library-kind-title = Cambia il tipo in { $kind }
+library-kind-question = { $count ->
+    [one] { $count } traccia di «{ $name }» ha un altro tipo. Cambiarla anche in { $kind }?
+   *[other] { $count } tracce di «{ $name }» hanno un altro tipo. Cambiarle anche in { $kind }?
+}
+library-kind-subcategories = Le tracce delle sue sottocategorie mantengono il loro tipo.
+library-kind-tracks-too = Cambia anche le tracce
+library-kind-category-only = Solo la categoria
 library-remove-title = { $count ->
     [one] Rimuovere { $count } brano dalla libreria?
    *[other] Rimuovere { $count } brani dalla libreria?

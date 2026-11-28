@@ -2,8 +2,8 @@
 //! Track categories (track library spec LB9, LB10, LB13).
 
 use fp_model::{
-    AppState, Categories, Category, CategoryId, Command, Config, ModelError, Track, TrackKind,
-    apply,
+    AppState, Categories, Category, CategoryId, Command, Config, ModelError, Track, TrackId,
+    TrackKind, apply, category_kind_changes,
 };
 
 fn state() -> AppState {
@@ -142,24 +142,66 @@ fn move_category_sets_parent_and_sibling_order() {
     assert!(s.categories.is_in_subtree(d, a));
 }
 
-#[test]
-fn changing_a_category_kind_does_not_change_its_tracks() {
-    let mut s = state();
-    let a = create(&mut s, None, "A").unwrap();
+fn file(s: &mut AppState, category: CategoryId, kind: TrackKind) -> TrackId {
     let id = s.ids.track();
-    let mut track = Track::new(id, "/x.wav".into());
-    track.category = Some(a);
+    let mut track = Track::new(id, format!("/{}.wav", id.0).into());
+    track.category = Some(category);
+    track.kind = kind;
     s.library.insert(track);
+    id
+}
+
+fn set_kind(s: &mut AppState, category: CategoryId, kind: TrackKind, tracks: bool) {
     apply(
-        &mut s,
+        s,
         Command::SetCategoryKind {
-            category: a,
-            kind: TrackKind::Ad,
+            category,
+            kind,
+            tracks,
         },
     )
     .unwrap();
+}
+
+#[test]
+fn changing_only_a_category_kind_keeps_its_tracks() {
+    let mut s = state();
+    let a = create(&mut s, None, "A").unwrap();
+    let id = file(&mut s, a, TrackKind::Music);
+    set_kind(&mut s, a, TrackKind::Ad, false);
     assert_eq!(s.categories.get(a).unwrap().kind, TrackKind::Ad);
     assert_eq!(s.library.get(id).unwrap().kind, TrackKind::Music);
+}
+
+#[test]
+fn changing_a_category_kind_with_its_tracks_changes_only_its_own() {
+    let mut s = state();
+    let a = create(&mut s, None, "A").unwrap();
+    let sub = create(&mut s, Some(a), "Sub").unwrap();
+    let mine = file(&mut s, a, TrackKind::Music);
+    let edited = file(&mut s, a, TrackKind::Voice);
+    let below = file(&mut s, sub, TrackKind::Music);
+    set_kind(&mut s, a, TrackKind::Ad, true);
+    assert_eq!(s.categories.get(a).unwrap().kind, TrackKind::Ad);
+    assert_eq!(s.library.get(mine).unwrap().kind, TrackKind::Ad);
+    assert_eq!(s.library.get(edited).unwrap().kind, TrackKind::Ad);
+    // A subcategory has its own kind: its tracks are not touched.
+    assert_eq!(s.library.get(below).unwrap().kind, TrackKind::Music);
+    assert_eq!(s.categories.get(sub).unwrap().kind, TrackKind::Music);
+}
+
+#[test]
+fn the_question_counts_the_tracks_whose_kind_would_change() {
+    let mut s = state();
+    let a = create(&mut s, None, "A").unwrap();
+    let sub = create(&mut s, Some(a), "Sub").unwrap();
+    file(&mut s, a, TrackKind::Music);
+    file(&mut s, a, TrackKind::Music);
+    file(&mut s, a, TrackKind::Ad);
+    file(&mut s, sub, TrackKind::Music);
+    assert_eq!(category_kind_changes(&s, a, TrackKind::Ad), 2);
+    assert_eq!(category_kind_changes(&s, a, TrackKind::Music), 1);
+    assert_eq!(category_kind_changes(&s, sub, TrackKind::Music), 0);
 }
 
 #[test]

@@ -45,8 +45,12 @@ belongs to at most one category.
   ones are open is saved.
 - **New category** (＋ above the tree) asks for a name, a colour and a *kind*.
   A new category takes its colour and kind from the category it is created
-  in; the kind is what a track takes when it joins the category, and changing
-  it later leaves the tracks already in it as they are. A name cannot be empty
+  in; the kind is what a track takes when it joins the category. When you
+  change a category's kind and some of its tracks have another kind, a
+  question asks: **Change the tracks too** gives them the new kind,
+  **Only the category** leaves them as they are (only tracks that join
+  later take it), and **Cancel** changes nothing. Tracks in its
+  subcategories keep their kind either way. A name cannot be empty
   and cannot repeat a sibling's name; categories nest only up to a limit.
 - **Right-click** a category (or long-press on a touch screen) for **New
   subcategory…**, **Rename…**, **Colour**, **Kind** and **Delete…**. On the

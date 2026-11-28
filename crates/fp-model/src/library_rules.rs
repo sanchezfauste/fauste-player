@@ -289,6 +289,41 @@ pub(crate) fn set_tracks_kind(
     Ok(())
 }
 
+/// LB13: how many tracks filed directly under `category` would change kind
+/// if they took `kind` (the question asked before changing the category's).
+pub fn category_kind_changes(state: &AppState, category: CategoryId, kind: TrackKind) -> usize {
+    state
+        .library
+        .iter()
+        .filter(|t| t.category == Some(category) && t.kind != kind)
+        .count()
+}
+
+/// LB13: the kind `category` gives new tracks; with `tracks`, its own
+/// tracks (not a subcategory's) take it too.
+pub(crate) fn set_category_kind(
+    state: &mut AppState,
+    category: CategoryId,
+    kind: TrackKind,
+    tracks: bool,
+) -> Result<(), ModelError> {
+    state
+        .categories
+        .get_mut(category)
+        .ok_or(ModelError::UnknownCategory(category))?
+        .kind = kind;
+    if tracks {
+        let own: Vec<TrackId> = state
+            .library
+            .iter()
+            .filter(|t| t.category == Some(category) && t.kind != kind)
+            .map(|t| t.id)
+            .collect();
+        set_tracks_kind(state, own, kind)?;
+    }
+    Ok(())
+}
+
 /// LB17, LB17b: removes the tracks with their entries, empties their carts,
 /// all or nothing.
 pub(crate) fn remove_tracks(

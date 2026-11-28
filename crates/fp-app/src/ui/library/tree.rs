@@ -828,7 +828,7 @@ fn act(scene: &Scene<'_>, view_state: &mut ViewState, mode: TreeMode, action: Ac
                 .send(Command::SetCategoryColor { category, color });
         }
         Action::Kind(category, kind) => {
-            scene.ctl.send(Command::SetCategoryKind { category, kind });
+            super::confirm::ask_category_kind(scene, view_state, category, kind)
         }
         Action::Delete(id) => ask_removal(scene, view_state, Removal::Category(id)),
         Action::WatchFolder(id) => scene.pick_watched_folder(id, true),

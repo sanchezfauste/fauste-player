@@ -309,12 +309,89 @@ fn colour_and_kind_menus_send_their_commands() {
                 category: tree.jingles,
                 color: Some(CartColor::Teal),
             },
+            // Jingles holds no track: nothing to ask.
             Command::SetCategoryKind {
                 category: tree.jingles,
                 kind: TrackKind::Jingle,
+                tracks: false,
             },
         ]
     );
+}
+
+/// Opens Rock's Kind menu and picks `kind`.
+fn pick_rock_kind(h: &mut H, kind: &str) {
+    menu(h, "Rock");
+    h.get_by_role_and_label(Role::Button, "Kind").click();
+    h.run_steps(2);
+    h.get_by_label(kind).click();
+    h.run_steps(3);
+}
+
+const ROCK_QUESTION: &str = "1 track in “Rock” has another kind. Change it to Jingle too?";
+
+#[test]
+fn a_category_kind_with_tracks_asks_and_can_change_them_too() {
+    let (s, tree) = tree_state();
+    let (mut h, fake) = open(s);
+    pick_rock_kind(&mut h, "Jingle");
+    assert!(
+        others(fake.take_sent()).is_empty(),
+        "nothing before the answer"
+    );
+    assert!(h.query_by_label(ROCK_QUESTION).is_some());
+    assert!(
+        h.query_by_label("Tracks in its subcategories keep their kind.")
+            .is_some()
+    );
+    h.get_by_label("Change the tracks too").click();
+    h.run_steps(3);
+    assert_eq!(
+        others(fake.take_sent()),
+        vec![Command::SetCategoryKind {
+            category: tree.rock,
+            kind: TrackKind::Jingle,
+            tracks: true,
+        }]
+    );
+    assert!(h.query_by_label(ROCK_QUESTION).is_none(), "closed");
+}
+
+#[test]
+fn a_category_kind_can_leave_its_tracks_as_they_are() {
+    let (s, tree) = tree_state();
+    let (mut h, fake) = open(s);
+    pick_rock_kind(&mut h, "Jingle");
+    h.get_by_label("Only the category").click();
+    h.run_steps(3);
+    assert_eq!(
+        others(fake.take_sent()),
+        vec![Command::SetCategoryKind {
+            category: tree.rock,
+            kind: TrackKind::Jingle,
+            tracks: false,
+        }]
+    );
+}
+
+#[test]
+fn cancelling_the_kind_question_changes_nothing() {
+    let (s, _) = tree_state();
+    let (mut h, fake) = open(s);
+    pick_rock_kind(&mut h, "Jingle");
+    h.get_by_label("Cancel").click();
+    h.run_steps(3);
+    assert!(others(fake.take_sent()).is_empty());
+    assert!(h.query_by_label(ROCK_QUESTION).is_none(), "closed");
+}
+
+#[test]
+fn picking_the_current_kind_sends_nothing() {
+    let (s, _) = tree_state();
+    let (mut h, fake) = open(s);
+    pick_rock_kind(&mut h, "Music");
+    assert!(others(fake.take_sent()).is_empty());
+    assert!(h.query_by_label(ROCK_QUESTION).is_none());
 }
 
 #[test]

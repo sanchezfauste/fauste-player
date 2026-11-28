@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Liburutegitik kendu nahi dituzu? Erabiltzen ari diren pistak mantentzen dira; ez da fitxategirik ukitzen.
 library-remove-missing-confirm = Kendu
 library-remove-missing-none = { $name } kategoriak ez du fitxategirik gabeko erabili gabeko pistarik.
+library-kind-title = Aldatu mota { $kind } izatera
+library-kind-question = { $count ->
+    [one] «{ $name }»(e)ko { $count } pistak beste mota bat du. Hura ere { $kind } izatera aldatu?
+   *[other] «{ $name }»(e)ko { $count } pistak beste mota bat dute. Haiek ere { $kind } izatera aldatu?
+}
+library-kind-subcategories = Bere azpikategorietako pistek beren mota mantentzen dute.
+library-kind-tracks-too = Aldatu pistak ere
+library-kind-category-only = Kategoria soilik
 library-remove-title = { $count ->
     [one] { $count } pista kendu liburutegitik?
    *[other] { $count } pista kendu liburutegitik?

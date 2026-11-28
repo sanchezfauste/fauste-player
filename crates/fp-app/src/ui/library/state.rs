@@ -532,6 +532,13 @@ pub(crate) enum LibraryDialog {
     /// *Remove missing tracks…* waiting for the answer (LB21): how many
     /// tracks of `category` it would remove, counted when it was asked.
     RemoveMissing { category: CategoryId, count: usize },
+    /// A new kind for `category` waiting for the answer (LB13): whether
+    /// its `count` tracks of another kind take it too.
+    CategoryKind {
+        category: CategoryId,
+        kind: TrackKind,
+        count: usize,
+    },
 }
 
 /// The two questions of a removal (LB11).

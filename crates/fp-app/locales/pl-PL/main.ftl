@@ -1058,6 +1058,14 @@ library-remove-missing-question = { $count ->
 } Usunąć je z biblioteki? Używane utwory zostaną zachowane; żaden plik nie zostanie ruszony.
 library-remove-missing-confirm = Usuń
 library-remove-missing-none = { $name } nie ma nieużywanych utworów z brakującym plikiem.
+library-kind-title = Zmień rodzaj na { $kind }
+library-kind-question = { $count ->
+    [one] { $count } utwór w „{ $name }” ma inny rodzaj. Zmienić go również na { $kind }?
+   *[other] Utwory w „{ $name }” o innym rodzaju: { $count }. Zmienić je również na { $kind }?
+}
+library-kind-subcategories = Utwory w jej podkategoriach zachowują swój rodzaj.
+library-kind-tracks-too = Zmień też utwory
+library-kind-category-only = Tylko kategoria
 library-remove-title = { $count ->
     [one] Usunąć { $count } utwór z biblioteki?
     [few] Usunąć { $count } utwory z biblioteki?

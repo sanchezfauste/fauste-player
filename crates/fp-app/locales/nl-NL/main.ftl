@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } Uit de bibliotheek verwijderen? Nummers in gebruik blijven behouden; er wordt geen bestand aangeraakt.
 library-remove-missing-confirm = Verwijderen
 library-remove-missing-none = { $name } heeft geen ongebruikte nummers met een ontbrekend bestand.
+library-kind-title = Soort wijzigen in { $kind }
+library-kind-question = { $count ->
+    [one] { $count } nummer in ‘{ $name }’ heeft een andere soort. Ook dat wijzigen in { $kind }?
+   *[other] { $count } nummers in ‘{ $name }’ hebben een andere soort. Ook die wijzigen in { $kind }?
+}
+library-kind-subcategories = Nummers in de subcategorieën houden hun soort.
+library-kind-tracks-too = Ook de nummers wijzigen
+library-kind-category-only = Alleen de categorie
 library-remove-title = { $count ->
     [one] { $count } nummer uit de bibliotheek halen?
    *[other] { $count } nummers uit de bibliotheek halen?

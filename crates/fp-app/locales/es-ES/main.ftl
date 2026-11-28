@@ -1031,6 +1031,14 @@ library-remove-missing-question = { $count ->
 } ¿Quitarlas de la biblioteca? Las pistas en uso se conservan; no se toca ningún archivo.
 library-remove-missing-confirm = Quitar
 library-remove-missing-none = { $name } no tiene pistas sin uso a las que les falte el archivo.
+library-kind-title = Cambiar el tipo a { $kind }
+library-kind-question = { $count ->
+    [one] { $count } pista de «{ $name }» tiene otro tipo. ¿Cambiarla también a { $kind }?
+   *[other] { $count } pistas de «{ $name }» tienen otro tipo. ¿Cambiarlas también a { $kind }?
+}
+library-kind-subcategories = Las pistas de sus subcategorías conservan su tipo.
+library-kind-tracks-too = Cambiar también las pistas
+library-kind-category-only = Solo la categoría
 library-remove-title = { $count ->
     [one] ¿Quitar { $count } pista de la biblioteca?
    *[other] ¿Quitar { $count } pistas de la biblioteca?
