@@ -19,6 +19,7 @@ fn parts(state: &AppState) -> RestoreParts {
         schedule: Default::default(),
         automation: None,
         library_view: Default::default(),
+        windows: Default::default(),
         config: state.config.clone(),
         library: state.library.clone(),
         categories: Default::default(),

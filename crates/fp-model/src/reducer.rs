@@ -460,6 +460,9 @@ fn apply_command(state: &mut AppState, command: Command) -> Result<Vec<EngineAct
                 crate::library_cue::stop(state, &mut out);
             }
         }
+        Command::SetWindowView { window, view } => {
+            *state.windows.get_mut(window) = view.repaired();
+        }
         Command::SetLibraryCueVolume(volume) => {
             if !volume.is_nan() {
                 let volume = volume.clamp(0.0, 1.0);

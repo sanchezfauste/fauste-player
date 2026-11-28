@@ -105,6 +105,14 @@ fn rich() -> Snapshot {
             page: Some(CartPageId(21)),
         },
         layout,
+        windows: fp_model::windows::Windows {
+            automation: fp_model::windows::WindowView {
+                open: true,
+                rect: Some([1.0, 2.0, 1100.0, 680.0]),
+                ..Default::default()
+            },
+            ..Default::default()
+        },
         library_view: fp_model::LibraryView {
             open: true,
             rect: Some([10.0, 20.0, 800.0, 600.0]),

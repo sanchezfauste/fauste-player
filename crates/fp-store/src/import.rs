@@ -396,6 +396,7 @@ fn read_documents(paths: &AppPaths, limits: &Limits, warnings: &mut Vec<String>)
             cartwall: cartwall_session,
             layout,
             library_view: Default::default(),
+            windows: Default::default(),
             cart_pages: walls.pages,
             rotations: Vec::new(),
             default_rotation: None,

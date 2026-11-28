@@ -116,6 +116,12 @@ pub enum Command {
     /// Stores the library window's state (placement, selection, columns),
     /// repaired against the category tree. Not a layout command.
     SetLibraryView(Box<crate::library_view::LibraryView>),
+    /// Windows spec WF1: a floating window's place and state; a rectangle
+    /// that is not usable is dropped.
+    SetWindowView {
+        window: crate::windows::WindowId,
+        view: crate::windows::WindowView,
+    },
     /// The library CUE's listening level, a linear gain (LB59); NaN is
     /// ignored and other values are clamped into 0.0–1.0.
     SetLibraryCueVolume(f32),

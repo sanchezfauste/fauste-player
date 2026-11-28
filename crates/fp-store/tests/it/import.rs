@@ -52,6 +52,7 @@ fn state_of_fixtures() -> AppState {
             schedule: Default::default(),
             automation: None,
             library_view: Default::default(),
+            windows: Default::default(),
             config: Config::default(),
             library: lists.library,
             categories: Default::default(),
