@@ -119,6 +119,9 @@ pub(crate) struct SettingsState {
     /// Outputs scrolls the library's row into view the next time it is
     /// drawn (Settings opened from the library's preview bar).
     reveal_library_route: bool,
+    /// How far the operator dragged the window by its header from the
+    /// middle of the screen, kept while the app runs.
+    offset: egui::Vec2,
 }
 
 impl SettingsState {
@@ -296,13 +299,18 @@ pub(crate) fn show(
         window_size(ctx.content_rect().size())
     };
     let id = egui::Id::unique("settings");
-    let mut modal = egui::Modal::new(id);
-    if deps.phone {
+    let modal = egui::Modal::new(id);
+    let modal = if deps.phone {
         // PL20: the whole screen the system bars leave.
-        modal = modal.area(
+        modal.area(
             egui::Modal::default_area(id).anchor(egui::Align2::LEFT_TOP, deps.area.min.to_vec2()),
-        );
-    }
+        )
+    } else {
+        // Dragged by its header like the other windows, never off the screen.
+        let room = ((ctx.content_rect().size() - size) / 2.0).max(egui::Vec2::ZERO);
+        st.offset = st.offset.clamp(-room, room);
+        modal.area(egui::Modal::default_area(id).anchor(egui::Align2::CENTER_CENTER, st.offset))
+    };
     let modal = modal
         .frame(egui::Frame::new().fill(theme::SURFACE))
         .backdrop_color(theme::NEUTRAL_900.gamma_multiply(0.7))
@@ -311,7 +319,7 @@ pub(crate) fn show(
             ui.set_max_size(size);
             ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
             // Header.
-            ui.allocate_ui_with_layout(
+            let header = ui.allocate_ui_with_layout(
                 vec2(size.x, 44.0),
                 Layout::left_to_right(Align::Center),
                 |ui| {
@@ -335,6 +343,12 @@ pub(crate) fn show(
                     );
                 },
             );
+            if !deps.phone {
+                // The whole bar, not only the icon and title it holds.
+                let bar = egui::Rect::from_min_size(header.response.rect.min, vec2(size.x, 44.0));
+                let drag = ui.interact(bar, id.with("header"), Sense::drag());
+                st.offset += drag.drag_delta();
+            }
             separator(ui, size.x);
             let body_height = size.y - 44.0 - 52.0 - 2.0;
             // PL20: a phone shows its list of sections, then one section

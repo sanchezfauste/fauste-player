@@ -109,6 +109,9 @@
   - The Settings window has one fixed size, whatever the section: a constant
     (about 900 × 640 logical px), clamped to the viewport. The section body
     scrolls inside it.
+  - It opens centred and is moved by dragging its header, like the other
+    windows; it stays on the screen and keeps its place until the app closes
+    (not saved). On a phone it fills the screen and does not move.
   - Every section lays out its rows with one shared grid helper: a fixed-width
     label column and controls that fill the rest.
   - The footer bar spans the full window width.

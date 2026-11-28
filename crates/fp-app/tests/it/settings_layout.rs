@@ -282,3 +282,57 @@ fn a_long_cart_path_leaves_room_for_its_buttons() {
     assert!(choose.right() <= clear.left() + 0.5, "{choose:?} {clear:?}");
     assert!(clear.right() <= window_right, "{clear:?} vs {window_right}");
 }
+
+fn press(h: &mut Harness<'static, AppUi>, at: egui::Pos2, pressed: bool) {
+    h.event(egui::Event::PointerButton {
+        pos: at,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    });
+}
+
+/// Presses at `from`, moves to `to` in steps and releases there.
+fn drag(h: &mut Harness<'static, AppUi>, from: egui::Pos2, to: egui::Pos2) {
+    h.event(egui::Event::PointerMoved(from));
+    h.run_steps(1);
+    press(h, from, true);
+    h.run_steps(1);
+    for step in 1..=10 {
+        let t = step as f32 / 10.0;
+        h.event(egui::Event::PointerMoved(from + (to - from) * t));
+        h.run_steps(1);
+    }
+    press(h, to, false);
+    h.run_steps(3);
+}
+
+#[test]
+fn dragging_the_header_moves_the_window() {
+    let mut h = open_settings(SCREEN, routed());
+    let before = close_rect(&h);
+    // The header's empty right part, 22 px below the window's top edge.
+    let header = egui::pos2(SCREEN.x / 2.0 + 300.0, (SCREEN.y - WINDOW.y) / 2.0 + 22.0);
+    drag(&mut h, header, header + egui::vec2(-120.0, 60.0));
+    let after = close_rect(&h);
+    assert!(
+        ((after.min - before.min) - egui::vec2(-120.0, 60.0)).length() < 1.5,
+        "Close moved from {before:?} to {after:?}"
+    );
+    // Dragging the body moves nothing.
+    let body = egui::pos2(SCREEN.x / 2.0 + 200.0, SCREEN.y / 2.0 + 150.0);
+    drag(&mut h, body, body + egui::vec2(50.0, 50.0));
+    assert!((close_rect(&h).min - after.min).length() < 0.5);
+}
+
+#[test]
+fn the_window_cannot_be_dragged_off_the_screen() {
+    let mut h = open_settings(SCREEN, routed());
+    let header = egui::pos2(SCREEN.x / 2.0 + 300.0, (SCREEN.y - WINDOW.y) / 2.0 + 22.0);
+    drag(&mut h, header, header + egui::vec2(2000.0, 2000.0));
+    let close = close_rect(&h);
+    assert!(
+        close.right() <= SCREEN.x && close.bottom() <= SCREEN.y,
+        "{close:?}"
+    );
+}
