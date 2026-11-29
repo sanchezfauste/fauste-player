@@ -25,7 +25,6 @@ use super::theme;
 use super::window_frame::{self, FrameKeys, FrameSpec};
 use state::{LibraryUi, LiveTree, Pending, Reveal};
 
-pub(crate) use super::window_frame::TITLE_BAR_HEIGHT;
 /// The least size the window is resized to.
 pub(crate) const MIN_SIZE: Vec2 = vec2(480.0, 320.0);
 /// The tree's width until the operator moves the splitter.

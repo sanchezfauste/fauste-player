@@ -138,11 +138,10 @@ pub(crate) struct ViewState {
     /// A floating window asked to open this frame (a hook, a button, a
     /// shortcut); opened once the scene exists.
     pub window_request: Option<fp_model::windows::WindowId>,
-    /// The template or date open in its popup (rework AR21).
-    pub plan_window: Option<fp_model::log_edit::EditTarget>,
-    /// Settings asked for `plan_window` this frame (Edit…, Edit day…): it
-    /// closes, whatever was open before.
-    pub plan_requested: bool,
+    /// The Automation window (windows spec AW1).
+    pub automation_window: super::automation_window::AutomationUi,
+    /// A plan the Automation window is asked to show this frame.
+    pub automation_request: Option<fp_model::log_edit::EditTarget>,
     /// What a phone shows (mobile spec §6); unused elsewhere.
     pub phone: super::touch::PhoneView,
     /// The phone's Music screen (phone layout spec §9), the Library tab's
@@ -912,11 +911,17 @@ impl AppUi {
         egui::DragAndDrop::set_payload(ctx, DragTracks { tracks });
     }
 
-    /// Opens a template or a date in its popup, as Settings does. Used by
+    /// Opens the Automation window, as its panel's gear does. Used by
     /// tests.
     #[cfg(feature = "test-hooks")]
-    pub fn open_plan_window(&mut self, target: fp_model::log_edit::EditTarget) {
-        self.view.plan_window = Some(target);
+    pub fn open_automation_window(&mut self) {
+        self.view.window_request = Some(fp_model::windows::WindowId::Automation);
+    }
+
+    /// Opens the Automation window on a template or a date. Used by tests.
+    #[cfg(feature = "test-hooks")]
+    pub fn open_automation_plan(&mut self, target: fp_model::log_edit::EditTarget) {
+        self.view.automation_request = Some(target);
     }
 
     /// Opens the Music fill window, as its panel's gear does. Used by tests.
@@ -1299,12 +1304,17 @@ impl AppUi {
                 fp_model::windows::WindowId::MusicFill => {
                     super::music_fill_window::open(&scene, &mut self.view)
                 }
-                fp_model::windows::WindowId::Automation => {}
+                fp_model::windows::WindowId::Automation => {
+                    super::automation_window::open(&scene, &mut self.view)
+                }
             }
+        }
+        if let Some(target) = self.view.automation_request.take() {
+            super::automation_window::open_on(&scene, &mut self.view, target);
         }
         super::library::draw(&ctx, &scene, &mut self.view);
         super::music_fill_window::draw(&ctx, &scene, &mut self.view);
-        super::plan_window::draw(&ctx, &scene, &mut self.view);
+        super::automation_window::draw(&ctx, &scene, &mut self.view);
         super::schedule::log_dialog(&ctx, &scene, &mut self.view);
         cue_window::show_all(&ctx, &scene, &mut self.view);
         super::loudness_edit::popup(&ctx, &scene, &mut self.view);

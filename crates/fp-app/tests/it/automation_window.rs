@@ -4,16 +4,16 @@
     clippy::panic,
     clippy::indexing_slicing
 )]
-//! Automation rework AR21–AR22: a template or a date in a playlist-like
-//! popup.
+//! Windows spec AW1–AW6 (automation rework AR21–AR22): the Automation
+//! window, with a template or a date edited in place beside its list.
 
 use crate::support;
 
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
 use fp_model::log_edit::{EditTarget, LogEdit};
 use fp_model::schedule::{Block, Item};
 use fp_model::{AppState, Command, TemplateId, apply};
-use support::{harness_with, state};
+use support::state;
 
 /// "Base" with a 10:00 block holding "Top of the Hour", and "Weekend";
 /// today is Tuesday 2026-11-17, 08:00.
@@ -75,7 +75,10 @@ fn open(
     egui_kittest::Harness<'static, fp_app::ui::app::AppUi>,
     std::sync::Arc<support::Fake>,
 ) {
-    let (mut h, fake) = harness_with(s, |ui| ui.open_plan_window(target));
+    let (mut h, fake) = support::harness_sized(s, egui::vec2(1400.0, 900.0), |mut ui| {
+        ui.open_automation_plan(target);
+        ui
+    });
     h.run_steps(4);
     (h, fake)
 }
@@ -140,12 +143,28 @@ fn remove_in_the_popup_edits_the_template() {
     );
 }
 
+/// AW5: a template gone shows another, never a stale plan.
 #[test]
-fn the_popup_closes_when_its_template_is_deleted() {
+fn a_deleted_template_is_not_shown() {
     let (mut s, _, weekend) = with_templates();
     apply(&mut s, Command::DeleteTemplate(weekend)).unwrap();
     let (h, _fake) = open(s, EditTarget::Template(weekend));
-    assert!(h.query_by_label_contains("Template ·").is_none());
+    assert!(h.query_by_label("Template · Weekend").is_none());
+    assert!(h.query_by_label("Template · Base").is_some());
+}
+
+/// AW5: Weekend, the last, deleted while shown: the one before it shows.
+/// (Base is in the week plan, so it cannot be deleted.)
+#[test]
+fn the_selected_template_deleted_elsewhere_selects_a_neighbour() {
+    let (s, _, weekend) = with_templates();
+    let (mut h, fake) = open(s, EditTarget::Template(weekend));
+    assert!(h.query_by_label("Template · Weekend").is_some());
+    use fp_app::ui::controller::Controller as _;
+    fake.send(Command::DeleteTemplate(weekend));
+    h.run_steps(3);
+    assert!(h.query_by_label("Template · Weekend").is_none());
+    assert!(h.query_by_label("Template · Base").is_some());
 }
 
 #[test]
@@ -210,22 +229,25 @@ fn an_empty_template_has_no_blocks_not_none_today() {
     assert!(h.query_by_label("No blocks today").is_none());
 }
 
+/// AR19: a past date shows, read-only.
 #[test]
-fn a_past_dates_popup_closes() {
+fn a_past_date_is_read_only() {
     let (s, _, _) = with_templates();
     let monday = chrono::NaiveDate::from_ymd_opt(2026, 11, 16).unwrap();
     let (h, _fake) = open(s, EditTarget::Date(monday));
-    assert!(h.query_by_label_contains("Day ·").is_none());
+    assert!(h.query_by_label("Day · 2026-11-16").is_some());
+    assert!(h.get_by_label("Block…").accesskit_node().is_disabled());
 }
 
 #[test]
-fn the_popups_close_button_closes_it() {
+fn the_close_button_closes_the_window() {
     let (s, base, _) = with_templates();
-    let (mut h, _fake) = open(s, EditTarget::Template(base));
-    h.get_by_label("Close window").click();
+    let (mut h, fake) = open(s, EditTarget::Template(base));
+    h.get_by_label("Close Automation").click();
     h.run();
     h.run();
     assert!(h.query_by_label_contains("Template ·").is_none());
+    assert!(!fake.state.load().windows.automation.open);
 }
 
 #[test]
@@ -243,21 +265,15 @@ fn escape_cancels_the_popups_dialog_and_keeps_the_popup() {
     assert!(edits(&fake.take_sent()).is_empty());
 }
 
+/// AW3: today is edited in the Log column only.
 #[test]
-fn todays_popup_adds_nothing_to_a_block_that_already_played() {
-    let (mut s, _, _) = with_templates();
+fn today_is_read_only_with_the_note() {
+    let (s, _, _) = with_templates();
     let today = s.local_now.date();
-    s.local_now = today.and_hms_opt(11, 0, 0).unwrap();
-    let block = s.schedule.day(today)[0].id;
-    s.automation
-        .as_mut()
-        .unwrap()
-        .started
-        .insert((today, block));
     let (h, _fake) = open(s, EditTarget::Date(today));
     assert!(h.query_by_label("Day · 2026-11-17").is_some());
-    assert!(h.query_by_label("Block…").is_some());
-    assert!(h.query_by_label("Category track…").is_none());
+    assert!(h.query_by_label("Today is edited in the Log.").is_some());
+    assert!(h.get_by_label("Block…").accesskit_node().is_disabled());
 }
 
 #[derive(Debug)]
@@ -573,4 +589,133 @@ fn a_far_date_popup_adds_below_the_selected_row() {
         ),
         "{sent:?}"
     );
+}
+
+fn open_window(
+    s: AppState,
+) -> (
+    egui_kittest::Harness<'static, fp_app::ui::app::AppUi>,
+    std::sync::Arc<support::Fake>,
+) {
+    let (mut h, fake) = support::harness_sized(s, egui::vec2(1400.0, 900.0), |mut ui| {
+        ui.open_automation_window();
+        ui
+    });
+    h.run_steps(4);
+    fake.take_sent();
+    (h, fake)
+}
+
+#[test]
+fn selecting_a_template_shows_its_plan_beside_the_list() {
+    let (s, _, _) = with_templates();
+    let (mut h, _fake) = open_window(s);
+    assert!(h.query_by_label("Template · Base").is_some());
+    assert!(h.query_by_label_contains("Top of the Hour").is_some());
+    h.get_by_label("Weekend").click();
+    h.run_steps(2);
+    assert!(h.query_by_label("Template · Weekend").is_some());
+    assert!(h.query_by_label_contains("Top of the Hour").is_none());
+}
+
+#[test]
+fn search_filters_the_templates_and_keeps_the_selection() {
+    let (s, _, _) = with_templates();
+    let (mut h, _fake) = open_window(s);
+    h.get_by_label("Weekend").click();
+    h.run_steps(2);
+    h.get_by_label("Search templates").click();
+    h.run_steps(1);
+    h.get_by_label("Search templates").type_text("ba");
+    h.run_steps(2);
+    assert!(h.query_by_label("Base").is_some());
+    assert!(h.query_by_label("Weekend").is_none());
+    assert!(h.query_by_label("Template · Weekend").is_some());
+}
+
+#[test]
+fn new_template_sends_create_template() {
+    let (s, _, _) = with_templates();
+    let (mut h, fake) = open_window(s);
+    h.get_by_label("New template").click();
+    h.run_steps(2);
+    assert!(
+        fake.take_sent()
+            .iter()
+            .any(|c| matches!(c, Command::CreateTemplate { .. }))
+    );
+}
+
+#[test]
+fn a_name_typed_is_sent_when_another_template_is_chosen() {
+    let (s, _, weekend) = with_templates();
+    let (mut h, fake) = open_window(s);
+    h.get_by_label("Weekend").click();
+    h.run_steps(2);
+    h.get(
+        egui_kittest::kittest::by()
+            .role(egui::accesskit::Role::TextInput)
+            .value("Weekend"),
+    )
+    .focus();
+    h.run_steps(2);
+    h.event(egui::Event::Key {
+        key: egui::Key::End,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers: egui::Modifiers::NONE,
+    });
+    h.event(egui::Event::Text(" days".into()));
+    h.run_steps(2);
+    h.get_by_label("Base").click();
+    h.run_steps(3);
+    assert!(fake.take_sent().contains(&Command::RenameTemplate {
+        template: weekend,
+        name: "Weekend days".into(),
+    }));
+}
+
+#[test]
+fn the_week_plan_sets_a_weekday_template() {
+    let (s, _, weekend) = with_templates();
+    let (mut h, fake) = open_window(s);
+    h.get_by_label("Week and days").click();
+    h.run_steps(2);
+    h.get_by_label("Saturday").click();
+    h.run_steps(2);
+    let options: Vec<_> = h.query_all_by_label("Weekend").collect();
+    options.last().unwrap().click();
+    h.run_steps(2);
+    assert!(fake.take_sent().contains(&Command::SetWeekTemplate {
+        weekday: chrono::Weekday::Sat,
+        template: weekend,
+    }));
+}
+
+#[test]
+fn a_future_date_can_use_another_template() {
+    let (s, _, weekend) = with_templates();
+    let (mut h, fake) = open_window(s);
+    h.get_by_label("Week and days").click();
+    h.run_steps(2);
+    h.get_by_label("19").click();
+    h.run_steps(2);
+    assert!(h.query_by_label("Day · 2026-11-19").is_some());
+    h.get_by_label("Template").click();
+    h.run_steps(2);
+    let options: Vec<_> = h.query_all_by_label("Weekend").collect();
+    options.last().unwrap().click();
+    h.run_steps(2);
+    assert!(fake.take_sent().contains(&Command::SetDateTemplate {
+        date: chrono::NaiveDate::from_ymd_opt(2026, 11, 19).unwrap(),
+        template: Some(weekend),
+    }));
+}
+
+#[test]
+fn the_log_has_no_edit_button() {
+    let (s, _, _) = with_templates();
+    let (h, _fake) = support::harness(s);
+    assert!(h.query_by_label("Edit log").is_none());
 }
