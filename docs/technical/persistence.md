@@ -85,6 +85,15 @@ falls back on its own) and is repaired against the categories on restore
 (`LibraryView::repaired`: an unknown selection becomes `All`, unknown expanded
 ids and unusable sizes are dropped).
 
+The Music fill and Automation windows' state (`Windows`,
+`fp-model/src/windows.rs`) is the `windows` row of `kv`, written with the
+session by `Command::SetWindowView`: for each window whether it is open,
+its rectangle (none for the default place), minimised and maximised. It
+loads leniently (`lenient_windows`: each field falls back on its own; a
+value that is not an object is the default, with a warning) and an
+unusable rectangle is dropped (`WindowView::repaired`). A database
+without the row opens both windows closed.
+
 Schema 2 (track library, plan 2) adds the `categories` table, the
 `tracks.category` column and the two track indexes. A schema 1 database
 migrates in place: every track is uncategorised and nothing is lost. A build

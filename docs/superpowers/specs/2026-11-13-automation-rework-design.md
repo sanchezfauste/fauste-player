@@ -1,6 +1,9 @@
 # Automation rework — Design Spec
 
 Date: 2026-11-13. Status: approved by the maintainer (2026-11-13).
+Amended by the [Music fill and Automation windows spec](2026-11-28-music-fill-and-automation-windows-design.md)
+(2026-11-28): templates and dates are edited in place in the Automation
+window; the template popup (AR21) and Settings → Automation are gone.
 
 This spec **revises** the automation spec
 (`2026-11-11-automation-design.md`, "the automation spec"). It replaces

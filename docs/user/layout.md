@@ -99,6 +99,13 @@ header (not one of its buttons):
   maximized cartwall ends it.
 - **Hide** hides the panel, as its tile in the top bar does.
 
+The **Log** and **Music fill** headers have a third button, a gear
+(**Automation settings…** and **Music fill settings…**), left of the
+other two: it opens the [Automation or Music fill
+window](automation.md#templates-and-days). The same entry heads their
+header's menu, and the menu of a right click on their tile in the top
+bar, which works while the column is hidden.
+
 ## The layout menu
 
 The layout button, right of the tiles, opens a menu with:

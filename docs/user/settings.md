@@ -8,7 +8,7 @@ section, and the section scrolls inside it. Every section lines its labels up
 in one column. It opens in the middle of the screen; drag its header to move
 it (it stays on the screen and keeps its place until the app closes).
 
-The Players, Meters, Analysis, Loudness, Automation and Keyboard shortcuts sections have a
+The Players, Meters, Analysis, Loudness and Keyboard shortcuts sections have a
 **Restore defaults** button in their header. It asks for confirmation and then
 resets only that section (Players keeps the number of players; Shortcuts
 has no other reset button). General, Audio outputs, Playlists, Cartwall,
@@ -280,37 +280,9 @@ its missing tracks, without opening the library window. See
 [Watched folders](library.md#watched-folders).
 
 
-## Automation
-
-The [music fill's](automation.md) rotations, the Log's templates and days,
-and the music fill's rules (not on Android).
-
-![Settings, Automation: the rotations Music (the default) and Hits, the selected Music with its one step over all music, and the start of Templates and days](../images/guide/settings-automation.png)
-
-- **Rotations:** the list, the default marked. **New rotation** adds one
-  that plays all music, **Make default** makes the selected one the
-  default, **Delete rotation** removes it (the last one cannot be deleted).
-- **The selected rotation:** its **Name**, then one row per **step**: where
-  its tracks come from (a category with its subcategories, or *All* of a
-  kind), how many it plays each time (**At least** 0–99, **At most**
-  1–99; at least 0 lets the step sit out some turns), **Up**, **Down** and
-  **Remove**. **Add step** adds one at the end. A step
-  whose category was deleted says so; in its turn the music fill plays a
-  song of the default rotation instead (any music, if the step is the
-  default rotation's own).
-- **Templates and days:** the templates, with **Edit…** (it opens the
-  template as a list and closes Settings), **New template**,
-  **Duplicate**, **Delete** and the name; the **week plan**, a template
-  per weekday; and a month of dates (amber: changed), with the chosen
-  date's template and **Edit day…**. See
-  [Templates and days](automation.md#templates-and-days).
-- **Music fill:** how long before the same track may play again (3 hours,
-  or once half of the other tracks of its step have aired, whichever comes
-  first; 0 turns either off), the same artist (30 minutes), the
-  **look-ahead** (30 minutes of music queued) and the **played tracks kept**
-  in its list (50).
-
-**Restore defaults** resets the rules; the rotations stay.
+The music fill's rotations and rules and the Log's templates and days
+are in their own windows, opened from their columns: see
+[Automation](automation.md).
 
 ## Keyboard shortcuts
 

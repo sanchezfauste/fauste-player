@@ -4,7 +4,7 @@ Automation keeps the station on air when nobody is in the studio. This
 version has the **music fill**, a player that chooses music by itself,
 from rules you set, and never stops for lack of a list, and the
 **Log** column, which runs the day's timed blocks, made from templates in
-Settings.
+the **Automation** window.
 The players you already use (P1 … Pn) are untouched: they stay yours for
 shows you prepare and play live.
 
@@ -102,32 +102,41 @@ next, double-click an item, or right-click it and choose **Play next**.
 ## Templates and days
 
 The Log plays each day from a **template**: a day of blocks. A new
-installation has one, "Base", for every day. Templates are made in
-Settings → **Automation**, under **Templates and days** (not on
-Android); the Log column changes only today, as above.
+installation has one, "Base", for every day. Templates are made in the
+**Automation** window (not on Android); the Log column changes only
+today, as above. Open the window with the gear (**Automation
+settings…**) in the Log column's header, from that header's right-click
+menu, by right-clicking the **Log** tile in the top bar (also while the
+column is hidden), or with its keyboard shortcut (see
+[Keyboard](keyboard.md)). It floats over the main window like the
+library: move it by its title bar, resize it from its edges, minimize,
+maximize or close it; it opens where you left it.
 
-![Settings, Automation, Templates and days: the Base and Weekend templates with Edit…, New template, Duplicate, Delete and the name; the week plan, Base from Monday to Friday and Weekend on Saturday and Sunday; the month with today chosen, the dates with changes in amber, the date's template and Edit day…](../images/guide/settings-plans.png)
+![The Automation window, Templates: the search, the Base and Weekend templates with New template, Duplicate, Delete and the name, and Base's blocks beside them](../images/guide/automation-templates.png)
 
-- **Templates.** Choose one and press **Edit…** (or double-click it) to
-  open it; **New template**, **Duplicate** and **Delete** are beside it,
-  and its name is below.
-- **Week plan.** Which template each weekday uses.
-- **Days.** Pick a date on the calendar (dates with changes are amber).
-  A date can use another template than its weekday's (a holiday on a
-  Thursday can use the weekend's). **Edit day…** opens that date, to
-  change its blocks for that date only; past dates cannot be changed.
+- **Templates.** The list on the left, with a **Search** box when you
+  have many; **New template**, **Duplicate** and **Delete** below it,
+  and the chosen template's name. The chosen template's blocks are on
+  the right, where you change them.
+- **Week and days.** On the left, which template each weekday uses
+  (the **week plan**) and the month (dates with changes are amber). On
+  the right, the chosen date: it can use another template than its
+  weekday's (a holiday on a Thursday can use the weekend's), and its
+  blocks, which you change for that date only. Today is edited in the
+  Log column; today and past dates show here read-only.
 
-A template or a date opens in its own window, which closes Settings. It
-is the same list as the Log column, and you change it the same way:
+![The Automation window, Week and days: the week plan, the month with today chosen, and today's blocks read-only with the note that today is edited in the Log](../images/guide/automation-week.png)
+
+**Edit template…**, on a block header's menu in the Log column, opens the
+template the block comes from, to change it for the days to come.
+
+A template's or a date's list is the same list as the Log column, and
+you change it the same way:
 the buttons at its bottom (Track…, Category track…, Music fill
 (rotation)…, Block…, which add below the row you select), tracks dragged from the library (or files from your file
 manager) onto a row, rows dragged to
 move them, the right-click menu of rows and the block headers' menu. It never
-plays, and it can stay open beside the library. Today's window shows
-what played and what plays, as the Log does; a day's window closes at
-midnight, when that day can no longer change.
-
-![A template open in its window: the Base template's blocks by start time, each with its station ID, its spots and the music fill after it, and Add at the bottom](../images/guide/template-popup.png)
+plays, and the window can stay open beside the library.
 
 A **category track** in a template plays one track of that category, a
 different one each time. The **Music fill** item chooses the rotation the
@@ -152,7 +161,7 @@ transport buttons, the fader and the track list. The difference is the
 list:
 
 - it **fills itself** from a **rotation** (below), always about half an
-  hour ahead (*look-ahead*, in Settings → Automation);
+  hour ahead (*look-ahead*, in the Music fill window's Rules);
 - it **trims itself**: it keeps the last 50 tracks it played and removes
   older ones, so it can run for weeks;
 - before a block of the log it may **swap songs it chose itself**
@@ -206,9 +215,31 @@ files that are missing) plays a song of the default rotation in its turn
 (any music, if the step is the default rotation's own), so the other
 steps keep their place: a station ID still comes between songs.
 
-Rotations are made in Settings → Automation:
+Rotations are made in the **Music fill** window: open it with the gear
+(**Music fill settings…**) in the Music fill column's header, from that
+header's right-click menu, by right-clicking the **Music fill** tile in
+the top bar, or with its keyboard shortcut. Its **Rotations** tab lists
+them on the left, with a **Search** box, the default marked with a star
+and the one playing now with a speaker; **New rotation**,
+**Duplicate**, **Make default** and **Delete rotation** are below. The
+chosen rotation's name and steps are on the right. Its **Rules** tab
+holds the rules below, with **Restore defaults** (it resets the rules;
+the rotations stay).
 
-![Settings, Automation: the rotations Music (the default) and Hits, the selected Music with its one step over all music, its counts At least and At most, and the start of Templates and days](../images/guide/settings-automation.png)
+- **The chosen rotation:** its **Name**, then one row per **step**: where
+  its tracks come from (a category with its subcategories, or *All* of a
+  kind), how many it plays each time (**At least** 0–99, **At most**
+  1–99; at least 0 lets the step sit out some turns), **Up**, **Down** and
+  **Remove**. **Add step** adds one at the end. A step whose category was
+  deleted says so. **New rotation** adds one that plays all music; the
+  last rotation cannot be deleted.
+- **Rules:** how long before the same track may play again (3 hours, or
+  once half of the other tracks of its step have aired, whichever comes
+  first; 0 turns either off), the same artist (30 minutes), the
+  **look-ahead** (30 minutes of music queued) and the **played tracks
+  kept** in its list (50).
+
+![The Music fill window, Rotations: the rotations Music (the default) and Hits, and the selected Music with its one step over all music, its counts At least and At most](../images/guide/music-fill-rotations.png)
 
 ## How it chooses
 
@@ -223,9 +254,8 @@ a fixed cycle. It also keeps apart:
 Everything that went on air counts, from the music fill, a player or the
 cartwall; pre-listening does not. When a small category cannot keep the
 rules, the music fill gives way rather than fall silent: first on the artist,
-then on the track. Settings → Automation has every value, and is where
-you make, rename and change rotations (see
-[Settings](settings.md#automation)).
+then on the track. The Music fill window's **Rules** tab has every
+value.
 
 Before a block of the log, the music fill also chooses its last songs by
 their length, so the music ends cleanly: the song that fades out when the

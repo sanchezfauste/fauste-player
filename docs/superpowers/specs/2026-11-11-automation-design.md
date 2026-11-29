@@ -2,6 +2,9 @@
 
 - **Date:** 2026-11-11.
 - **Status:** Approved (2026-11-11).
+- **Amended by:** [the Music fill and Automation windows spec](2026-11-28-music-fill-and-automation-windows-design.md)
+  (2026-11-28): rotations, templates, days and the rules are edited in
+  their own windows, not in Settings → Automation, which is gone.
 - **Amends:** [the main spec](2026-09-25-fauste-player-design.md) §1
   non-goals ("scheduling / clock-based automation": now a goal); [the track
   library spec](2026-11-01-track-library-design.md) §12 (this is the phase it
