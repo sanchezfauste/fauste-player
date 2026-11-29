@@ -197,6 +197,7 @@ schedule-playlist-name = Parrilla
 settings-title = Configuración
 settings-close = Cerrar
 settings-back = Volver a las secciones
+settings-tab-general = General
 settings-tab-outputs = Salidas de audio
 settings-tab-players = Players
 settings-tab-analysis = Análisis

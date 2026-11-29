@@ -452,17 +452,17 @@ fn settings_section(h: &mut H, section: &str) {
     h.run_steps(3);
 }
 
-/// EE1: the editor's row in Settings → Library, hidden where programs
+/// EE1: the editor's row in Settings → General, hidden where programs
 /// cannot be started; Clear forgets the program.
 #[test]
 fn the_settings_row_is_hidden_when_programs_cannot_be_launched() {
     let (mut h, _fake, _rx) = open_with(base(&[]), platform(false));
-    settings_section(&mut h, "Library");
+    settings_section(&mut h, "General");
     assert!(h.query_by_label("External editor").is_none());
     assert!(h.query_by_label("Choose…").is_none());
 
     let (mut h, fake, _rx) = open_with(base(&[]), platform(true));
-    settings_section(&mut h, "Library");
+    settings_section(&mut h, "General");
     assert!(h.query_by_label("External editor").is_some());
     assert!(h.query_by_label(EDITOR).is_some(), "the path is shown");
     h.get_by_role_and_label(Role::Button, "Clear").click();
@@ -481,7 +481,7 @@ fn the_settings_row_is_hidden_when_programs_cannot_be_launched() {
 fn choose_asks_for_a_file() {
     let fake_platform = platform(true);
     let (mut h, _fake, _rx) = open_with(base(&[]), fake_platform.clone());
-    settings_section(&mut h, "Library");
+    settings_section(&mut h, "General");
     h.get_by_role_and_label(Role::Button, "Choose…").click();
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
     while !fake_platform
@@ -641,4 +641,11 @@ fn opening_the_marker_menu_asks_for_a_check_of_its_track_once() {
         "the menu is open"
     );
     assert_eq!(checks(&rx), vec![cued]);
+}
+
+#[test]
+fn settings_library_no_longer_shows_the_editor() {
+    let (mut h, _fake, _rx) = open_with(base(&[]), platform(true));
+    settings_section(&mut h, "Library");
+    assert!(h.query_by_label("External editor").is_none());
 }

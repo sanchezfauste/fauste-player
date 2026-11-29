@@ -197,6 +197,7 @@ schedule-playlist-name = Programazioa
 settings-title = Ezarpenak
 settings-close = Itxi
 settings-back = Itzuli ataletara
+settings-tab-general = Orokorra
 settings-tab-outputs = Audio-irteerak
 settings-tab-players = Erreproduzitzaileak
 settings-tab-analysis = Analisia

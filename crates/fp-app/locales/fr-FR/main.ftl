@@ -197,6 +197,7 @@ schedule-playlist-name = Grille
 settings-title = Paramètres
 settings-close = Fermer
 settings-back = Retour aux sections
+settings-tab-general = Général
 settings-tab-outputs = Sorties audio
 settings-tab-players = Lecteurs
 settings-tab-analysis = Analyse

@@ -197,6 +197,7 @@ schedule-playlist-name = Sendeplan
 settings-title = Einstellungen
 settings-close = Schließen
 settings-back = Zurück zu den Bereichen
+settings-tab-general = Allgemein
 settings-tab-outputs = Audioausgänge
 settings-tab-players = Player
 settings-tab-analysis = Analyse

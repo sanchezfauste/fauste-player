@@ -197,6 +197,7 @@ schedule-playlist-name = Log
 settings-title = Settings
 settings-close = Close
 settings-back = Back to the sections
+settings-tab-general = General
 settings-tab-outputs = Audio outputs
 settings-tab-players = Players
 settings-tab-analysis = Analysis
