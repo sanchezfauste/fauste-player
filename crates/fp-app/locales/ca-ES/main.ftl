@@ -1102,3 +1102,5 @@ automation-search = Cerca plantilles
 automation-search-hint = Cerca
 automation-today-in-log = El dia d'avui s'edita al Log.
 automation-no-templates = No hi ha plantilles. Fes servir Plantilla nova per crear-ne una.
+shortcut-music-fill-window = Finestra del musicalitzador
+shortcut-automation-window = Finestra d'automatització

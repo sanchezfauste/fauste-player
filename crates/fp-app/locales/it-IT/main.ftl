@@ -1102,3 +1102,5 @@ automation-search = Cerca modelli
 automation-search-hint = Cerca
 automation-today-in-log = Oggi si modifica nel Log.
 automation-no-templates = Non ci sono modelli. Usa Nuovo modello per crearne uno.
+shortcut-music-fill-window = Finestra del riempitivo musicale
+shortcut-automation-window = Finestra dell'automazione

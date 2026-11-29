@@ -1102,3 +1102,5 @@ automation-search = Sjablonen zoeken
 automation-search-hint = Zoeken
 automation-today-in-log = Vandaag wordt in het Log bewerkt.
 automation-no-templates = Er zijn geen sjablonen. Gebruik Nieuw sjabloon om er een te maken.
+shortcut-music-fill-window = Venster Muziekvuller
+shortcut-automation-window = Venster Automatisering

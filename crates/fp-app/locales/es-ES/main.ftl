@@ -1102,3 +1102,5 @@ automation-search = Buscar plantillas
 automation-search-hint = Buscar
 automation-today-in-log = El día de hoy se edita en el Log.
 automation-no-templates = No hay plantillas. Usa Nueva plantilla para crear una.
+shortcut-music-fill-window = Ventana del musicalizador
+shortcut-automation-window = Ventana de automatización

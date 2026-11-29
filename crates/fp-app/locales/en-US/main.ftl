@@ -1102,3 +1102,5 @@ automation-search = Search templates
 automation-search-hint = Search
 automation-today-in-log = Today is edited in the Log.
 automation-no-templates = There are no templates. Use New template to make one.
+shortcut-music-fill-window = Music fill window
+shortcut-automation-window = Automation window

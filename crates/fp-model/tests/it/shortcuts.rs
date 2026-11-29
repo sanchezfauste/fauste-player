@@ -165,3 +165,16 @@ fn restart_and_previous_have_no_default_key() {
         );
     }
 }
+
+/// Windows spec OW5: the window shortcuts exist, with no key by default.
+#[test]
+fn window_actions_have_no_default_key() {
+    let d = default_shortcuts();
+    for action in [
+        ShortcutAction::MusicFillWindow,
+        ShortcutAction::AutomationWindow,
+    ] {
+        assert_eq!(chord_of(&d, action), None);
+        assert_eq!(action.position(), None);
+    }
+}

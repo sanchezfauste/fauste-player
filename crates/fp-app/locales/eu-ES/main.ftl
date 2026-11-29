@@ -1102,3 +1102,5 @@ automation-search = Bilatu txantiloiak
 automation-search-hint = Bilatu
 automation-today-in-log = Gaurko eguna Log-ean editatzen da.
 automation-no-templates = Ez dago txantiloirik. Erabili Txantiloi berria bat sortzeko.
+shortcut-music-fill-window = Musika-betegarriaren leihoa
+shortcut-automation-window = Automatizazioaren leihoa

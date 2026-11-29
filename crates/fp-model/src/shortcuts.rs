@@ -77,6 +77,12 @@ pub enum ShortcutAction {
     ToggleCartwall,
     NextCartPage,
     PreviousCartPage,
+    /// Windows spec OW5: opens or closes the Music fill window; no
+    /// default key.
+    MusicFillWindow,
+    /// Windows spec OW5: opens or closes the Automation window; no
+    /// default key.
+    AutomationWindow,
 }
 
 impl ShortcutAction {
@@ -94,7 +100,9 @@ impl ShortcutAction {
             Self::StopAllCarts
             | Self::ToggleCartwall
             | Self::NextCartPage
-            | Self::PreviousCartPage => None,
+            | Self::PreviousCartPage
+            | Self::MusicFillWindow
+            | Self::AutomationWindow => None,
         }
     }
 }
@@ -153,6 +161,8 @@ pub fn player_command(
         | ShortcutAction::StopAllCarts
         | ShortcutAction::ToggleCartwall
         | ShortcutAction::NextCartPage
-        | ShortcutAction::PreviousCartPage => return None,
+        | ShortcutAction::PreviousCartPage
+        | ShortcutAction::MusicFillWindow
+        | ShortcutAction::AutomationWindow => return None,
     })
 }

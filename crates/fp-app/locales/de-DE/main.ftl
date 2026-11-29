@@ -1102,3 +1102,5 @@ automation-search = Vorlagen suchen
 automation-search-hint = Suchen
 automation-today-in-log = Heute wird im Log bearbeitet.
 automation-no-templates = Es gibt keine Vorlagen. Lege mit Neue Vorlage eine an.
+shortcut-music-fill-window = Fenster Musikfüller
+shortcut-automation-window = Fenster Automatisierung

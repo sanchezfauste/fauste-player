@@ -219,3 +219,57 @@ fn an_open_window_in_the_saved_state_is_drawn_at_start() {
     assert!(editing(&h, "Music"));
     assert!(fake.take_sent().is_empty());
 }
+
+fn with_shortcut() -> AppState {
+    let (mut s, _) = rotations();
+    s.config.shortcuts.push(fp_model::Shortcut {
+        action: fp_model::ShortcutAction::MusicFillWindow,
+        chord: fp_model::KeyChord {
+            key: "M".into(),
+            ctrl: true,
+            alt: false,
+            shift: false,
+            command: false,
+        },
+    });
+    s
+}
+
+fn window_views(fake: &Fake) -> Vec<bool> {
+    fake.take_sent()
+        .into_iter()
+        .filter_map(|c| match c {
+            Command::SetWindowView {
+                window: WindowId::MusicFill,
+                view,
+            } => Some(view.open),
+            _ => None,
+        })
+        .collect()
+}
+
+/// OW5: the shortcut opens the window, then closes it.
+#[test]
+fn the_shortcut_opens_then_closes_the_music_fill_window() {
+    let (mut h, fake) = harness_sized(with_shortcut(), SCREEN, |ui| ui);
+    h.run_steps(2);
+    fake.take_sent();
+    h.key_press_modifiers(Modifiers::CTRL, egui::Key::M);
+    h.run_steps(3);
+    assert_eq!(window_views(&fake), vec![true]);
+    assert!(editing(&h, "Music"));
+    h.key_press_modifiers(Modifiers::CTRL, egui::Key::M);
+    h.run_steps(3);
+    assert_eq!(window_views(&fake), vec![false]);
+}
+
+#[test]
+fn the_shortcut_does_nothing_while_settings_is_open() {
+    let (mut h, fake) = harness_sized(with_shortcut(), SCREEN, |ui| ui);
+    h.get_by_label("Settings").click();
+    h.run_steps(2);
+    fake.take_sent();
+    h.key_press_modifiers(Modifiers::CTRL, egui::Key::M);
+    h.run_steps(3);
+    assert!(window_views(&fake).is_empty());
+}

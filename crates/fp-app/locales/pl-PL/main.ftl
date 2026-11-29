@@ -1137,3 +1137,5 @@ automation-search = Szukaj szablonów
 automation-search-hint = Szukaj
 automation-today-in-log = Dzisiejszy dzień edytuje się w Logu.
 automation-no-templates = Brak szablonów. Użyj Nowy szablon, aby go utworzyć.
+shortcut-music-fill-window = Okno wypełniacza muzycznego
+shortcut-automation-window = Okno automatyzacji

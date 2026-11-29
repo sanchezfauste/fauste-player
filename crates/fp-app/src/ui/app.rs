@@ -136,8 +136,11 @@ pub(crate) struct ViewState {
     /// The Music fill window (windows spec MW1).
     pub music_fill_window: super::music_fill_window::MusicFillUi,
     /// A floating window asked to open this frame (a hook, a button, a
-    /// shortcut); opened once the scene exists.
+    /// menu); opened once the scene exists.
     pub window_request: Option<fp_model::windows::WindowId>,
+    /// A window shortcut pressed this frame (OW5): closes the window when
+    /// it is open and in front, else opens it.
+    pub window_toggle: Option<fp_model::windows::WindowId>,
     /// The Automation window (windows spec AW1).
     pub automation_window: super::automation_window::AutomationUi,
     /// A plan the Automation window is asked to show this frame.
@@ -1309,6 +1312,9 @@ impl AppUi {
                 }
             }
         }
+        if let Some(window) = self.view.window_toggle.take() {
+            toggle_window(&ctx, &scene, &mut self.view, window);
+        }
         if let Some(target) = self.view.automation_request.take() {
             super::automation_window::open_on(&scene, &mut self.view, target);
         }
@@ -1982,6 +1988,17 @@ impl AppUi {
             ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
         }
         for action in fired {
+            // OW5: the windows open or close in the frame, once the scene
+            // exists.
+            let window = match action {
+                ShortcutAction::MusicFillWindow => Some(fp_model::windows::WindowId::MusicFill),
+                ShortcutAction::AutomationWindow => Some(fp_model::windows::WindowId::Automation),
+                _ => None,
+            };
+            if window.is_some() {
+                self.view.window_toggle = window;
+                continue;
+            }
             // An action that makes no sense now (R28) is ignored.
             if let Some(command) = shortcut_command(state, action)
                 && fp_model::command_available(state, &command)
@@ -2220,7 +2237,41 @@ fn shortcut_command(state: &AppState, action: ShortcutAction) -> Option<Command>
         ShortcutAction::ToggleCartwall => Command::SetCartwallOpen(!wall.open),
         ShortcutAction::NextCartPage => Command::ShowCartPage(page_step(1)?),
         ShortcutAction::PreviousCartPage => Command::ShowCartPage(page_step(-1)?),
+        // Handled by the interface (windows spec OW5).
+        ShortcutAction::MusicFillWindow | ShortcutAction::AutomationWindow => return None,
     })
+}
+
+/// OW5: a window open, not minimised and in front closes; otherwise it
+/// opens, un-minimised and in front.
+fn toggle_window(
+    ctx: &egui::Context,
+    scene: &Scene<'_>,
+    view_state: &mut ViewState,
+    window: fp_model::windows::WindowId,
+) {
+    use fp_model::windows::{WindowId, WindowView};
+    let id = match window {
+        WindowId::MusicFill => super::music_fill_window::ID,
+        WindowId::Automation => super::automation_window::ID,
+    };
+    let saved = scene.state.windows.get(window);
+    let layer = egui::LayerId::new(egui::Order::Middle, egui::Id::unique(id));
+    let on_top = ctx.memory(|m| m.areas().top_layer_id(egui::Order::Middle)) == Some(layer);
+    if saved.open && !saved.minimised && on_top {
+        scene.ctl.send(Command::SetWindowView {
+            window,
+            view: WindowView {
+                open: false,
+                ..saved.clone()
+            },
+        });
+    } else {
+        match window {
+            WindowId::MusicFill => super::music_fill_window::open(scene, view_state),
+            WindowId::Automation => super::automation_window::open(scene, view_state),
+        }
+    }
 }
 
 /// The status bar's label: the OS and the audio system the engine uses

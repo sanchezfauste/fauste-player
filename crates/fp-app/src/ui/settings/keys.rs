@@ -46,6 +46,8 @@ pub(crate) fn action_name(scene: &Scene<'_>, action: ShortcutAction) -> String {
         ShortcutAction::ToggleCartwall => t.tr("shortcut-toggle-cartwall"),
         ShortcutAction::NextCartPage => t.tr("shortcut-next-page"),
         ShortcutAction::PreviousCartPage => t.tr("shortcut-previous-page"),
+        ShortcutAction::MusicFillWindow => t.tr("shortcut-music-fill-window"),
+        ShortcutAction::AutomationWindow => t.tr("shortcut-automation-window"),
     }
 }
 
@@ -79,6 +81,13 @@ fn actions(scene: &Scene<'_>) -> Vec<ShortcutAction> {
         ShortcutAction::NextCartPage,
         ShortcutAction::PreviousCartPage,
     ]);
+    // The windows are desktop only (windows spec OW5).
+    if !cfg!(target_os = "android") {
+        out.extend([
+            ShortcutAction::MusicFillWindow,
+            ShortcutAction::AutomationWindow,
+        ]);
+    }
     out
 }
 
