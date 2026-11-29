@@ -295,7 +295,7 @@ cambia](library.md#when-a-file-changes).
 Las rotaciones del [musicalizador](automation.md), las plantillas y días
 de la Parrilla, y las reglas del musicalizador (no en Android).
 
-![Configuración, Automatización: las rotaciones Música (la por defecto) y Hits, la Música seleccionada con su único paso sobre toda la música, y el principio de Plantillas y días](../../images/guide/settings-automation.png)
+![Configuración, Automatización: las rotaciones Música (la por defecto) y Hits, la Música seleccionada con su único paso sobre toda la música, y el principio de Plantillas y días](../../images/guide/music-fill-rotations.png)
 
 - **Rotaciones:** la lista, con la por defecto marcada. **Nueva rotación**
   añade una que reproduce toda la música, **Hacer por defecto** convierte la

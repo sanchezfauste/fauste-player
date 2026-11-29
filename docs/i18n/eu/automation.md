@@ -123,7 +123,7 @@ Ezarpenak → **Automatizazioa** atalean egiten dira, **Txantiloiak eta egunak**
 azpian (ez Androiden); Programazioa zutabeak gaurkoa bakarrik aldatzen du,
 goian bezala.
 
-![Ezarpenak, Automatizazioa, Txantiloiak eta egunak: Oinarria eta Weekend txantiloiak Editatu…, Txantiloi berria, Bikoiztu, Ezabatu eta izenarekin; aste mota, Oinarria astelehenetik ostiralera eta Weekend larunbatean eta igandean; hilabetea gaur aukeratuta, aldaketak dituzten datak anbarrez, dataren txantiloia eta Editatu eguna…](../../images/guide/settings-plans.png)
+![Ezarpenak, Automatizazioa, Txantiloiak eta egunak: Oinarria eta Weekend txantiloiak Editatu…, Txantiloi berria, Bikoiztu, Ezabatu eta izenarekin; aste mota, Oinarria astelehenetik ostiralera eta Weekend larunbatean eta igandean; hilabetea gaur aukeratuta, aldaketak dituzten datak anbarrez, dataren txantiloia eta Editatu eguna…](../../images/guide/automation-week.png)
 
 - **Txantiloiak.** Aukeratu bat eta sakatu **Editatu…** (edo egin klik
   bikoitza haren gainean) irekitzeko; **Txantiloi berria**, **Bikoiztu** eta
@@ -146,7 +146,7 @@ daiteke liburutegiaren ondoan. Gaurko leihoak jo dena eta jotzen ari dena
 erakusten du, Programazioak bezala; egun baten leihoa gauerdian ixten da, egun
 hori jada aldatu ezin denean.
 
-![Txantiloi bat bere leihoan irekita: Oinarria txantiloiaren blokeak hasiera-orduaren arabera, bakoitza bere emisoraren identifikazioarekin, bere iragarkiekin eta ondoren musika-betegarriarekin, eta Gehitu behean](../../images/guide/template-popup.png)
+![Txantiloi bat bere leihoan irekita: Oinarria txantiloiaren blokeak hasiera-orduaren arabera, bakoitza bere emisoraren identifikazioarekin, bere iragarkiekin eta ondoren musika-betegarriarekin, eta Gehitu behean](../../images/guide/automation-templates.png)
 
 Txantiloi bateko **kategoriako pista** batek kategoria horretako pista bat
 jotzen du, aldi bakoitzean desberdina. **Musika-betegarria** elementuak
@@ -234,7 +234,7 @@ artean etortzen da oraindik.
 
 Errotazioak Ezarpenak → Automatizazioa atalean egiten dira:
 
-![Ezarpenak, Automatizazioa: Music (lehenetsia) eta Hits errotazioak, hautatutako Music bere urrats bakarrarekin musika guztiaren gainean, bere Gutxienez eta Gehienez kontagailuekin, eta Txantiloiak eta egunak ataleko hasiera](../../images/guide/settings-automation.png)
+![Ezarpenak, Automatizazioa: Music (lehenetsia) eta Hits errotazioak, hautatutako Music bere urrats bakarrarekin musika guztiaren gainean, bere Gutxienez eta Gehienez kontagailuekin, eta Txantiloiak eta egunak ataleko hasiera](../../images/guide/music-fill-rotations.png)
 
 ## Nola aukeratzen duen {#how-it-chooses}
 

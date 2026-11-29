@@ -290,7 +290,7 @@ fila non se mostra en Android, nin nas versións Flatpak e snap. Consulta
 As rotacións do [musicalizador](automation.md), os modelos e días da Grella, e
 as regras do musicalizador (non en Android).
 
-![Configuración, Automatización: as rotacións Music (a predeterminada) e Hits, a Music seleccionada co seu único paso sobre toda a música, e o comezo de Modelos e días](../../images/guide/settings-automation.png)
+![Configuración, Automatización: as rotacións Music (a predeterminada) e Hits, a Music seleccionada co seu único paso sobre toda a música, e o comezo de Modelos e días](../../images/guide/music-fill-rotations.png)
 
 - **Rotacións:** a lista, coa predeterminada marcada. **Nova rotación**
   engade unha que reproduce toda a música, **Facer predeterminada** converte

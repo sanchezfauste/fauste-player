@@ -55,7 +55,8 @@ guide/automation-columns.png 638,35,630,215 # Music fill: the song, cover, times
 guide/automation-columns.png 638,298,630,557 # Music fill: its list
 guide/automation-columns.png 1100,857,168,22 # Music fill: remaining total
 #
-# settings-plans.png (the crop 900x640+510+220): the calendar shows the
-# month of the run, with today chosen, and that date with its template.
-guide/settings-plans.png 215,430,300,160 # the calendar
-guide/settings-plans.png 540,430,340,100 # the chosen date and its template
+# automation-week.png (the Automation window, found on the screen): the
+# calendar shows the month of the run with today chosen, and the right
+# side today's template and plan, which depend on the date and the time.
+guide/automation-week.png 0,330,300,240 # the calendar
+guide/automation-week.png 285,75,815,580 # today's template and plan

@@ -189,7 +189,8 @@ fn rotations(ui: &mut Ui, scene: &Scene<'_>, st: &mut MusicFillUi) {
     );
     search.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, label.clone()));
     let wanted = fold(st.search.trim());
-    let buttons_height = 64.0;
+    // Two rows of buttons and their gaps.
+    let buttons_height = 84.0;
     let list_height = (list.available_height() - buttons_height).max(60.0);
     ScrollArea::vertical()
         .id_salt("music-fill-rotations")

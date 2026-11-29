@@ -273,3 +273,69 @@ fn the_shortcut_does_nothing_while_settings_is_open() {
     h.run_steps(3);
     assert!(window_views(&fake).is_empty());
 }
+
+/// The music fill and the Log exist, their columns shown.
+fn with_columns() -> AppState {
+    let (mut s, _) = rotations();
+    fp_model::filler::ensure(&mut s, "Music fill");
+    fp_model::automation::ensure(&mut s, "Log");
+    s.layout.hidden_players.clear();
+    s
+}
+
+fn plain(s: AppState) -> (H, std::sync::Arc<Fake>) {
+    let (mut h, fake) = harness_sized(s, SCREEN, |ui| ui);
+    h.run_steps(3);
+    fake.take_sent();
+    (h, fake)
+}
+
+/// OW1: the gear in the Music fill column's header.
+#[test]
+fn the_gear_in_the_music_fill_header_opens_its_window() {
+    let (mut h, _fake) = plain(with_columns());
+    assert!(!editing(&h, "Music"));
+    h.get_by_label("Music fill settings…").click();
+    h.run_steps(3);
+    assert!(editing(&h, "Music"));
+}
+
+/// OW2: the panel header's menu.
+#[test]
+fn the_panel_menu_opens_the_window() {
+    let (mut h, _fake) = plain(with_columns());
+    let gear = h.get_by_label("Music fill settings…").rect();
+    // The header's empty background, well left of its buttons.
+    let at = pos2(gear.left() - 40.0, gear.center().y);
+    h.event(Event::PointerMoved(at));
+    h.run_steps(1);
+    for pressed in [true, false] {
+        h.event(Event::PointerButton {
+            pos: at,
+            button: PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run_steps(2);
+    let items: Vec<_> = h.query_all_by_label("Music fill settings…").collect();
+    assert_eq!(items.len(), 2, "the gear and the menu entry");
+    items.last().unwrap().click();
+    h.run_steps(3);
+    assert!(editing(&h, "Music"));
+}
+
+/// OW3: the top bar tile's menu, with the column hidden.
+#[test]
+fn the_tile_menu_opens_the_window_while_the_panel_is_hidden() {
+    let mut s = with_columns();
+    let filler = s.filler.as_ref().unwrap().player;
+    s.layout.hidden_players.push(filler);
+    let (mut h, _fake) = plain(s);
+    assert!(h.query_by_label("Music fill settings…").is_none());
+    h.get_by_label("Show Music fill").click_secondary();
+    h.run_steps(2);
+    h.get_by_label("Music fill settings…").click();
+    h.run_steps(3);
+    assert!(editing(&h, "Music"));
+}

@@ -799,7 +799,7 @@ fn header(
         .as_ref()
         .map(|badge| GainBadgeLayout::new(ui, t, badge));
     let mut right_widths = vec![
-        super::panels::header_buttons_width(view_state),
+        super::panels::header_buttons_width(scene, view_state, Panel::Player(id)),
         CUE_WIDTH,
         widgets::segmented_width(ui, &segments),
     ];

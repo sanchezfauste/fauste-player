@@ -638,11 +638,28 @@ fn block_actions(
     } = header;
     let addable = open_at_end(scene, target, block, count);
     let editable = !locked(scene, target, block, 0);
-    if !addable && !editable {
+    // OW4: on the Log, a block that comes from a template opens it in the
+    // Automation window (the date's own blocks have none).
+    let template = match target {
+        EditTarget::Date(date) if log && origin != BlockOrigin::DateOnly => {
+            scene.state.schedule.template_for(date)
+        }
+        _ => None,
+    };
+    if !addable && !editable && template.is_none() {
         return;
     }
     let t = scene.i18n;
     let menu = |ui: &mut Ui, view_state: &mut ViewState| {
+        if let Some(template) = template {
+            if ui.button(t.tr("log-edit-template")).clicked() {
+                view_state.automation_request = Some(EditTarget::Template(template));
+                ui.close();
+            }
+            if addable || editable {
+                ui.separator();
+            }
+        }
         if addable {
             for kind in [AddKind::Track, AddKind::CategoryTrack, AddKind::MusicFill] {
                 let text = t.tr(kind.key());

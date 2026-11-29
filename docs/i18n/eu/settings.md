@@ -308,7 +308,7 @@ denean](library.md#when-a-file-changes).
 [Musika-betegarriaren](automation.md) errotazioak, Programazioaren txantiloiak
 eta egunak, eta musika-betegarriaren arauak (ez Androiden).
 
-![Ezarpenak, Automatizazioa: Music (lehenetsia) eta Hits errotazioak, hautatutako Music bere urrats bakarrarekin musika guztiaren gainean, eta Txantiloiak eta egunak ataleko hasiera](../../images/guide/settings-automation.png)
+![Ezarpenak, Automatizazioa: Music (lehenetsia) eta Hits errotazioak, hautatutako Music bere urrats bakarrarekin musika guztiaren gainean, eta Txantiloiak eta egunak ataleko hasiera](../../images/guide/music-fill-rotations.png)
 
 - **Errotazioak:** zerrenda, lehenetsia markatuta. **Errotazio berria** aukerak
   musika guztia jotzen duen bat gehitzen du, **Egin lehenetsi** aukerak

@@ -116,7 +116,7 @@ Une nouvelle installation en a un, « Base », pour tous les jours. Les modèles
 se font dans Paramètres → **Automatisation**, sous **Modèles et jours** (pas
 sur Android) ; la colonne Grille ne modifie que le jour même, comme ci-dessus.
 
-![Paramètres, Automatisation, Modèles et jours : les modèles Base et Weekend avec Modifier…, Nouveau modèle, Dupliquer, Supprimer et le nom ; la semaine type, Base du lundi au vendredi et Weekend le samedi et le dimanche ; le mois avec aujourd'hui choisi, les dates modifiées en ambre, le modèle de la date et Modifier le jour…](../../images/guide/settings-plans.png)
+![Paramètres, Automatisation, Modèles et jours : les modèles Base et Weekend avec Modifier…, Nouveau modèle, Dupliquer, Supprimer et le nom ; la semaine type, Base du lundi au vendredi et Weekend le samedi et le dimanche ; le mois avec aujourd'hui choisi, les dates modifiées en ambre, le modèle de la date et Modifier le jour…](../../images/guide/automation-week.png)
 
 - **Modèles.** Choisissez-en un et appuyez sur **Modifier…** (ou
   double-cliquez dessus) pour l'ouvrir ; **Nouveau modèle**, **Dupliquer** et
@@ -139,7 +139,7 @@ Elle ne joue jamais, et peut rester ouverte à côté de la bibliothèque. La
 fenêtre d'aujourd'hui montre ce qui a joué et ce qui joue, comme la Grille ;
 la fenêtre d'un jour se ferme à minuit, quand ce jour ne peut plus changer.
 
-![Un modèle ouvert dans sa fenêtre : les blocs du modèle Base par heure de début, chacun avec son indicatif de la station, ses spots et le remplissage musical après, et Ajouter en bas](../../images/guide/template-popup.png)
+![Un modèle ouvert dans sa fenêtre : les blocs du modèle Base par heure de début, chacun avec son indicatif de la station, ses spots et le remplissage musical après, et Ajouter en bas](../../images/guide/automation-templates.png)
 
 Un **titre de catégorie** dans un modèle joue une piste de cette catégorie,
 une différente à chaque fois. L'élément **Remplissage musical** choisit la
@@ -231,7 +231,7 @@ indicatif de la station vient toujours entre les chansons.
 
 Les rotations se font dans Paramètres → Automatisation :
 
-![Paramètres, Automatisation : les rotations Music (par défaut) et Hits, Music sélectionnée avec son unique étape sur toute la musique, ses nombres Au moins et Au plus, et le début de Modèles et jours](../../images/guide/settings-automation.png)
+![Paramètres, Automatisation : les rotations Music (par défaut) et Hits, Music sélectionnée avec son unique étape sur toute la musique, ses nombres Au moins et Au plus, et le début de Modèles et jours](../../images/guide/music-fill-rotations.png)
 
 ## Comment il choisit {#how-it-chooses}
 

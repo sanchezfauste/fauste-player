@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use egui::{Align, Align2, Color32, Layout, Rect, Sense, TextureHandle, Ui, UiBuilder, pos2, vec2};
 use egui_phosphor::regular as icon;
 use fp_model::layout::{DEFAULT_SIDE_SHARE, Dock, Panel};
+use fp_model::windows::WindowId;
 use fp_model::{AppState, Command, PlayerId, TrackId};
 
 use super::app::{Scene, ViewState};
@@ -221,6 +222,8 @@ fn player_splitter(
 struct TileContext {
     /// How many panels are shown (`Layout::shown_panels`).
     shown: usize,
+    /// A window a tile's menu asked for (OW3).
+    window_request: std::cell::Cell<Option<WindowId>>,
 }
 
 /// The room the layout button takes right of the tiles: its gap and its
@@ -231,13 +234,14 @@ const LAYOUT_BUTTON_ROOM: f32 = 4.0 + 4.0 + 24.0;
 /// one for the cartwall, lit while the panel is shown, then the layout
 /// menu. The tiles never reach `right` (where the clock and the buttons on
 /// the right begin): past it they scroll sideways, and the layout button
-/// stays outside the scroll, always reachable.
+/// stays outside the scroll, always reachable. Returns the window a
+/// tile's menu asked for (OW3).
 pub(crate) fn layout_controls(
     ui: &mut Ui,
     scene: &Scene<'_>,
     library: &super::library::state::LibraryUi,
     right: f32,
-) {
+) -> Option<WindowId> {
     // Centred on the bar's middle line, as the buttons on the right: the
     // tiles are not placed at the cursor's top.
     let bar = ui.max_rect();
@@ -247,35 +251,39 @@ pub(crate) fn layout_controls(
             .max_rect(area)
             .layout(Layout::left_to_right(Align::Center)),
     );
-    centred.scope(|ui| {
-        ui.spacing_mut().item_spacing = vec2(4.0, 0.0);
-        let t = scene.i18n;
-        let players = scene.state.player_ids();
-        let context = TileContext {
-            shown: scene.state.layout.shown_panels(&players),
-        };
-        let room = (right - ui.cursor().left() - LAYOUT_BUTTON_ROOM).max(0.0);
-        // An explicit salt: the players' row's scroll area is another child
-        // of the root, and the two must not share their state.
-        egui::ScrollArea::horizontal()
-            .id_salt("panel-tiles")
-            .max_width(room)
-            .auto_shrink([true, true])
-            .show(ui, |ui| {
-                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                    ui.spacing_mut().item_spacing = vec2(4.0, 0.0);
-                    for id in &players {
-                        let name = super::player_name(t, scene.state, *id);
-                        panel_tile(ui, scene, &context, Panel::Player(*id), &name);
-                    }
-                    let name = t.tr("layout-panel-carts");
-                    panel_tile(ui, scene, &context, Panel::Cartwall, &name);
-                    library_tile(ui, scene, library);
+    centred
+        .scope(|ui| {
+            ui.spacing_mut().item_spacing = vec2(4.0, 0.0);
+            let t = scene.i18n;
+            let players = scene.state.player_ids();
+            let context = TileContext {
+                shown: scene.state.layout.shown_panels(&players),
+                window_request: std::cell::Cell::new(None),
+            };
+            let room = (right - ui.cursor().left() - LAYOUT_BUTTON_ROOM).max(0.0);
+            // An explicit salt: the players' row's scroll area is another child
+            // of the root, and the two must not share their state.
+            egui::ScrollArea::horizontal()
+                .id_salt("panel-tiles")
+                .max_width(room)
+                .auto_shrink([true, true])
+                .show(ui, |ui| {
+                    ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                        ui.spacing_mut().item_spacing = vec2(4.0, 0.0);
+                        for id in &players {
+                            let name = super::player_name(t, scene.state, *id);
+                            panel_tile(ui, scene, &context, Panel::Player(*id), &name);
+                        }
+                        let name = t.tr("layout-panel-carts");
+                        panel_tile(ui, scene, &context, Panel::Cartwall, &name);
+                        library_tile(ui, scene, library);
+                    });
                 });
-            });
-        ui.add_space(4.0);
-        layout_menu(ui, scene);
-    });
+            ui.add_space(4.0);
+            layout_menu(ui, scene);
+            context.window_request.get()
+        })
+        .inner
 }
 
 /// One panel tile: a click hides or shows the panel (RL7). Its label says
@@ -324,6 +332,16 @@ fn panel_tile(ui: &mut Ui, scene: &Scene<'_>, context: &TileContext, panel: Pane
                 panel_layout::PanelActivity::Idle => {}
             }
         });
+    // OW3: the Log's and the music fill's tile open their window, shown
+    // or hidden.
+    if let Some(window) = panel_window(scene.state, panel) {
+        response.context_menu(|ui| {
+            if ui.button(t.tr(window_entry_key(window))).clicked() {
+                context.window_request.set(Some(window));
+                ui.close();
+            }
+        });
+    }
     let tip = if layout.locked {
         t.tr("error-layout-locked")
     } else if last {
@@ -531,6 +549,24 @@ pub(crate) fn header_button_style() -> TileStyle {
     }
 }
 
+/// The floating window a panel's gear opens (windows spec OW1–OW3): the
+/// Log's is the Automation window, the music fill's the Music fill window.
+pub(crate) fn panel_window(state: &AppState, panel: Panel) -> Option<WindowId> {
+    match panel {
+        Panel::Player(id) if state.is_schedule(id) => Some(WindowId::Automation),
+        Panel::Player(id) if state.is_filler(id) => Some(WindowId::MusicFill),
+        _ => None,
+    }
+}
+
+/// The label of the entry that opens `window`.
+pub(crate) fn window_entry_key(window: WindowId) -> &'static str {
+    match window {
+        WindowId::MusicFill => "music-fill-settings",
+        WindowId::Automation => "automation-settings",
+    }
+}
+
 /// The width of the two header buttons and the gap between them.
 pub(crate) const HEADER_BUTTONS_WIDTH: f32 = 2.0 * HEADER_BUTTON_SIZE + HEADER_BUTTONS_SPACING;
 
@@ -609,12 +645,32 @@ pub(crate) fn header_buttons(
     {
         hide_panel(scene, panel);
     }
+    // OW1: the gear of the Log and the music fill, left of Hide.
+    if let Some(window) = panel_window(scene.state, panel) {
+        let label = t.tr(window_entry_key(window));
+        if widgets::tile_without_tooltip(ui, size, &label, true, style, |p, r, c| {
+            p.text(
+                r.center(),
+                Align2::CENTER_CENTER,
+                icon::GEAR_SIX,
+                font(12.0),
+                c,
+            );
+        })
+        .on_hover_text(label)
+        .clicked()
+        {
+            view_state.window_request = Some(window);
+        }
+    }
 }
 
 /// The room `header_buttons` takes.
-pub(crate) fn header_buttons_width(view_state: &ViewState) -> f32 {
+pub(crate) fn header_buttons_width(scene: &Scene<'_>, view_state: &ViewState, panel: Panel) -> f32 {
     if view_state.phone_active {
         0.0
+    } else if panel_window(scene.state, panel).is_some() {
+        HEADER_BUTTONS_WIDTH + HEADER_BUTTON_SIZE + HEADER_BUTTONS_SPACING
     } else {
         HEADER_BUTTONS_WIDTH
     }
@@ -638,6 +694,14 @@ pub(crate) fn header_menu(
     response.context_menu(|ui| {
         let t = scene.i18n;
         ui.set_min_width(160.0);
+        // OW2: the panel's window first.
+        if let Some(window) = panel_window(scene.state, panel) {
+            if ui.button(t.tr(window_entry_key(window))).clicked() {
+                view_state.window_request = Some(window);
+                ui.close();
+            }
+            ui.separator();
+        }
         if is_maximised(view_state, panel) {
             if ui.button(t.tr("layout-restore")).clicked() {
                 toggle_maximise(scene, view_state, panel);

@@ -290,7 +290,7 @@ di-lo. A linha não é mostrada no Android, nem nas versões Flatpak e snap. Ver
 As rotações do [musicalizador](automation.md), os modelos e dias da Grelha, e
 as regras do musicalizador (não no Android).
 
-![Definições, Automatização: as rotações Music (a predefinida) e Hits, a Music selecionada com o seu único passo sobre toda a música, e o início de Modelos e dias](../../images/guide/settings-automation.png)
+![Definições, Automatização: as rotações Music (a predefinida) e Hits, a Music selecionada com o seu único passo sobre toda a música, e o início de Modelos e dias](../../images/guide/music-fill-rotations.png)
 
 - **Rotações:** a lista, com a predefinida marcada. **Nova rotação**
   adiciona uma que reproduz toda a música, **Tornar predefinida** torna a

@@ -113,7 +113,7 @@ Ustawienia → **Automatyzacja**, w sekcji **Szablony i dni** (nie w
 Androidzie); kolumna Ramówka zmienia tylko dzisiejszy dzień, jak opisano
 wyżej.
 
-![Ustawienia, Automatyzacja, Szablony i dni: szablony Podstawowy i Weekend z Edytuj…, Nowy szablon, Duplikuj, Usuń i nazwą; tydzień wzorcowy, Podstawowy od poniedziałku do piątku i Weekend w sobotę i niedzielę; miesiąc z wybranym dniem dzisiejszym, daty ze zmianami na bursztynowo, szablon daty i Edytuj dzień…](../../images/guide/settings-plans.png)
+![Ustawienia, Automatyzacja, Szablony i dni: szablony Podstawowy i Weekend z Edytuj…, Nowy szablon, Duplikuj, Usuń i nazwą; tydzień wzorcowy, Podstawowy od poniedziałku do piątku i Weekend w sobotę i niedzielę; miesiąc z wybranym dniem dzisiejszym, daty ze zmianami na bursztynowo, szablon daty i Edytuj dzień…](../../images/guide/automation-week.png)
 
 - **Szablony.** Wybierz jeden i naciśnij **Edytuj…** (albo kliknij go
   dwukrotnie), aby go otworzyć; **Nowy szablon**, **Duplikuj** i **Usuń** są
@@ -134,7 +134,7 @@ zostać otwarte obok biblioteki. Okno dzisiejszego dnia pokazuje, co zagrało i
 co gra, jak Ramówka; okno dnia zamyka się o północy, gdy tego dnia nie można
 już zmienić.
 
-![Szablon otwarty w swoim oknie: bloki szablonu Podstawowy według godziny rozpoczęcia, każdy z sygnałem stacji, spotami i po nich wypełniaczem muzycznym, oraz Dodaj na dole](../../images/guide/template-popup.png)
+![Szablon otwarty w swoim oknie: bloki szablonu Podstawowy według godziny rozpoczęcia, każdy z sygnałem stacji, spotami i po nich wypełniaczem muzycznym, oraz Dodaj na dole](../../images/guide/automation-templates.png)
 
 **Utwór z kategorii** w szablonie gra jeden utwór z tej kategorii, za każdym
 razem inny. Element **Wypełniacz muzyczny** wybiera rotację, którą wypełniacz
@@ -216,7 +216,7 @@ między piosenkami.
 
 Rotacje tworzy się w Ustawienia → Automatyzacja:
 
-![Ustawienia, Automatyzacja: rotacje Music (domyślna) i Hits, zaznaczona Music z jednym krokiem obejmującym całą muzykę, jej liczby Co najmniej i Co najwyżej oraz początek sekcji Szablony i dni](../../images/guide/settings-automation.png)
+![Ustawienia, Automatyzacja: rotacje Music (domyślna) i Hits, zaznaczona Music z jednym krokiem obejmującym całą muzykę, jej liczby Co najmniej i Co najwyżej oraz początek sekcji Szablony i dni](../../images/guide/music-fill-rotations.png)
 
 ## Jak wybiera {#how-it-chooses}
 

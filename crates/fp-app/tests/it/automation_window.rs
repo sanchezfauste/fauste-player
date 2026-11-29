@@ -719,3 +719,62 @@ fn the_log_has_no_edit_button() {
     let (h, _fake) = support::harness(s);
     assert!(h.query_by_label("Edit log").is_none());
 }
+
+/// `with_templates`, the Log column shown.
+fn with_log() -> AppState {
+    let (mut s, _, _) = with_templates();
+    s.layout.hidden_players.clear();
+    s
+}
+
+/// OW1: the gear in the Log's header.
+#[test]
+fn the_gear_in_the_log_header_opens_the_automation_window() {
+    let (mut h, _fake) = support::harness_sized(with_log(), egui::vec2(1400.0, 900.0), |ui| ui);
+    h.run_steps(3);
+    h.get_by_label("Automation settings…").click();
+    h.run_steps(3);
+    assert!(h.query_by_label("Template · Base").is_some());
+}
+
+/// OW4: Edit template… on a block header of the Log.
+#[test]
+fn edit_template_on_a_block_header_opens_its_template() {
+    let s = with_log();
+    // Every weekday uses Base: the block's template is Base.
+    let (mut h, _fake) = support::harness_sized(s, egui::vec2(1400.0, 900.0), |ui| ui);
+    h.run_steps(3);
+    h.query_all_by_label_contains("10:00")
+        .next()
+        .unwrap()
+        .click();
+    h.run_steps(2);
+    h.get_by_label("Edit template…").click();
+    h.run_steps(3);
+    assert!(h.query_by_label("Template · Base").is_some());
+}
+
+/// OW4: a block of its date alone has no template to edit.
+#[test]
+fn a_date_only_block_has_no_edit_template() {
+    let mut s = with_log();
+    let today = s.local_now.date();
+    apply(
+        &mut s,
+        Command::EditPlan {
+            target: EditTarget::Date(today),
+            edit: LogEdit::AddBlock {
+                start: fp_model::local_time::TimeOfDay::hms(15, 0, 0).unwrap(),
+            },
+        },
+    )
+    .unwrap();
+    let (mut h, _fake) = support::harness_sized(s, egui::vec2(1400.0, 900.0), |ui| ui);
+    h.run_steps(3);
+    h.query_all_by_label_contains("15:00")
+        .next()
+        .unwrap()
+        .click();
+    h.run_steps(2);
+    assert!(h.query_by_label("Edit template…").is_none());
+}

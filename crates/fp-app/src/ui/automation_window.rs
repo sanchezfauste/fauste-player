@@ -27,6 +27,9 @@ const DEFAULT_SIZE: egui::Vec2 = vec2(1100.0, 680.0);
 const MIN_SIZE: egui::Vec2 = vec2(760.0, 460.0);
 /// The width of the list column (AW2).
 const LIST_WIDTH: f32 = 260.0;
+/// The width of the week plan and the month (AW3): the month's seven
+/// columns and the weekday combos with their names.
+const WEEK_WIDTH: f32 = 300.0;
 const TABS_HEIGHT: f32 = 36.0;
 /// The plan's heading and its footer, as a player's.
 const HEADING_HEIGHT: f32 = 28.0;
@@ -194,7 +197,11 @@ fn contents(
         }
     }
     let rest = Rect::from_min_max(pos2(body.left(), tabs.bottom()), body.max).shrink(12.0);
-    let left = Rect::from_min_size(rest.min, vec2(LIST_WIDTH, rest.height()));
+    let width = match st.tab {
+        AutomationTab::Templates => LIST_WIDTH,
+        AutomationTab::WeekAndDays => WEEK_WIDTH,
+    };
+    let left = Rect::from_min_size(rest.min, vec2(width, rest.height()));
     let right = Rect::from_min_max(pos2(left.right() + 16.0, rest.top()), rest.max);
     let mut left_ui = ui.new_child(
         UiBuilder::new()

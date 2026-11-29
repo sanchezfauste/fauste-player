@@ -299,7 +299,7 @@ dice. La riga non è mostrata su Android, né nelle build Flatpak e snap. Vedi
 Le rotazioni del [riempitivo musicale](automation.md), i modelli e giorni del
 Palinsesto e le regole del riempitivo musicale (non su Android).
 
-![Impostazioni, Automazione: le rotazioni Music (la predefinita) e Hits, la Music selezionata con il suo unico passo su tutta la musica, e l'inizio di Modelli e giorni](../../images/guide/settings-automation.png)
+![Impostazioni, Automazione: le rotazioni Music (la predefinita) e Hits, la Music selezionata con il suo unico passo su tutta la musica, e l'inizio di Modelli e giorni](../../images/guide/music-fill-rotations.png)
 
 - **Rotazioni:** l'elenco, con la predefinita contrassegnata. **Nuova
   rotazione** ne aggiunge una che riproduce tutta la musica, **Rendi

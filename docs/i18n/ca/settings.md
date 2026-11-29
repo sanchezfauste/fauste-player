@@ -294,7 +294,7 @@ fitxer canvia](library.md#when-a-file-changes).
 Les rotacions del [musicalitzador](automation.md), les plantilles i dies de la
 Graella, i les regles del musicalitzador (no a Android).
 
-![Configuració, Automatització: les rotacions Música (la per defecte) i Hits, la Música seleccionada amb el seu únic pas sobre tota la música, i el començament de Plantilles i dies](../../images/guide/settings-automation.png)
+![Configuració, Automatització: les rotacions Música (la per defecte) i Hits, la Música seleccionada amb el seu únic pas sobre tota la música, i el començament de Plantilles i dies](../../images/guide/music-fill-rotations.png)
 
 - **Rotacions:** la llista, amb la per defecte marcada. **Nova rotació** n'afegeix
   una que reprodueix tota la música, **Fes-la per defecte** converteix la

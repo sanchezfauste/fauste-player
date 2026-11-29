@@ -305,7 +305,7 @@ change](library.md#when-a-file-changes).
 Les rotations du [remplissage musical](automation.md), les modèles et jours de
 la Grille, et les règles du remplissage musical (pas sur Android).
 
-![Paramètres, Automatisation : les rotations Music (par défaut) et Hits, Music sélectionnée avec son unique étape sur toute la musique, et le début de Modèles et jours](../../images/guide/settings-automation.png)
+![Paramètres, Automatisation : les rotations Music (par défaut) et Hits, Music sélectionnée avec son unique étape sur toute la musique, et le début de Modèles et jours](../../images/guide/music-fill-rotations.png)
 
 - **Rotations :** la liste, avec celle par défaut marquée. **Nouvelle
   rotation** en ajoute une qui joue toute la musique, **Définir par défaut**

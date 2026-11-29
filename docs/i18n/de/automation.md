@@ -116,7 +116,7 @@ Eine neue Installation hat eine, „Basis“, für jeden Tag. Vorlagen entstehen
 in Einstellungen → **Automatisierung** unter **Vorlagen und Tage** (nicht
 unter Android); die Spalte Sendeplan ändert nur heute, wie oben.
 
-![Einstellungen, Automatisierung, Vorlagen und Tage: die Vorlagen Basis und Weekend mit Bearbeiten…, Neue Vorlage, Duplizieren, Löschen und dem Namen; der Wochenplan, Basis von Montag bis Freitag und Weekend am Samstag und Sonntag; der Monat mit heute gewählt, die Daten mit Änderungen in Bernstein, die Vorlage des Datums und Tag bearbeiten…](../../images/guide/settings-plans.png)
+![Einstellungen, Automatisierung, Vorlagen und Tage: die Vorlagen Basis und Weekend mit Bearbeiten…, Neue Vorlage, Duplizieren, Löschen und dem Namen; der Wochenplan, Basis von Montag bis Freitag und Weekend am Samstag und Sonntag; der Monat mit heute gewählt, die Daten mit Änderungen in Bernstein, die Vorlage des Datums und Tag bearbeiten…](../../images/guide/automation-week.png)
 
 - **Vorlagen.** Wähle eine und drücke **Bearbeiten…** (oder doppelklicke
   sie), um sie zu öffnen; **Neue Vorlage**, **Duplizieren** und **Löschen**
@@ -140,7 +140,7 @@ und kann neben der Bibliothek offen bleiben. Das Fenster von heute zeigt, was
 gespielt hat und was spielt, wie der Sendeplan; das Fenster eines Tages
 schließt sich um Mitternacht, wenn sich dieser Tag nicht mehr ändern lässt.
 
-![Eine Vorlage in ihrem Fenster: die Blöcke der Vorlage Basis nach Startzeit, jeder mit seiner Senderkennung, seinen Spots und danach dem Musikfüller, und Hinzufügen unten](../../images/guide/template-popup.png)
+![Eine Vorlage in ihrem Fenster: die Blöcke der Vorlage Basis nach Startzeit, jeder mit seiner Senderkennung, seinen Spots und danach dem Musikfüller, und Hinzufügen unten](../../images/guide/automation-templates.png)
 
 Ein **Kategorie-Titel** in einer Vorlage spielt einen Track dieser Kategorie,
 jedes Mal einen anderen. Das Element **Musikfüller** wählt die Rotation, die
@@ -228,7 +228,7 @@ Senderkennung kommt weiterhin zwischen den Titeln.
 
 Rotationen werden in Einstellungen → Automatisierung erstellt:
 
-![Einstellungen, Automatisierung: die Rotationen Music (der Standard) und Hits, die gewählte Music mit ihrem einen Schritt über die gesamte Musik, ihren Zahlen Mindestens und Höchstens und dem Anfang von Vorlagen und Tage](../../images/guide/settings-automation.png)
+![Einstellungen, Automatisierung: die Rotationen Music (der Standard) und Hits, die gewählte Music mit ihrem einen Schritt über die gesamte Musik, ihren Zahlen Mindestens und Höchstens und dem Anfang von Vorlagen und Tage](../../images/guide/music-fill-rotations.png)
 
 ## Wie er auswählt {#how-it-chooses}
 

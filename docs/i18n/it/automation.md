@@ -116,7 +116,7 @@ modelli si creano in Impostazioni → **Automazione**, sotto **Modelli e
 giorni** (non su Android); la colonna Palinsesto modifica solo oggi, come
 sopra.
 
-![Impostazioni, Automazione, Modelli e giorni: i modelli Base e Weekend con Modifica…, Nuovo modello, Duplica, Elimina e il nome; la settimana tipo, Base dal lunedì al venerdì e Weekend il sabato e la domenica; il mese con oggi scelto, le date con modifiche in ambra, il modello della data e Modifica giorno…](../../images/guide/settings-plans.png)
+![Impostazioni, Automazione, Modelli e giorni: i modelli Base e Weekend con Modifica…, Nuovo modello, Duplica, Elimina e il nome; la settimana tipo, Base dal lunedì al venerdì e Weekend il sabato e la domenica; il mese con oggi scelto, le date con modifiche in ambra, il modello della data e Modifica giorno…](../../images/guide/automation-week.png)
 
 - **Modelli.** Scegline uno e premi **Modifica…** (o fai doppio clic) per
   aprirlo; **Nuovo modello**, **Duplica** ed **Elimina** sono accanto, e il
@@ -139,7 +139,7 @@ aperta accanto alla libreria. La finestra di oggi mostra ciò che è andato in
 onda e ciò che suona, come il Palinsesto; la finestra di un giorno si chiude a
 mezzanotte, quando quel giorno non può più cambiare.
 
-![Un modello aperto nella sua finestra: i blocchi del modello Base per ora di inizio, ciascuno con il suo identificativo della stazione, i suoi spot e il riempitivo musicale dopo, e Aggiungi in fondo](../../images/guide/template-popup.png)
+![Un modello aperto nella sua finestra: i blocchi del modello Base per ora di inizio, ciascuno con il suo identificativo della stazione, i suoi spot e il riempitivo musicale dopo, e Aggiungi in fondo](../../images/guide/automation-templates.png)
 
 Un **brano di categoria** in un modello riproduce un brano di quella
 categoria, ogni volta uno diverso. L'elemento **Riempitivo musicale** sceglie
@@ -227,7 +227,7 @@ identificativo della stazione arriva sempre tra i brani.
 
 Le rotazioni si creano in Impostazioni → Automazione:
 
-![Impostazioni, Automazione: le rotazioni Music (la predefinita) e Hits, la Music selezionata con il suo unico passo su tutta la musica, i suoi conteggi Almeno e Al massimo, e l'inizio di Modelli e giorni](../../images/guide/settings-automation.png)
+![Impostazioni, Automazione: le rotazioni Music (la predefinita) e Hits, la Music selezionata con il suo unico passo su tutta la musica, i suoi conteggi Almeno e Al massimo, e l'inizio di Modelli e giorni](../../images/guide/music-fill-rotations.png)
 
 ## Come sceglie {#how-it-chooses}
 
