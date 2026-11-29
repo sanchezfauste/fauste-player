@@ -17,6 +17,7 @@ mod library;
 mod loudness_edit;
 pub mod media_browser;
 pub mod music;
+mod music_fill_window;
 mod notice;
 pub mod panel_layout;
 mod panels;

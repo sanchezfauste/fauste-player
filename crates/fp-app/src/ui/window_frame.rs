@@ -180,6 +180,12 @@ pub(crate) fn dragged_rect(start: Rect, grip: Grip, delta: Vec2, area: Rect, min
     }
 }
 
+/// Moves the window `id` above the other windows (WF5).
+pub(crate) fn bring_to_front(ctx: &egui::Context, id: &str) {
+    let layer = egui::LayerId::new(egui::Order::Middle, Id::unique(id));
+    ctx.memory_mut(|m| m.areas_mut().move_to_top(layer));
+}
+
 /// Draws the window of `saved` inside `area`, with `body` in the rectangle
 /// under the title bar (not while minimised).
 pub(crate) fn show(

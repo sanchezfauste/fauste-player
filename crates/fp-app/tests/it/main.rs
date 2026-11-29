@@ -47,6 +47,7 @@ mod media_browser_ui;
 mod meter_view;
 mod midi_settings;
 mod music;
+mod music_fill_window;
 mod music_ui;
 mod new_playlist_ui;
 mod next_row_ui;

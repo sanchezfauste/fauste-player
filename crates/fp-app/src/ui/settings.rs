@@ -221,7 +221,7 @@ impl SettingsState {
 }
 
 /// Applies `edit` to a copy of the configuration and sends it if it changed.
-fn update(scene: &Scene<'_>, edit: impl FnOnce(&mut Config)) {
+pub(crate) fn update(scene: &Scene<'_>, edit: impl FnOnce(&mut Config)) {
     let mut config = scene.state.config.clone();
     edit(&mut config);
     let _ = config.validate();
@@ -641,7 +641,7 @@ fn select(scene: &Scene<'_>, st: &mut SettingsState, section: Section) {
 }
 
 /// A plain Settings button, as wide as its label; true when clicked.
-fn button(ui: &mut Ui, text: &str) -> bool {
+pub(crate) fn button(ui: &mut Ui, text: &str) -> bool {
     widgets::text_button(ui, None, text, true, TileStyle::plain()).clicked()
 }
 
@@ -856,7 +856,7 @@ pub(super) const LABEL_WIDTH: f32 = 180.0;
 /// A settings row: the label (and hint) in a fixed column on the left, the
 /// control filling the rest. `control` gets the label's id, for
 /// `labelled_by`.
-pub(super) fn labelled_row<R>(
+pub(crate) fn labelled_row<R>(
     ui: &mut Ui,
     label: &str,
     hint: Option<&str>,
@@ -1010,7 +1010,7 @@ pub(super) fn latency_hint(
 }
 
 /// `labelled_row` for controls that name themselves.
-pub(super) fn row(ui: &mut Ui, label: &str, hint: Option<&str>, control: impl FnOnce(&mut Ui)) {
+pub(crate) fn row(ui: &mut Ui, label: &str, hint: Option<&str>, control: impl FnOnce(&mut Ui)) {
     labelled_row(ui, label, hint, |ui, _| control(ui));
 }
 
@@ -1019,7 +1019,7 @@ pub(super) fn row(ui: &mut Ui, label: &str, hint: Option<&str>, control: impl Fn
 /// never past the column; the shown choice is shortened when
 /// the column is narrower, and whole on hover. The open list (`menu`) shows
 /// every choice in full.
-pub(super) fn fitted_combo(
+pub(crate) fn fitted_combo(
     ui: &mut Ui,
     id_salt: impl egui::AsIdSalt,
     shown: String,
@@ -1053,7 +1053,7 @@ pub(super) fn fitted_combo(
 }
 
 /// A small upper-case heading over a group of rows.
-pub(super) fn caption(ui: &mut Ui, text: &str) {
+pub(crate) fn caption(ui: &mut Ui, text: &str) {
     ui.add(
         egui::Label::new(
             RichText::new(text.to_uppercase())
@@ -1065,7 +1065,7 @@ pub(super) fn caption(ui: &mut Ui, text: &str) {
 }
 
 /// A line of explanation, wrapped to the section's width.
-pub(super) fn note(ui: &mut Ui, text: &str, color: Color32) {
+pub(crate) fn note(ui: &mut Ui, text: &str, color: Color32) {
     ui.add(
         egui::Label::new(RichText::new(text).font(font(12.0)).color(color))
             .selectable(false)
@@ -1105,7 +1105,7 @@ fn view_selector(ui: &mut Ui, scene: &Scene<'_>, view: OutputsView) {
 }
 
 /// A slider whose accessible name is `label` (the row shows the same text).
-pub(super) fn slider<T: egui::emath::Numeric>(
+pub(crate) fn slider<T: egui::emath::Numeric>(
     ui: &mut Ui,
     value: &mut T,
     range: std::ops::RangeInclusive<T>,

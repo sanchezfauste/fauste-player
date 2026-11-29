@@ -133,6 +133,11 @@ pub(crate) struct ViewState {
     pub log_selection: Option<super::schedule::LogSelection>,
     /// A row just added, to bring into view once its list shows it.
     pub log_reveal: Option<(super::schedule::LogSelection, f64)>,
+    /// The Music fill window (windows spec MW1).
+    pub music_fill_window: super::music_fill_window::MusicFillUi,
+    /// A floating window asked to open this frame (a hook, a button, a
+    /// shortcut); opened once the scene exists.
+    pub window_request: Option<fp_model::windows::WindowId>,
     /// The template or date open in its popup (rework AR21).
     pub plan_window: Option<fp_model::log_edit::EditTarget>,
     /// Settings asked for `plan_window` this frame (Edit…, Edit day…): it
@@ -914,6 +919,12 @@ impl AppUi {
         self.view.plan_window = Some(target);
     }
 
+    /// Opens the Music fill window, as its panel's gear does. Used by tests.
+    #[cfg(feature = "test-hooks")]
+    pub fn open_music_fill_window(&mut self) {
+        self.view.window_request = Some(fp_model::windows::WindowId::MusicFill);
+    }
+
     /// Makes the next frame panic. Used to test panic isolation.
     #[cfg(feature = "test-hooks")]
     pub fn fail_next_frame(&mut self) {
@@ -1283,7 +1294,16 @@ impl AppUi {
         ui.allocate_rect(full, Sense::hover());
         // The library window and the CUE windows float over the screen; the
         // dialogs below stay on top.
+        if let Some(window) = self.view.window_request.take() {
+            match window {
+                fp_model::windows::WindowId::MusicFill => {
+                    super::music_fill_window::open(&scene, &mut self.view)
+                }
+                fp_model::windows::WindowId::Automation => {}
+            }
+        }
         super::library::draw(&ctx, &scene, &mut self.view);
+        super::music_fill_window::draw(&ctx, &scene, &mut self.view);
         super::plan_window::draw(&ctx, &scene, &mut self.view);
         super::schedule::log_dialog(&ctx, &scene, &mut self.view);
         cue_window::show_all(&ctx, &scene, &mut self.view);
