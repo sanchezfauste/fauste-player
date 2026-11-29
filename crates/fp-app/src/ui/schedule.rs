@@ -731,7 +731,9 @@ fn drop_tracks(
     // layer (not under a window over it), as on a playlist (Q4.6).
     let files_here =
         pointer.is_some_and(|p| r.contains(p) && ctx.layer_id_at(p) == Some(response.layer_id));
-    if locked(scene, target, block, index) {
+    // A read-only plan (today's or a past date's in the Automation window,
+    // drawn disabled; windows spec AW3) takes nothing, as a locked row.
+    if locked(scene, target, block, index) || !response.enabled() {
         if files_here {
             view_state.file_drop_refused = true;
         }

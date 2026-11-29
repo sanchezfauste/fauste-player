@@ -339,3 +339,35 @@ fn the_tile_menu_opens_the_window_while_the_panel_is_hidden() {
     h.run_steps(3);
     assert!(editing(&h, "Music"));
 }
+
+/// Final review, Important 2 (MW3): the copy is selected, so an edit
+/// right after goes to it, not to the original.
+#[test]
+fn duplicate_selects_the_copy() {
+    let (mut h, _fake) = open(rotations().0);
+    h.get_by_label("Hits").click();
+    h.run_steps(2);
+    h.get_by_label("Duplicate").click();
+    h.run_steps(3);
+    assert!(editing(&h, "Hits (copy)"));
+}
+
+/// Final review, Important 3: the shortcut does nothing while the
+/// window's own Restore defaults question is open.
+#[test]
+fn the_shortcut_does_nothing_while_restore_asks() {
+    let (mut h, fake) = harness_sized(with_shortcut(), SCREEN, |mut ui| {
+        ui.open_music_fill_window();
+        ui
+    });
+    h.run_steps(4);
+    h.get_by_label("Rules").click();
+    h.run_steps(2);
+    h.get_by_label("Restore defaults").click();
+    h.run_steps(2);
+    fake.take_sent();
+    h.key_press_modifiers(Modifiers::CTRL, egui::Key::M);
+    h.run_steps(3);
+    assert!(window_views(&fake).is_empty());
+    assert!(h.query_by_label("Restore").is_some(), "the question stays");
+}

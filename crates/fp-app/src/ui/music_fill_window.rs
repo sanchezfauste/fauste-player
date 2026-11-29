@@ -47,6 +47,16 @@ pub(crate) struct MusicFillUi {
     name: Option<(RotationId, String)>,
     /// Restore defaults waits for an answer.
     confirm_restore: bool,
+    /// Duplicate was pressed (MW3): the rotations there were then; the one
+    /// that appears is selected once the snapshot holds it.
+    duplicating: Option<Vec<RotationId>>,
+}
+
+impl MusicFillUi {
+    /// Restore defaults is asking (a modal of the window's own).
+    pub(crate) fn asking(&self) -> bool {
+        self.confirm_restore
+    }
 }
 
 /// Opens the window, or brings it to the front un-minimised.
@@ -72,7 +82,10 @@ pub(crate) fn draw(ctx: &egui::Context, scene: &Scene<'_>, view_state: &mut View
     let area = match view_state.middle {
         Some(area) if saved.open && !view_state.phone_active => area,
         _ => {
-            view_state.music_fill_window.frame.reset();
+            let st = &mut view_state.music_fill_window;
+            st.frame.reset();
+            // A question left open goes with the window.
+            st.confirm_restore = false;
             return;
         }
     };
@@ -157,6 +170,14 @@ fn contents(ui: &mut Ui, scene: &Scene<'_>, st: &mut MusicFillUi, body: Rect) {
 fn rotations(ui: &mut Ui, scene: &Scene<'_>, st: &mut MusicFillUi) {
     let t = scene.i18n;
     let rotations = &scene.state.rotations;
+    // MW3: the copy Duplicate made is selected once it is there.
+    if let Some(known) = &st.duplicating
+        && let Some(copy) = rotations.iter().find(|r| !known.contains(&r.id))
+    {
+        st.selected = Some(copy.id);
+        st.name = None;
+        st.duplicating = None;
+    }
     // The selection follows a rotation deleted meanwhile to the default.
     if st.selected.and_then(|id| rotations.get(id)).is_none() {
         st.selected = rotations.default_id();
@@ -257,6 +278,7 @@ fn rotations(ui: &mut Ui, scene: &Scene<'_>, st: &mut MusicFillUi) {
             && let Some(r) = rotations.get(id)
         {
             let name = t.tr_args("music-fill-copy-name", &[("name", r.name.clone().into())]);
+            st.duplicating = Some(rotations.iter().map(|r| r.id).collect());
             scene
                 .ctl
                 .send(Command::DuplicateRotation { rotation: id, name });

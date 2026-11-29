@@ -1996,7 +1996,12 @@ impl AppUi {
                 _ => None,
             };
             if window.is_some() {
-                self.view.window_toggle = window;
+                // Not under a dialog of the windows' own (the plan's Add or
+                // Change time, Restore defaults): it would close with them.
+                let asking = self.view.log_dialog.is_some() || self.view.music_fill_window.asking();
+                if !asking {
+                    self.view.window_toggle = window;
+                }
                 continue;
             }
             // An action that makes no sense now (R28) is ignored.

@@ -778,3 +778,81 @@ fn a_date_only_block_has_no_edit_template() {
     h.run_steps(2);
     assert!(h.query_by_label("Edit template…").is_none());
 }
+
+/// Final review, Important 1: today's plan in the window is read-only
+/// (AW3): a library track dropped on it changes nothing.
+#[test]
+fn a_track_dropped_on_todays_plan_changes_nothing() {
+    let (s, _, _) = with_templates();
+    let today = s.local_now.date();
+    let (mut h, fake) = open(s, EditTarget::Date(today));
+    fake.take_sent();
+    let at = h.get_by_label_contains("Top of the Hour").rect().left_top() + egui::vec2(4.0, 1.0);
+    h.event(egui::Event::PointerMoved(at));
+    h.run();
+    fp_app::ui::app::AppUi::start_track_drag(&h.ctx, vec![fp_model::TrackId(1)]);
+    h.run();
+    h.event(egui::Event::PointerButton {
+        pos: at,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: egui::Modifiers::NONE,
+    });
+    h.run();
+    assert!(edits(&fake.take_sent()).is_empty());
+}
+
+/// Final review, Important 1: nor does a file dropped on it.
+#[test]
+fn a_file_dropped_on_todays_plan_changes_nothing() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = fp_app::ui::files::canonical_path(dir.path()).join("new.wav");
+    std::fs::write(&file, b"x").unwrap();
+    let (s, _, _) = with_templates();
+    let today = s.local_now.date();
+    let (mut h, fake) = open(s, EditTarget::Date(today));
+    let at = h.get_by_label_contains("Top of the Hour").rect().left_top() + egui::vec2(4.0, 1.0);
+    h.hover_at(at);
+    h.step();
+    fake.take_sent();
+    h.input_mut()
+        .dropped_files
+        .push(std::sync::Arc::new(Dropped(file)));
+    for _ in 0..40 {
+        h.run_steps(1);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    let sent = fake.take_sent();
+    assert!(edits(&sent).is_empty(), "{sent:?}");
+    assert!(
+        !sent
+            .iter()
+            .any(|c| matches!(c, Command::InsertPaths { .. }))
+    );
+}
+
+/// Final review, Important 3: the shortcut does nothing while a dialog of
+/// the window's plan is open.
+#[test]
+fn the_shortcut_does_nothing_while_the_plans_dialog_is_open() {
+    let (mut s, base, _) = with_templates();
+    s.config.shortcuts.push(fp_model::Shortcut {
+        action: fp_model::ShortcutAction::AutomationWindow,
+        chord: fp_model::KeyChord {
+            key: "A".into(),
+            ctrl: true,
+            alt: false,
+            shift: false,
+            command: false,
+        },
+    });
+    let (mut h, fake) = open(s, EditTarget::Template(base));
+    h.get_by_label("Block…").click();
+    h.run();
+    assert!(h.query_by_label("OK").is_some());
+    fake.take_sent();
+    h.key_press_modifiers(egui::Modifiers::CTRL, egui::Key::A);
+    h.run_steps(3);
+    assert!(fake.state.load().windows.automation.open);
+    assert!(h.query_by_label("OK").is_some(), "the dialog stays");
+}

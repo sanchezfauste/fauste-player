@@ -158,8 +158,8 @@ The maintainer chose 1 (2026-11-28).
     footer: + Track…, Category track…, Music fill, Block…, the row and
     block header menus, drag and drop).
   - With none selected, the first template is selected.
-- **AW3. Week and days tab.** Left: the week plan (a template per weekday).
-  Right: the month grid (amber: dates with changes), the chosen date's
+- **AW3. Week and days tab.** Left: the week plan (a template per weekday)
+  and, under it, the month grid (amber: dates with changes). Right: the chosen date's
   template choice and its plan below it, edited in place as a template's
   (a date's plan is edited as the popup does today). Past dates show and
   cannot be edited (AR19). **Today** shows read-only too, with the note
