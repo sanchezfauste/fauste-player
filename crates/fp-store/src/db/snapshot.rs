@@ -26,6 +26,7 @@ const KV_IDS: &str = "ids";
 const KV_CARTWALL: &str = "cartwall_session";
 const KV_LAYOUT: &str = "layout";
 const KV_LIBRARY_VIEW: &str = "library_view";
+const KV_WINDOWS: &str = "windows";
 const KV_DEFAULT_ROTATION: &str = "default_rotation";
 const KV_FILLER: &str = "filler";
 const KV_WEEK_PLAN: &str = "week_plan";
@@ -43,6 +44,8 @@ pub struct Snapshot {
     pub cartwall: CartwallSession,
     pub layout: Layout,
     pub library_view: LibraryView,
+    /// The Music fill and Automation windows (windows spec PS1).
+    pub windows: fp_model::windows::Windows,
     pub cart_pages: Vec<CartPage>,
     /// The music filler's rotations, in display order (schema 3).
     pub rotations: Vec<Rotation>,
@@ -83,6 +86,7 @@ impl Snapshot {
             cartwall: state.cartwall.session(),
             layout: state.layout.clone(),
             library_view: state.library_view.clone(),
+            windows: state.windows.clone(),
             cart_pages: state.cartwall.pages.clone(),
             rotations: state.rotations.iter().cloned().collect(),
             default_rotation: state.rotations.default_id(),
@@ -164,6 +168,7 @@ pub fn read_checked(db: &Db) -> Read {
         cartwall: read_kv(conn, KV_CARTWALL, "the cartwall session", &mut warnings),
         layout: read_layout(conn, &mut warnings),
         library_view: read_library_view(conn, &mut warnings),
+        windows: read_windows(conn, &mut warnings),
         cart_pages: read_cart_pages(conn, &mut warnings),
         rotations: read_rotations(conn, &mut warnings),
         default_rotation: read_kv(conn, KV_DEFAULT_ROTATION, "default rotation", &mut warnings),
@@ -656,6 +661,26 @@ fn read_layout(conn: &Connection, warnings: &mut Notes) -> Layout {
     fp_model::layout::lenient_layout(value).unwrap_or_default()
 }
 
+/// The floating windows (windows spec PS1): none saved is the default
+/// (closed); a record that is not an object is reported and the default
+/// is used; a bad field takes its default.
+fn read_windows(conn: &Connection, warnings: &mut Notes) -> fp_model::windows::Windows {
+    use fp_model::windows::Windows;
+    let Some(text) = kv_text(conn, KV_WINDOWS, warnings) else {
+        return Windows::default();
+    };
+    match serde_json::from_str::<Value>(&text) {
+        Ok(value @ Value::Object(_)) => {
+            fp_model::windows::lenient_windows(value).unwrap_or_default()
+        }
+        Ok(_) | Err(_) => {
+            warnings
+                .push("session: the saved windows are not valid; the default is used".to_owned());
+            Windows::default()
+        }
+    }
+}
+
 fn read_library_view(conn: &Connection, warnings: &mut Notes) -> LibraryView {
     let Some(text) = kv_text(conn, KV_LIBRARY_VIEW, warnings) else {
         return LibraryView::default();
@@ -875,6 +900,7 @@ pub fn write_full(db: &mut Db, snap: &Snapshot) -> Result<(), StoreError> {
     write_kv(&tx, KV_CARTWALL, &snap.cartwall)?;
     write_kv(&tx, KV_LAYOUT, &snap.layout)?;
     write_kv(&tx, KV_LIBRARY_VIEW, &snap.library_view)?;
+    write_kv(&tx, KV_WINDOWS, &snap.windows)?;
     for (index, rotation) in snap.rotations.iter().enumerate() {
         upsert_doc(&tx, "rotations", rotation.id.0, index, rotation)?;
     }
@@ -1087,6 +1113,9 @@ pub fn write_changes(db: &mut Db, old: &Snapshot, new: &Snapshot) -> Result<(), 
     }
     if old.library_view != new.library_view {
         write_kv(&tx, KV_LIBRARY_VIEW, &new.library_view)?;
+    }
+    if old.windows != new.windows {
+        write_kv(&tx, KV_WINDOWS, &new.windows)?;
     }
     if old.layout != new.layout {
         write_kv(&tx, KV_LAYOUT, &new.layout)?;

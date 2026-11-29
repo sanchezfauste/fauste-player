@@ -134,6 +134,28 @@ pub fn good_rect([x, y, w, h]: [f32; 4]) -> bool {
 }
 
 impl LibraryView {
+    /// The window's place and state, as the other floating windows keep
+    /// theirs (windows spec WF1).
+    pub fn window(&self) -> crate::windows::WindowView {
+        crate::windows::WindowView {
+            open: self.open,
+            rect: self.rect,
+            minimised: self.minimised,
+            maximised: self.maximised,
+        }
+    }
+
+    /// The view with the window's place and state of `window`.
+    pub fn with_window(self, window: crate::windows::WindowView) -> LibraryView {
+        LibraryView {
+            open: window.open,
+            rect: window.rect,
+            minimised: window.minimised,
+            maximised: window.maximised,
+            ..self
+        }
+    }
+
     /// The view with what `categories` no longer holds or what is not a
     /// usable size removed: an unknown selection becomes `All`.
     pub fn repaired(mut self, categories: &Categories) -> LibraryView {

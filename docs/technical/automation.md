@@ -4,8 +4,8 @@ The design is the [automation spec](../superpowers/specs/2026-11-11-automation-d
 (rules `AU<n>`). This page describes what is implemented so far: the music
 filler's selection rules and player, the schedule's data model, running
 the schedule and its as-run log, pure functions in `fp-model`. The
-Log column, the template and date popup and Settings → Automation are
-described in [ui](ui.md).
+Log column and the Music fill and Automation windows are described in
+[ui](ui.md).
 
 ## Time and randomness (`wall_time.rs`)
 
@@ -362,8 +362,8 @@ rules for the Log (`log_availability`).
 ## Editing the Log, a template or a date (`log_edit.rs`)
 
 `Command::EditPlan { target: EditTarget, edit: LogEdit }` (rework
-AR17–AR22). `EditTarget::Date(date)` is the Log (live) or a date's popup;
-`EditTarget::Template(id)` is a template's popup: its edits go through
+AR17–AR22). `EditTarget::Date(date)` is the Log (live) or a date's plan in the Automation window;
+`EditTarget::Template(id)` is a template's plan in the Automation window: its edits go through
 `update_block`, `add_block` and `remove_block`, are never locked and never
 reload the Log (a template reaches a date through `Schedule::day`, AU12).
 An edit to the template's block on air, while its date follows the
@@ -407,7 +407,7 @@ on air, shown `OnAir` while `fill_is_current`.
 template (its blocks by start, dated today, origin `Template`) or one date
 (`day_starts`). Today's rows are `schedule_view`'s for today, statuses
 included; a template's and any other date's are all `Coming`, with
-nothing next or late (the popup never plays).
+nothing next or late (the Automation window's plan never plays).
 
 `log_edit::apply` restores the schedule when an edit is refused
 (`Command` contract: on `Err` the state is unchanged), since a move
@@ -421,11 +421,11 @@ library.
 `log_edit::landing(items, index, adding)` says where the last of the
 inserted items lands (as `Insert` places them), so the interface selects
 the row it just added (AR19c). In `fp-app`, `ViewState::log_selection`
-is the row selected on the Log or in a popup (`schedule::LogSelection`:
+is the row selected on the Log or in the Automation window (`schedule::LogSelection`:
 the list, the target, the block and the item, or `None` for the
 header); `schedule::selected_place` turns it into where the footer's Add
 goes (below the row, a header's block at its start) when that place is
-not locked, else Add goes to the end of next's block (the popup: its last
+not locked, else Add goes to the end of next's block (the Automation window's plan: its last
 block not played). `schedule::insert_at` sends the `Insert` (Add and a
 library drop) and selects the landing row; `ViewState::log_reveal`
 scrolls it into view once the list shows it.

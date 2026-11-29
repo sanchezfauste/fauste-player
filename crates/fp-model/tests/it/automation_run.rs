@@ -193,6 +193,7 @@ fn after_a_restart_automation_is_stopped_and_silent() {
         automation: s.automation_session(|_| 10.0),
         schedule: s.schedule.clone(),
         library_view: Default::default(),
+        windows: Default::default(),
         config: s.config.clone(),
         library: s.library.clone(),
         categories: s.categories.clone(),

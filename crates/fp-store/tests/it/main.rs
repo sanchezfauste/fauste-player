@@ -18,3 +18,4 @@ mod schedule_store;
 mod session_layout;
 mod store_roundtrip;
 mod support;
+mod windows_store;

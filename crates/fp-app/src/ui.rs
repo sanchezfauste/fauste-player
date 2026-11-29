@@ -2,6 +2,7 @@
 
 pub mod about;
 pub mod app;
+mod automation_window;
 pub mod cart_view;
 mod cartwall;
 pub mod controller;
@@ -17,13 +18,13 @@ mod library;
 mod loudness_edit;
 pub mod media_browser;
 pub mod music;
+mod music_fill_window;
 mod notice;
 pub mod panel_layout;
 mod panels;
 pub mod pending;
 pub mod phone_library;
 mod phone_prelisten;
-mod plan_window;
 mod player;
 pub mod playlist_files;
 pub(crate) mod playlist_keys;
@@ -42,6 +43,7 @@ pub mod view;
 mod wave_panel;
 pub mod wave_view;
 pub mod widgets;
+mod window_frame;
 
 /// The name the operator sees for a player: "Music" for the music filler,
 /// "Schedule" for the schedule's player (automation spec §8.1), `P<n>` among

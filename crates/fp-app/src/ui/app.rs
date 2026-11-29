@@ -133,11 +133,18 @@ pub(crate) struct ViewState {
     pub log_selection: Option<super::schedule::LogSelection>,
     /// A row just added, to bring into view once its list shows it.
     pub log_reveal: Option<(super::schedule::LogSelection, f64)>,
-    /// The template or date open in its popup (rework AR21).
-    pub plan_window: Option<fp_model::log_edit::EditTarget>,
-    /// Settings asked for `plan_window` this frame (Edit…, Edit day…): it
-    /// closes, whatever was open before.
-    pub plan_requested: bool,
+    /// The Music fill window (windows spec MW1).
+    pub music_fill_window: super::music_fill_window::MusicFillUi,
+    /// A floating window asked to open this frame (a hook, a button, a
+    /// menu); opened once the scene exists.
+    pub window_request: Option<fp_model::windows::WindowId>,
+    /// A window shortcut pressed this frame (OW5): closes the window when
+    /// it is open and in front, else opens it.
+    pub window_toggle: Option<fp_model::windows::WindowId>,
+    /// The Automation window (windows spec AW1).
+    pub automation_window: super::automation_window::AutomationUi,
+    /// A plan the Automation window is asked to show this frame.
+    pub automation_request: Option<fp_model::log_edit::EditTarget>,
     /// What a phone shows (mobile spec §6); unused elsewhere.
     pub phone: super::touch::PhoneView,
     /// The phone's Music screen (phone layout spec §9), the Library tab's
@@ -907,11 +914,23 @@ impl AppUi {
         egui::DragAndDrop::set_payload(ctx, DragTracks { tracks });
     }
 
-    /// Opens a template or a date in its popup, as Settings does. Used by
+    /// Opens the Automation window, as its panel's gear does. Used by
     /// tests.
     #[cfg(feature = "test-hooks")]
-    pub fn open_plan_window(&mut self, target: fp_model::log_edit::EditTarget) {
-        self.view.plan_window = Some(target);
+    pub fn open_automation_window(&mut self) {
+        self.view.window_request = Some(fp_model::windows::WindowId::Automation);
+    }
+
+    /// Opens the Automation window on a template or a date. Used by tests.
+    #[cfg(feature = "test-hooks")]
+    pub fn open_automation_plan(&mut self, target: fp_model::log_edit::EditTarget) {
+        self.view.automation_request = Some(target);
+    }
+
+    /// Opens the Music fill window, as its panel's gear does. Used by tests.
+    #[cfg(feature = "test-hooks")]
+    pub fn open_music_fill_window(&mut self) {
+        self.view.window_request = Some(fp_model::windows::WindowId::MusicFill);
     }
 
     /// Makes the next frame panic. Used to test panic isolation.
@@ -1283,8 +1302,25 @@ impl AppUi {
         ui.allocate_rect(full, Sense::hover());
         // The library window and the CUE windows float over the screen; the
         // dialogs below stay on top.
+        if let Some(window) = self.view.window_request.take() {
+            match window {
+                fp_model::windows::WindowId::MusicFill => {
+                    super::music_fill_window::open(&scene, &mut self.view)
+                }
+                fp_model::windows::WindowId::Automation => {
+                    super::automation_window::open(&scene, &mut self.view)
+                }
+            }
+        }
+        if let Some(window) = self.view.window_toggle.take() {
+            toggle_window(&ctx, &scene, &mut self.view, window);
+        }
+        if let Some(target) = self.view.automation_request.take() {
+            super::automation_window::open_on(&scene, &mut self.view, target);
+        }
         super::library::draw(&ctx, &scene, &mut self.view);
-        super::plan_window::draw(&ctx, &scene, &mut self.view);
+        super::music_fill_window::draw(&ctx, &scene, &mut self.view);
+        super::automation_window::draw(&ctx, &scene, &mut self.view);
         super::schedule::log_dialog(&ctx, &scene, &mut self.view);
         cue_window::show_all(&ctx, &scene, &mut self.view);
         super::loudness_edit::popup(&ctx, &scene, &mut self.view);
@@ -1952,6 +1988,22 @@ impl AppUi {
             ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
         }
         for action in fired {
+            // OW5: the windows open or close in the frame, once the scene
+            // exists.
+            let window = match action {
+                ShortcutAction::MusicFillWindow => Some(fp_model::windows::WindowId::MusicFill),
+                ShortcutAction::AutomationWindow => Some(fp_model::windows::WindowId::Automation),
+                _ => None,
+            };
+            if window.is_some() {
+                // Not under a dialog of the windows' own (the plan's Add or
+                // Change time, Restore defaults): it would close with them.
+                let asking = self.view.log_dialog.is_some() || self.view.music_fill_window.asking();
+                if !asking {
+                    self.view.window_toggle = window;
+                }
+                continue;
+            }
             // An action that makes no sense now (R28) is ignored.
             if let Some(command) = shortcut_command(state, action)
                 && fp_model::command_available(state, &command)
@@ -2190,7 +2242,41 @@ fn shortcut_command(state: &AppState, action: ShortcutAction) -> Option<Command>
         ShortcutAction::ToggleCartwall => Command::SetCartwallOpen(!wall.open),
         ShortcutAction::NextCartPage => Command::ShowCartPage(page_step(1)?),
         ShortcutAction::PreviousCartPage => Command::ShowCartPage(page_step(-1)?),
+        // Handled by the interface (windows spec OW5).
+        ShortcutAction::MusicFillWindow | ShortcutAction::AutomationWindow => return None,
     })
+}
+
+/// OW5: a window open, not minimised and in front closes; otherwise it
+/// opens, un-minimised and in front.
+fn toggle_window(
+    ctx: &egui::Context,
+    scene: &Scene<'_>,
+    view_state: &mut ViewState,
+    window: fp_model::windows::WindowId,
+) {
+    use fp_model::windows::{WindowId, WindowView};
+    let id = match window {
+        WindowId::MusicFill => super::music_fill_window::ID,
+        WindowId::Automation => super::automation_window::ID,
+    };
+    let saved = scene.state.windows.get(window);
+    let layer = egui::LayerId::new(egui::Order::Middle, egui::Id::unique(id));
+    let on_top = ctx.memory(|m| m.areas().top_layer_id(egui::Order::Middle)) == Some(layer);
+    if saved.open && !saved.minimised && on_top {
+        scene.ctl.send(Command::SetWindowView {
+            window,
+            view: WindowView {
+                open: false,
+                ..saved.clone()
+            },
+        });
+    } else {
+        match window {
+            WindowId::MusicFill => super::music_fill_window::open(scene, view_state),
+            WindowId::Automation => super::automation_window::open(scene, view_state),
+        }
+    }
 }
 
 /// The status bar's label: the OS and the audio system the engine uses
@@ -2393,7 +2479,10 @@ fn top_bar(
     }
     // RL15: the panel tiles and the layout menu, on the left, 12 points
     // clear of the right-hand block.
-    panels::layout_controls(ui, scene, &view_state.library, right_edge - 12.0);
+    if let Some(window) = panels::layout_controls(ui, scene, &view_state.library, right_edge - 12.0)
+    {
+        view_state.window_request = Some(window);
+    }
 }
 
 /// The top bar's right-hand block, laid out from the right end: the clock,

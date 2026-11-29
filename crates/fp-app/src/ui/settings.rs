@@ -17,8 +17,6 @@ use fp_model::{
 
 use super::app::{Scene, ViewState};
 
-#[cfg(not(target_os = "android"))]
-mod automation;
 pub(crate) mod carts;
 mod columns;
 mod devices;
@@ -29,8 +27,6 @@ mod loudness;
 mod meters;
 #[cfg(not(target_os = "android"))]
 mod midi;
-#[cfg(not(target_os = "android"))]
-mod plans;
 #[cfg(not(target_os = "android"))]
 mod remote;
 use super::format;
@@ -74,8 +70,6 @@ pub(crate) enum Section {
     Playlists,
     Cartwall,
     Library,
-    #[cfg(not(target_os = "android"))]
-    Automation,
     Shortcuts,
     #[cfg(not(target_os = "android"))]
     Midi,
@@ -100,9 +94,6 @@ pub(crate) struct SettingsState {
     pub(super) midi_learning: Option<fp_model::MidiAction>,
     #[cfg(not(target_os = "android"))]
     pub(super) remote: remote::RemoteState,
-    /// Settings → Automation: the rotation being edited and its name draft.
-    #[cfg(not(target_os = "android"))]
-    pub(super) automation: automation::AutomationState,
     /// The section whose "Restore defaults" waits for an answer.
     pub(super) confirm_restore: Option<SettingsSection>,
     backends: Option<Vec<BackendChoice>>,
@@ -221,7 +212,7 @@ impl SettingsState {
 }
 
 /// Applies `edit` to a copy of the configuration and sends it if it changed.
-fn update(scene: &Scene<'_>, edit: impl FnOnce(&mut Config)) {
+pub(crate) fn update(scene: &Scene<'_>, edit: impl FnOnce(&mut Config)) {
     let mut config = scene.state.config.clone();
     edit(&mut config);
     let _ = config.validate();
@@ -465,11 +456,6 @@ pub(crate) fn show(
     if modal.should_close() && !capturing {
         open = false;
     }
-    // AR21: a template or a date opened from Automation closes Settings
-    // (it is modal; the popup floats over the main window).
-    if std::mem::take(&mut view_state.plan_requested) {
-        open = false;
-    }
     Outcome { open, apply_now }
 }
 
@@ -513,10 +499,6 @@ fn body(
                             Section::Playlists => playlists(ui, scene, st),
                             Section::Cartwall => carts::section(ui, scene, st),
                             Section::Library => library::section(ui, scene, view_state),
-                            #[cfg(not(target_os = "android"))]
-                            Section::Automation => {
-                                automation::section(ui, scene, view_state, st);
-                            }
                             Section::Shortcuts => keys::section(ui, scene, st),
                             #[cfg(not(target_os = "android"))]
                             Section::Midi => midi::section(ui, scene, st, deps.midi),
@@ -641,7 +623,7 @@ fn select(scene: &Scene<'_>, st: &mut SettingsState, section: Section) {
 }
 
 /// A plain Settings button, as wide as its label; true when clicked.
-fn button(ui: &mut Ui, text: &str) -> bool {
+pub(crate) fn button(ui: &mut Ui, text: &str) -> bool {
     widgets::text_button(ui, None, text, true, TileStyle::plain()).clicked()
 }
 
@@ -668,12 +650,6 @@ const SECTIONS: &[(Section, &str, &str)] = &[
         "settings-tab-cartwall",
     ),
     (Section::Library, icon::BOOKS, "settings-tab-library"),
-    #[cfg(not(target_os = "android"))]
-    (
-        Section::Automation,
-        icon::SHUFFLE,
-        "settings-tab-automation",
-    ),
     (Section::Shortcuts, icon::KEYBOARD, "settings-tab-shortcuts"),
     #[cfg(not(target_os = "android"))]
     (Section::Midi, icon::PIANO_KEYS, "settings-tab-midi"),
@@ -692,8 +668,6 @@ fn restorable(section: Section) -> Option<SettingsSection> {
         Section::Analysis => Some(SettingsSection::Analysis),
         Section::Loudness => Some(SettingsSection::Loudness),
         Section::Shortcuts => Some(SettingsSection::Shortcuts),
-        #[cfg(not(target_os = "android"))]
-        Section::Automation => Some(SettingsSection::Automation),
         Section::General
         | Section::Outputs
         | Section::Playlists
@@ -856,7 +830,7 @@ pub(super) const LABEL_WIDTH: f32 = 180.0;
 /// A settings row: the label (and hint) in a fixed column on the left, the
 /// control filling the rest. `control` gets the label's id, for
 /// `labelled_by`.
-pub(super) fn labelled_row<R>(
+pub(crate) fn labelled_row<R>(
     ui: &mut Ui,
     label: &str,
     hint: Option<&str>,
@@ -1010,7 +984,7 @@ pub(super) fn latency_hint(
 }
 
 /// `labelled_row` for controls that name themselves.
-pub(super) fn row(ui: &mut Ui, label: &str, hint: Option<&str>, control: impl FnOnce(&mut Ui)) {
+pub(crate) fn row(ui: &mut Ui, label: &str, hint: Option<&str>, control: impl FnOnce(&mut Ui)) {
     labelled_row(ui, label, hint, |ui, _| control(ui));
 }
 
@@ -1019,7 +993,7 @@ pub(super) fn row(ui: &mut Ui, label: &str, hint: Option<&str>, control: impl Fn
 /// never past the column; the shown choice is shortened when
 /// the column is narrower, and whole on hover. The open list (`menu`) shows
 /// every choice in full.
-pub(super) fn fitted_combo(
+pub(crate) fn fitted_combo(
     ui: &mut Ui,
     id_salt: impl egui::AsIdSalt,
     shown: String,
@@ -1053,7 +1027,7 @@ pub(super) fn fitted_combo(
 }
 
 /// A small upper-case heading over a group of rows.
-pub(super) fn caption(ui: &mut Ui, text: &str) {
+pub(crate) fn caption(ui: &mut Ui, text: &str) {
     ui.add(
         egui::Label::new(
             RichText::new(text.to_uppercase())
@@ -1065,7 +1039,7 @@ pub(super) fn caption(ui: &mut Ui, text: &str) {
 }
 
 /// A line of explanation, wrapped to the section's width.
-pub(super) fn note(ui: &mut Ui, text: &str, color: Color32) {
+pub(crate) fn note(ui: &mut Ui, text: &str, color: Color32) {
     ui.add(
         egui::Label::new(RichText::new(text).font(font(12.0)).color(color))
             .selectable(false)
@@ -1105,7 +1079,7 @@ fn view_selector(ui: &mut Ui, scene: &Scene<'_>, view: OutputsView) {
 }
 
 /// A slider whose accessible name is `label` (the row shows the same text).
-pub(super) fn slider<T: egui::emath::Numeric>(
+pub(crate) fn slider<T: egui::emath::Numeric>(
     ui: &mut Ui,
     value: &mut T,
     range: std::ops::RangeInclusive<T>,

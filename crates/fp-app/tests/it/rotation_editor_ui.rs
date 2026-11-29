@@ -4,7 +4,8 @@
     clippy::panic,
     clippy::indexing_slicing
 )]
-//! Automation spec §8.2 (rotation part): Settings → Automation.
+//! Automation spec §8.2 (rotation part), in the Music fill window
+//! (windows spec MW2, MW4).
 
 use crate::support;
 
@@ -15,7 +16,7 @@ use fp_app::ui::app::AppUi;
 use fp_model::{
     AppState, CategoryId, Command, RotationStep, SettingsSection, StepSource, TrackKind, apply,
 };
-use support::{Fake, harness, state};
+use support::{Fake, state};
 
 fn with_rotation() -> AppState {
     let mut s = state(2, 1);
@@ -24,11 +25,11 @@ fn with_rotation() -> AppState {
 }
 
 fn open(s: AppState) -> (Harness<'static, AppUi>, std::sync::Arc<Fake>) {
-    let (mut h, fake) = harness(s);
-    h.get_by_label("Settings").click();
-    h.run_steps(2);
-    h.get_by_role_and_label(Role::Button, "Automation").click();
-    h.run_steps(2);
+    let (mut h, fake) = support::harness_sized(s, egui::vec2(1400.0, 900.0), |mut ui| {
+        ui.open_music_fill_window();
+        ui
+    });
+    h.run_steps(4);
     fake.take_sent();
     (h, fake)
 }
@@ -151,6 +152,8 @@ fn restore_defaults_resets_the_automation_rules() {
     let mut s = with_rotation();
     s.config.automation.artist_separation_mins = 5;
     let (mut h, fake) = open(s);
+    h.get_by_label("Rules").click();
+    h.run_steps(2);
     h.get_by_label("Restore defaults").click();
     h.run_steps(2);
     h.get_by_label("Restore").click();

@@ -290,7 +290,7 @@ verandert](library.md#when-a-file-changes).
 De rotaties van de [muziekvuller](automation.md), de sjablonen en dagen van de
 Programmering, en de regels van de muziekvuller (niet op Android).
 
-![Instellingen, Automatisering: de rotaties Music (de standaard) en Hits, de geselecteerde Music met zijn ene stap over alle muziek, en het begin van Sjablonen en dagen](../../images/guide/settings-automation.png)
+![Instellingen, Automatisering: de rotaties Music (de standaard) en Hits, de geselecteerde Music met zijn ene stap over alle muziek, en het begin van Sjablonen en dagen](../../images/guide/music-fill-rotations.png)
 
 - **Rotaties:** de lijst, met de standaard gemarkeerd. **Nieuwe rotatie**
   voegt er een toe die alle muziek speelt, **Standaard maken** maakt de

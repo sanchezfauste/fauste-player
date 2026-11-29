@@ -113,7 +113,7 @@ Sjablonen maak je in Instellingen → **Automatisering**, onder **Sjablonen en
 dagen** (niet op Android); de kolom Programmering wijzigt alleen vandaag, zoals
 hierboven.
 
-![Instellingen, Automatisering, Sjablonen en dagen: de sjablonen Basis en Weekend met Bewerken…, Nieuw sjabloon, Dupliceren, Verwijderen en de naam; het weekplan, Basis van maandag tot vrijdag en Weekend op zaterdag en zondag; de maand met vandaag gekozen, de datums met wijzigingen in amber, het sjabloon van de datum en Dag bewerken…](../../images/guide/settings-plans.png)
+![Instellingen, Automatisering, Sjablonen en dagen: de sjablonen Basis en Weekend met Bewerken…, Nieuw sjabloon, Dupliceren, Verwijderen en de naam; het weekplan, Basis van maandag tot vrijdag en Weekend op zaterdag en zondag; de maand met vandaag gekozen, de datums met wijzigingen in amber, het sjabloon van de datum en Dag bewerken…](../../images/guide/automation-week.png)
 
 - **Sjablonen.** Kies er een en druk op **Bewerken…** (of dubbelklik erop) om
   het te openen; **Nieuw sjabloon**, **Dupliceren** en **Verwijderen** staan
@@ -136,7 +136,7 @@ blijven naast de bibliotheek. Het venster van vandaag toont wat speelde en wat
 speelt, zoals de Programmering; het venster van een dag sluit om middernacht,
 wanneer die dag niet meer kan veranderen.
 
-![Een sjabloon geopend in zijn venster: de blokken van het sjabloon Basis op starttijd, elk met zijn stationsmelding, zijn spots en daarna de muziekvuller, en Toevoegen onderaan](../../images/guide/template-popup.png)
+![Een sjabloon geopend in zijn venster: de blokken van het sjabloon Basis op starttijd, elk met zijn stationsmelding, zijn spots en daarna de muziekvuller, en Toevoegen onderaan](../../images/guide/automation-templates.png)
 
 Een **categorienummer** in een sjabloon speelt een nummer uit die categorie,
 elke keer een ander. Het item **Muziekvuller** kiest de rotatie die de
@@ -221,7 +221,7 @@ nog steeds tussen de nummers.
 
 Rotaties maak je in Instellingen → Automatisering:
 
-![Instellingen, Automatisering: de rotaties Music (de standaard) en Hits, de geselecteerde Music met zijn ene stap over alle muziek, zijn aantallen Minstens en Hoogstens, en het begin van Sjablonen en dagen](../../images/guide/settings-automation.png)
+![Instellingen, Automatisering: de rotaties Music (de standaard) en Hits, de geselecteerde Music met zijn ene stap over alle muziek, zijn aantallen Minstens en Hoogstens, en het begin van Sjablonen en dagen](../../images/guide/music-fill-rotations.png)
 
 ## Hoe hij kiest {#how-it-chooses}
 

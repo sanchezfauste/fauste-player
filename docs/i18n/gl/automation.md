@@ -111,7 +111,7 @@ instalación nova ten un, "Base", para todos os días. Os modelos fanse en
 Configuración → **Automatización**, en **Modelos e días** (non en Android); a
 columna Grella só cambia o día de hoxe, como se viu arriba.
 
-![Configuración, Automatización, Modelos e días: os modelos Base e Weekend con Editar…, Novo modelo, Duplicar, Eliminar e o nome; a semana tipo, Base de luns a venres e Weekend o sábado e o domingo; o mes con hoxe escollido, as datas con cambios en ámbar, o modelo da data e Editar día…](../../images/guide/settings-plans.png)
+![Configuración, Automatización, Modelos e días: os modelos Base e Weekend con Editar…, Novo modelo, Duplicar, Eliminar e o nome; a semana tipo, Base de luns a venres e Weekend o sábado e o domingo; o mes con hoxe escollido, as datas con cambios en ámbar, o modelo da data e Editar día…](../../images/guide/automation-week.png)
 
 - **Modelos.** Escolle un e preme **Editar…** (ou fai dobre clic nel) para
   abrilo; **Novo modelo**, **Duplicar** e **Eliminar** están ao lado, e o seu
@@ -133,7 +133,7 @@ cabeceiras de bloque. Nunca soa, e pode quedar aberta xunto á biblioteca. A
 xanela de hoxe mostra o que soou e o que soa, como a Grella; a xanela dun día
 péchase á medianoite, cando ese día xa non pode cambiar.
 
-![Un modelo aberto na súa xanela: os bloques do modelo Base por hora de inicio, cada un co seu indicativo da emisora, as súas cuñas e o musicalizador despois, e Engadir na parte inferior](../../images/guide/template-popup.png)
+![Un modelo aberto na súa xanela: os bloques do modelo Base por hora de inicio, cada un co seu indicativo da emisora, as súas cuñas e o musicalizador despois, e Engadir na parte inferior](../../images/guide/automation-templates.png)
 
 Unha **pista de categoría** nun modelo reproduce unha pista desa categoría,
 unha distinta cada vez. O elemento **Musicalizador** escolle a rotación que o
@@ -220,7 +220,7 @@ indicativo da emisora segue chegando entre cancións.
 
 As rotacións créanse en Configuración → Automatización:
 
-![Configuración, Automatización: as rotacións Music (a predeterminada) e Hits, a Music seleccionada co seu único paso sobre toda a música, as súas cantidades Como mínimo e Como máximo, e o comezo de Modelos e días](../../images/guide/settings-automation.png)
+![Configuración, Automatización: as rotacións Music (a predeterminada) e Hits, a Music seleccionada co seu único paso sobre toda a música, as súas cantidades Como mínimo e Como máximo, e o comezo de Modelos e días](../../images/guide/music-fill-rotations.png)
 
 ## Como escolle {#how-it-chooses}
 

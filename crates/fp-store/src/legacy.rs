@@ -145,6 +145,7 @@ pub fn fuzz_documents(bytes: &[u8]) {
             cartwall_session,
             layout,
             library_view: Default::default(),
+            windows: Default::default(),
             ids,
         },
         &sessions,

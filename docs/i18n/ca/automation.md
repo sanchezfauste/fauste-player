@@ -113,7 +113,7 @@ Una instal·lació nova en té una, "Base", per a tots els dies. Les plantilles 
 fan a Configuració → **Automatització**, a **Plantilles i dies** (no a
 Android); la columna Graella només canvia el dia d'avui, com s'ha vist a dalt.
 
-![Configuració, Automatització, Plantilles i dies: les plantilles Base i Weekend amb Edita…, Plantilla nova, Duplica, Elimina i el nom; la setmana tipus, Base de dilluns a divendres i Weekend dissabte i diumenge; el mes amb avui triat, les dates amb canvis en ambre, la plantilla de la data i Edita el dia…](../../images/guide/settings-plans.png)
+![Configuració, Automatització, Plantilles i dies: les plantilles Base i Weekend amb Edita…, Plantilla nova, Duplica, Elimina i el nom; la setmana tipus, Base de dilluns a divendres i Weekend dissabte i diumenge; el mes amb avui triat, les dates amb canvis en ambre, la plantilla de la data i Edita el dia…](../../images/guide/automation-week.png)
 
 - **Plantilles.** Tria'n una i prem **Edita…** (o fes-hi doble clic) per
   obrir-la; **Plantilla nova**, **Duplica** i **Elimina** són al costat, i el
@@ -136,7 +136,7 @@ oberta al costat de la biblioteca. La finestra d'avui mostra el que ha sonat i
 el que sona, com la Graella; la finestra d'un dia es tanca a mitjanit, quan
 aquell dia ja no pot canviar.
 
-![Una plantilla oberta a la seva finestra: els blocs de la plantilla Base per hora d'inici, cadascun amb el seu indicatiu de l'emissora, les seves falques i el musicalitzador després, i Afegeix a la part inferior](../../images/guide/template-popup.png)
+![Una plantilla oberta a la seva finestra: els blocs de la plantilla Base per hora d'inici, cadascun amb el seu indicatiu de l'emissora, les seves falques i el musicalitzador després, i Afegeix a la part inferior](../../images/guide/automation-templates.png)
 
 Una **pista de categoria** en una plantilla reprodueix una pista d'aquella
 categoria, una de diferent cada vegada. L'element **Musicalitzador** tria la
@@ -225,7 +225,7 @@ l'emissora continua arribant entre cançons.
 
 Les rotacions es creen a Configuració → Automatització:
 
-![Configuració, Automatització: les rotacions Música (la per defecte) i Hits, la Música seleccionada amb el seu únic pas sobre tota la música, les seves quantitats Com a mínim i Com a màxim, i el començament de Plantilles i dies](../../images/guide/settings-automation.png)
+![Configuració, Automatització: les rotacions Música (la per defecte) i Hits, la Música seleccionada amb el seu únic pas sobre tota la música, les seves quantitats Com a mínim i Com a màxim, i el començament de Plantilles i dies](../../images/guide/music-fill-rotations.png)
 
 ## Com tria {#how-it-chooses}
 

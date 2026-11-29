@@ -117,7 +117,7 @@ plantillas se hacen en Configuración → **Automatización**, en **Plantillas
 y días** (no en Android); la columna Parrilla solo cambia el día de hoy,
 como se ha visto arriba.
 
-![Configuración, Automatización, Plantillas y días: las plantillas Base y Weekend con Editar…, Nueva plantilla, Duplicar, Eliminar y el nombre; la semana tipo, Base de lunes a viernes y Weekend el sábado y el domingo; el mes con hoy elegido, las fechas con cambios en ámbar, la plantilla de la fecha y Editar día…](../../images/guide/settings-plans.png)
+![Configuración, Automatización, Plantillas y días: las plantillas Base y Weekend con Editar…, Nueva plantilla, Duplicar, Eliminar y el nombre; la semana tipo, Base de lunes a viernes y Weekend el sábado y el domingo; el mes con hoy elegido, las fechas con cambios en ámbar, la plantilla de la fecha y Editar día…](../../images/guide/automation-week.png)
 
 - **Plantillas.** Elige una y pulsa **Editar…** (o haz doble clic en ella)
   para abrirla; **Nueva plantilla**, **Duplicar** y **Eliminar** están al
@@ -140,7 +140,7 @@ puede quedarse abierta junto a la biblioteca. La ventana de hoy muestra lo
 que sonó y lo que suena, como la Parrilla; la ventana de un día se cierra a
 medianoche, cuando ese día ya no puede cambiar.
 
-![Una plantilla abierta en su ventana: los bloques de la plantilla Base por hora de inicio, cada uno con su indicativo de la emisora, sus cuñas y el musicalizador después, y Añadir en la parte inferior](../../images/guide/template-popup.png)
+![Una plantilla abierta en su ventana: los bloques de la plantilla Base por hora de inicio, cada uno con su indicativo de la emisora, sus cuñas y el musicalizador después, y Añadir en la parte inferior](../../images/guide/automation-templates.png)
 
 Una **pista de categoría** en una plantilla reproduce una pista de esa
 categoría, una distinta cada vez. El elemento **Musicalizador** elige la
@@ -230,7 +230,7 @@ indicativo de la emisora sigue llegando entre canciones.
 
 Las rotaciones se crean en Configuración → Automatización:
 
-![Configuración, Automatización: las rotaciones Música (la por defecto) y Hits, la Música seleccionada con su único paso sobre toda la música, sus cantidades Como mínimo y Como máximo, y el principio de Plantillas y días](../../images/guide/settings-automation.png)
+![Configuración, Automatización: las rotaciones Música (la por defecto) y Hits, la Música seleccionada con su único paso sobre toda la música, sus cantidades Como mínimo y Como máximo, y el principio de Plantillas y días](../../images/guide/music-fill-rotations.png)
 
 ## Cómo elige {#how-it-chooses}
 

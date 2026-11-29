@@ -113,7 +113,7 @@ instalação nova tem um, "Base", para todos os dias. Os modelos fazem-se em
 Definições → **Automatização**, em **Modelos e dias** (não no Android); a
 coluna Grelha só altera o dia de hoje, como acima.
 
-![Definições, Automatização, Modelos e dias: os modelos Base e Weekend com Editar…, Novo modelo, Duplicar, Eliminar e o nome; a semana tipo, Base de segunda a sexta e Weekend ao sábado e domingo; o mês com hoje escolhido, as datas com alterações a âmbar, o modelo da data e Editar dia…](../../images/guide/settings-plans.png)
+![Definições, Automatização, Modelos e dias: os modelos Base e Weekend com Editar…, Novo modelo, Duplicar, Eliminar e o nome; a semana tipo, Base de segunda a sexta e Weekend ao sábado e domingo; o mês com hoje escolhido, as datas com alterações a âmbar, o modelo da data e Editar dia…](../../images/guide/automation-week.png)
 
 - **Modelos.** Escolha um e prima **Editar…** (ou faça duplo clique nele)
   para o abrir; **Novo modelo**, **Duplicar** e **Eliminar** estão ao lado, e
@@ -135,7 +135,7 @@ o menu dos cabeçalhos de bloco. Nunca toca, e pode ficar aberta ao lado da
 biblioteca. A janela de hoje mostra o que tocou e o que toca, como a Grelha;
 a janela de um dia fecha-se à meia-noite, quando esse dia já não pode mudar.
 
-![Um modelo aberto na sua janela: os blocos do modelo Base por hora de início, cada um com o seu indicativo da estação, os seus spots e o musicalizador depois, e Adicionar no fundo](../../images/guide/template-popup.png)
+![Um modelo aberto na sua janela: os blocos do modelo Base por hora de início, cada um com o seu indicativo da estação, os seus spots e o musicalizador depois, e Adicionar no fundo](../../images/guide/automation-templates.png)
 
 Uma **faixa de categoria** num modelo reproduz uma faixa dessa categoria, uma
 diferente de cada vez. O elemento **Musicalizador** escolhe a rotação que o
@@ -222,7 +222,7 @@ da estação continua a vir entre canções.
 
 As rotações criam-se em Definições → Automatização:
 
-![Definições, Automatização: as rotações Music (a predefinida) e Hits, a Music selecionada com o seu único passo sobre toda a música, as suas contagens No mínimo e No máximo, e o início de Modelos e dias](../../images/guide/settings-automation.png)
+![Definições, Automatização: as rotações Music (a predefinida) e Hits, a Music selecionada com o seu único passo sobre toda a música, as suas contagens No mínimo e No máximo, e o início de Modelos e dias](../../images/guide/music-fill-rotations.png)
 
 ## Como escolhe {#how-it-chooses}
 

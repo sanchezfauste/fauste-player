@@ -964,6 +964,7 @@ fn n13_crash_recovery_computes_the_gain_again() {
         schedule: Default::default(),
         automation: None,
         library_view: Default::default(),
+        windows: Default::default(),
         config: s.config.clone(),
         library: s.library.clone(),
         categories: Default::default(),

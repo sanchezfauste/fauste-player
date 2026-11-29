@@ -6,6 +6,7 @@
 mod about;
 mod analysis_status_ui;
 mod app_session;
+mod automation_window;
 mod bit_perfect_ui;
 mod blink;
 mod cartwall_ui;
@@ -47,6 +48,7 @@ mod media_browser_ui;
 mod meter_view;
 mod midi_settings;
 mod music;
+mod music_fill_window;
 mod music_ui;
 mod new_playlist_ui;
 mod next_row_ui;
@@ -55,7 +57,7 @@ mod panel_layout;
 mod panic_isolation;
 mod phone_card_ui;
 mod phone_library_ui;
-mod plan_window_ui;
+
 mod platform_ui;
 mod play_button_ui;
 mod playlist_files;
@@ -73,7 +75,7 @@ mod settings;
 mod settings_analysis_hints;
 mod settings_layout;
 mod settings_library_phone;
-mod settings_plans_ui;
+
 mod settings_restore;
 mod support;
 mod tab_strip;

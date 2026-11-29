@@ -265,6 +265,7 @@ fn parts(s: &AppState, library: Library) -> RestoreParts {
         schedule: Default::default(),
         automation: None,
         library_view: Default::default(),
+        windows: Default::default(),
         config: s.config.clone(),
         library,
         categories: Default::default(),

@@ -31,6 +31,9 @@ pub struct AppState {
     pub layout: crate::layout::Layout,
     /// The library window's state, saved with the session.
     pub library_view: crate::library_view::LibraryView,
+    /// The Music fill and Automation windows (windows spec WF1), saved
+    /// with the session.
+    pub windows: crate::windows::Windows,
     /// The library window pre-listen (library plan 4); runtime only.
     pub library_cue: crate::library_cue::LibraryCue,
     /// The music filler (automation spec AU27–AU29): its player is the
@@ -92,6 +95,7 @@ impl AppState {
             cue_on_air: crate::cue_on_air::CueOnAir::default(),
             layout: crate::layout::Layout::default(),
             library_view: crate::library_view::LibraryView::default(),
+            windows: crate::windows::Windows::default(),
             library_cue: crate::library_cue::LibraryCue::default(),
             filler: None,
             automation: None,

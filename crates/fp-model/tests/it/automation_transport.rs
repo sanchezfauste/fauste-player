@@ -401,6 +401,7 @@ fn the_log_mode_survives_a_restart() {
         automation: s.automation_session(|_| 0.0),
         schedule: s.schedule.clone(),
         library_view: Default::default(),
+        windows: Default::default(),
         config: s.config.clone(),
         library: s.library.clone(),
         categories: s.categories.clone(),

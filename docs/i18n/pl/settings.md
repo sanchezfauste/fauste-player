@@ -287,7 +287,7 @@ Zob. [Gdy plik się zmienia](library.md#when-a-file-changes).
 Rotacje [wypełniacza muzycznego](automation.md), szablony i dni Ramówki oraz
 reguły wypełniacza muzycznego (nie w Androidzie).
 
-![Ustawienia, Automatyzacja: rotacje Music (domyślna) i Hits, zaznaczona Music z jednym krokiem obejmującym całą muzykę oraz początek sekcji Szablony i dni](../../images/guide/settings-automation.png)
+![Ustawienia, Automatyzacja: rotacje Music (domyślna) i Hits, zaznaczona Music z jednym krokiem obejmującym całą muzykę oraz początek sekcji Szablony i dni](../../images/guide/music-fill-rotations.png)
 
 - **Rotacje:** lista z zaznaczoną domyślną. **Nowa rotacja** dodaje rotację
   grającą całą muzykę, **Ustaw jako domyślną** czyni zaznaczoną rotację

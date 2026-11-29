@@ -36,6 +36,9 @@ shortcuts) and cart:
 - fire a cart of the page shown;
 - stop every cart (the cartwall's **Stop all**);
 - show or hide the cartwall;
-- next or previous cart page.
+- next or previous cart page;
+- open or close the **Music fill window** and the **Automation window**
+  (no default key; not on Android): a press closes the window when it is
+  open and in front, and otherwise opens it in front.
 
 `Delete`, `Backspace` and `Esc` cannot be changed. `Up`, `Down` and `Enter` on the playlist work only when no shortcut uses them and no button or slider has the keyboard focus.

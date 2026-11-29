@@ -116,6 +116,12 @@ pub enum Command {
     /// Stores the library window's state (placement, selection, columns),
     /// repaired against the category tree. Not a layout command.
     SetLibraryView(Box<crate::library_view::LibraryView>),
+    /// Windows spec WF1: a floating window's place and state; a rectangle
+    /// that is not usable is dropped.
+    SetWindowView {
+        window: crate::windows::WindowId,
+        view: crate::windows::WindowView,
+    },
     /// The library CUE's listening level, a linear gain (LB59); NaN is
     /// ignored and other values are clamped into 0.0–1.0.
     SetLibraryCueVolume(f32),
@@ -203,6 +209,12 @@ pub enum Command {
     /// AU28: the rotation the music filler plays (`None`: the default);
     /// its generated rows not yet played are replaced.
     SetFillerRotation(Option<crate::ids::RotationId>),
+    /// Windows spec MW3: a copy of a rotation's steps under `name`, right
+    /// after it; the default does not change.
+    DuplicateRotation {
+        rotation: crate::ids::RotationId,
+        name: String,
+    },
     /// AU4: the rotation the filler falls back on.
     SetDefaultRotation(crate::ids::RotationId),
     /// Automation spec AU9: a new day template with no blocks, after the

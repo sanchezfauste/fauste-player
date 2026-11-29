@@ -106,6 +106,8 @@ pub struct RestoreParts {
     pub layout: Layout,
     /// The saved library window state; `restore` repairs it for the categories.
     pub library_view: crate::library_view::LibraryView,
+    /// The Music fill and Automation windows (windows spec PS1).
+    pub windows: crate::windows::Windows,
     pub ids: IdGen,
     /// The music filler's rotations (automation spec AU1–AU4).
     pub rotations: crate::rotation::Rotations,
@@ -145,6 +147,7 @@ impl AppState {
             cartwall_session,
             layout,
             library_view,
+            windows,
             mut ids,
             rotations,
             mut air_times,
@@ -197,6 +200,7 @@ impl AppState {
             library_cue: crate::library_cue::LibraryCue::default(),
             layout: Layout::default(),
             library_view: crate::library_view::LibraryView::default(),
+            windows: windows.repaired(),
             filler: None,
             automation: None,
             as_run: crate::as_run::AsRunLog::default(),

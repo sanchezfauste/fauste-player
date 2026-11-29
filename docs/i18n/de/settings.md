@@ -302,7 +302,7 @@ Datei ändert](library.md#when-a-file-changes).
 Die Rotationen des [Musikfüllers](automation.md), die Vorlagen und Tage des
 Sendeplans und die Regeln des Musikfüllers (nicht unter Android).
 
-![Einstellungen, Automatisierung: die Rotationen Music (der Standard) und Hits, die gewählte Music mit ihrem einen Schritt über die gesamte Musik, und der Anfang von Vorlagen und Tage](../../images/guide/settings-automation.png)
+![Einstellungen, Automatisierung: die Rotationen Music (der Standard) und Hits, die gewählte Music mit ihrem einen Schritt über die gesamte Musik, und der Anfang von Vorlagen und Tage](../../images/guide/music-fill-rotations.png)
 
 - **Rotationen:** die Liste, der Standard ist markiert. **Neue Rotation** fügt
   eine hinzu, die die gesamte Musik spielt, **Zum Standard machen** macht die

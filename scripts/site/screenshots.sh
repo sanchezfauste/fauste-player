@@ -569,7 +569,7 @@ shoot_guide() {
     # Settings, one capture per section (the list on the left).
     click "$settings_x" 17
     n=0
-    for section in general outputs players meters analysis loudness playlists cartwall library automation shortcuts midi remote; do
+    for section in general outputs players meters analysis loudness playlists cartwall library shortcuts midi remote; do
         click 600 $((291 + n * 36))
         park
         capture "$guide/settings-$section.png" 900x640+510+220
@@ -599,12 +599,12 @@ shoot_guide() {
     click "$library_x" 17
 }
 
-# The automation guide: the Log and Music fill columns running, Settings →
-# Automation's Templates and days, and a template in its popup. The demo
+# The automation guide: the Log and Music fill columns running, the
+# Automation window's two tabs and the Music fill window. The demo
 # session made the schedule (a block every hour, a weekend template, today's
 # first block changed).
 shoot_automation() {
-    local buttons schedule_x music_x play settings_x base
+    local buttons schedule_x music_x play
     read -r -a buttons < <(topbar_left_buttons) \
         || die "cannot find the top bar's buttons"
     # Show Schedule and Music, hide P2 to P4: Schedule, Music and P1 share
@@ -622,32 +622,27 @@ shoot_automation() {
     park
     sleep 4
     capture "$guide/automation-columns.png" 1268x880+8+42
-    # Settings → Automation, scrolled down to Templates and days.
-    read -r _ settings_x < <(topbar_buttons) \
-        || die "cannot find the Settings button in the top bar"
-    click "$settings_x" 17
-    click 600 615
-    x xdotool mousemove --window "$win" 1000 600
-    sleep 0.3
-    for _ in 1 2 3 4 5; do x xdotool click 5; sleep 0.2; done
+    # The Automation and Music fill windows (windows spec), opened from
+    # their tile's right-click menu. Each opens in the middle of the main
+    # area at its default size; found from the empty right end of its tab
+    # row, widened up over its title bar.
+    right_click "$schedule_x" 17
+    click $((schedule_x + 30)) 33
     park
     sleep 1.5
-    capture "$guide/settings-plans.png" 900x640+510+220
-    # A double-click on the selected template (its highlight, the topmost
-    # one in the left column) opens it in its popup and closes Settings.
-    read -r -a base < <(colour_top 730 1000 300 800 "#544F7D")
-    [[ ${#base[@]} -eq 2 ]] || die "cannot find the selected template"
-    x xdotool mousemove --window "$win" "${base[0]}" "${base[1]}"
-    sleep 0.3
-    x xdotool click --repeat 2 --delay 80 1
+    capture_window "$guide/automation-templates.png" 1490 251 6 0 27 0 0
+    # Week and days: the second tab.
+    click 560 251
+    park
+    sleep 1
+    capture_window "$guide/automation-week.png" 1490 251 6 0 27 0 0
+    # The Music fill window opens over it (each window has its own
+    # border, so the box stops there).
+    right_click "$music_x" 17
+    click $((music_x + 30)) 33
     park
     sleep 1.5
-    # The popup opens in the middle of the screen at its default size,
-    # whatever the language: found from its footer (empty right of Add),
-    # widened up to the window's top edge. The footer spans the window's
-    # width and sits on its bottom edge (the window has no frame margin).
-    capture_window "$guide/template-popup.png" 1130 781 6 0 495 0 0
-    key Escape
+    capture_window "$guide/music-fill-rotations.png" 1390 291 6 0 27 0 0
 }
 
 # ---------------------------------------------------------------- main
