@@ -333,6 +333,7 @@ fn restore_filler(state: &mut AppState, saved: Option<crate::filler::FillerSessi
         unfitted: 0,
         fitted_for: None,
         paused_since: None,
+        rewind: std::collections::HashMap::new(),
     });
 }
 
