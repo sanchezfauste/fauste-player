@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::collections::HashSet;
 use std::rc::Rc;
 
-use egui::{Pos2, Rect};
+use egui::Rect;
 use fp_model::library_search::{
     CategoryCounts, SearchIndex, SortKeys, filter_rows, library_rows, sort_rows_by, update_ordered,
 };
@@ -39,13 +39,11 @@ pub(crate) struct LibraryUi {
     /// out while Settings is open, and only the one the drag started in
     /// takes its release.
     pub(crate) tree_drag: Option<(super::tree::TreeMode, CategoryId)>,
-    /// A move or a resize of the window being dragged.
-    pub(crate) live: Option<LiveRect>,
+    /// The window's frame: a move or resize being dragged, and the
+    /// rectangle a finished one sent until the snapshot holds it.
+    pub(crate) frame: crate::ui::window_frame::FrameState,
     /// The tree's splitter being dragged.
     pub(crate) live_tree: Option<LiveTree>,
-    /// The rectangle a finished move or resize sent, until the snapshot
-    /// holds it.
-    pub(crate) pending_rect: Option<Pending<Rect>>,
     /// The tree width a finished splitter drag sent, until the snapshot
     /// holds it.
     pub(crate) pending_tree: Option<Pending<f32>>,
@@ -548,32 +546,6 @@ pub(crate) enum RemovalStep {
     First,
     /// The playlist entries and the carts that lose their tracks.
     Second,
-}
-
-/// What a drag on the window's frame does.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Grip {
-    /// The title bar: the window moves.
-    Move,
-    /// An edge or a corner: those edges follow the pointer.
-    Resize {
-        left: bool,
-        right: bool,
-        top: bool,
-        bottom: bool,
-    },
-}
-
-/// A move or resize of the window.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct LiveRect {
-    pub grip: Grip,
-    /// The window's rectangle when the drag started.
-    pub start: Rect,
-    /// Where the pointer was pressed.
-    pub origin: Pos2,
-    /// The rectangle drawn now.
-    pub rect: Rect,
 }
 
 /// A drag of the splitter between the tree and the table.

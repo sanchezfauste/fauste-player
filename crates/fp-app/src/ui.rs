@@ -42,6 +42,7 @@ pub mod view;
 mod wave_panel;
 pub mod wave_view;
 pub mod widgets;
+mod window_frame;
 
 /// The name the operator sees for a player: "Music" for the music filler,
 /// "Schedule" for the schedule's player (automation spec §8.1), `P<n>` among
