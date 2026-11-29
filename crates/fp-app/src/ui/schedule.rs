@@ -18,7 +18,7 @@ use fp_model::log_edit::{EditTarget, LogEdit};
 
 /// The Log's strip where a player has its playlist tabs (`height` tall):
 /// the date it plays. Its transport is the player header's (rework AR3);
-/// its templates are edited in Settings → Automation (AR20).
+/// its templates are edited in the Automation window (windows spec AW2).
 pub(crate) fn schedule_bar(ui: &mut Ui, scene: &Scene<'_>, height: f32) {
     if scene.state.automation.is_none() {
         return;
@@ -44,12 +44,13 @@ pub(crate) fn schedule_list(ui: &mut Ui, scene: &Scene<'_>, view_state: &mut Vie
 }
 
 /// What a row of a table edits: the template it shows, else the row's
-/// date (the Log, or a date's popup).
+/// date (the Log, or a date's plan in the Automation window).
 fn target_of(template: Option<TemplateId>, date: chrono::NaiveDate) -> EditTarget {
     template.map_or(EditTarget::Date(date), EditTarget::Template)
 }
 
-/// A row selected on the Log (`log`) or in a popup (rework AR19c): an
+/// A row selected on the Log (`log`) or in the Automation window's plan
+/// (rework AR19c): an
 /// item of `block`, or its header (`index: None`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct LogSelection {
@@ -120,7 +121,7 @@ fn outline(response: &egui::Response) {
 /// Where Add puts items when a row of this list is selected (AR19c):
 /// just below it, at its block's start for a header; `None` when nothing
 /// here is selected or that place may not change. `log`: the Log's list,
-/// else a popup's of `popup`.
+/// else the Automation window's plan of `popup`.
 fn selected_place(
     scene: &Scene<'_>,
     view_state: &ViewState,
@@ -187,7 +188,7 @@ fn locked(scene: &Scene<'_>, target: EditTarget, block: fp_model::BlockId, index
     }
 }
 
-/// The table of the Log and of the template and date popups (rework AR14,
+/// The table of the Log and of the Automation window's plans (rework AR14,
 /// AR20–AR22): the playlists' table look, a Time column, block header
 /// rows, then each block's items. When `playing` (the Log): on air and
 /// next as on a player, missed struck through (AU23), a late next in amber
@@ -240,7 +241,7 @@ pub(crate) fn log_table(
     ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
     let width = (ui.available_width() - ui.spacing().scroll.allocated_width()).max(0.0);
     // The playlists' column widths (O16): stored as the Log player's,
-    // shared by the Log and its popups, resized by dragging an edge.
+    // shared by the Log and the Automation window, resized by dragging an edge.
     let owner = state.automation.as_ref().map(|a| a.player);
     let stored = owner
         .and_then(|p| state.player(p).ok())
@@ -584,7 +585,7 @@ fn row_actions(
     removed
 }
 
-/// A block's items on the target: any date's (a date's popup reaches
+/// A block's items on the target: any date's (a date's plan reaches
 /// past the Log's days), or a template's.
 fn items_of(scene: &Scene<'_>, target: EditTarget, block: fp_model::BlockId) -> Option<Vec<Item>> {
     match target {
@@ -921,7 +922,7 @@ impl AddKind {
 }
 
 /// Starts adding `kind`: items go to `add_to`, a block to `blocks`;
-/// `log`: from the Log's list, else a popup's.
+/// `log`: from the Log's list, else the Automation window's plan.
 pub(crate) fn start_add(
     scene: &Scene<'_>,
     view_state: &mut ViewState,

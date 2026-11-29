@@ -555,7 +555,7 @@ A source on a bit-perfect device gets no gain (N8). The meter's own
 | `max_category_depth` | 8 | the deepest category tree a new category or a move may build; restore repairs anything deeper than 32 levels |
 | `watch_debounce_ms` | 1000 | quiet time a path of a watched folder needs after its last event before it is read (100–60000); read while the application runs |
 
-### `automation` (Settings → Automation, desktop only)
+### `automation` (the Music fill window's Rules, desktop only)
 
 The music fill's selection rules ([automation](automation.md)); 0 turns
 a criterion off.
