@@ -150,3 +150,44 @@ fn a_pause_and_resume_is_one_airing() {
     assert_eq!(count(AsRunSource::Filler), 1, "{:?}", entries(&r));
     assert_eq!(count(AsRunSource::Schedule), 1, "{:?}", entries(&r));
 }
+
+/// Rule 10: after a restart the filler's song comes back paused, not on
+/// air. The as-run log must not record it as aired at start-up (found on
+/// air, 2026-12-02: a song "aired" at the second the app started).
+#[test]
+fn a_song_restored_paused_after_a_restart_is_not_recorded() {
+    let mut r = rig();
+    r.at_hms(8, 0, 0);
+    r.apply(Command::StartAutomation);
+    let filler = r.filler_player();
+    assert!(r.playing(filler).is_some());
+    let s = &r.s;
+    let parts = fp_model::RestoreParts {
+        rotations: s.rotations.clone(),
+        air_times: Default::default(),
+        filler: s.filler_session(|_| 10.0),
+        automation: s.automation_session(|_| 10.0),
+        schedule: s.schedule.clone(),
+        library_view: Default::default(),
+        windows: Default::default(),
+        config: s.config.clone(),
+        library: s.library.clone(),
+        categories: s.categories.clone(),
+        playlists: s.playlists.clone(),
+        cart_pages: s.cartwall.pages.clone(),
+        cartwall_session: s.cartwall.session(),
+        layout: s.layout.clone(),
+        ids: s.ids.clone(),
+    };
+    let (mut back, _) = fp_model::AppState::restore(parts, &s.sessions(|_| 10.0), "Main");
+    let restored = back.players.iter().find(|p| p.id == filler).unwrap();
+    assert_eq!(restored.transport, fp_model::Transport::Paused);
+    back.local_now = today().and_hms_opt(8, 5, 0).unwrap();
+    let _ = fp_model::automation::tick(&mut back);
+    let _ = fp_model::apply(
+        &mut back,
+        Command::SetMode(filler, fp_model::PlayMode::Continuous),
+    );
+    let aired: Vec<AsRunEntry> = back.as_run.entries().cloned().collect();
+    assert!(aired.is_empty(), "{aired:?}");
+}

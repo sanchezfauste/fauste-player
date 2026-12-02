@@ -551,6 +551,10 @@ and its resume are one airing) and the
   `Filler`, with no scheduled time;
 - each item newly in `missed` is a `Missed` entry, with no start.
 
+What a restart restores paused aired before it: `AppState::restore` ends
+with `as_run::prime`, which takes the two players' restored rows as
+already seen, so the first look records nothing for them.
+
 A missed item played by hand later has both entries. Each entry takes the
 next sequence number, which only grows (`resume_at` never goes back), so
 the store appends exactly what it has not saved, whatever the clock did.

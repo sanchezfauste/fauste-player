@@ -349,7 +349,9 @@ played order, simple separation rules (track library spec §12, patents).
   actual start and outcome. Entries older than `automation.as_run_keep_days`
   are deleted *(my call: the "missed" marks need it, and a station needs to
   prove a spot aired; viewing it beyond the schedule column and exporting it
-  are non-goals)*.
+  are non-goals)*. A song that comes back paused after a restart aired
+  before it and is not recorded again *(found on air, 2026-12-02: the
+  filler's song was logged as aired at the second the app started)*.
 
 ## 8. Screens (desktop)
 

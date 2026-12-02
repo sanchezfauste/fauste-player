@@ -224,6 +224,7 @@ impl AppState {
         }
         crate::automation::restore(&mut state, automation);
         restore_filler(&mut state, filler);
+        crate::as_run::prime(&mut state);
         // RL19: the saved layout, repaired for the players this start has
         // (`fp-store` reports the repairs).
         state.layout = layout;

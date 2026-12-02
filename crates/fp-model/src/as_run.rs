@@ -90,6 +90,19 @@ fn playing(state: &AppState, player: crate::ids::PlayerId) -> Option<EntryId> {
         .and_then(|p| p.current)
 }
 
+/// After a restart (rule 10): what comes back paused on the two
+/// automation players aired before the restart, and is not a new airing;
+/// the first look takes it as already seen.
+pub(crate) fn prime(state: &mut AppState) {
+    let schedule = state
+        .automation
+        .as_ref()
+        .and_then(|a| playing(state, a.player));
+    let filler = state.filler.as_ref().and_then(|f| playing(state, f.player));
+    state.as_run.seen_schedule = schedule;
+    state.as_run.seen_filler = filler;
+}
+
 /// AU36: records what started on the two automation players and what was
 /// newly missed since the last look; drops entries before yesterday.
 pub(crate) fn record(state: &mut AppState) {
