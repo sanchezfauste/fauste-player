@@ -85,7 +85,9 @@ Anti-goals (a failure even if it works):
   idle frame (once a second) are below any sensible floor and do not
   change.
 - AF7. **Log.** One info line when the rate becomes limited by 5 frames
-  a second or more (below the ceiling, or below 60 with no ceiling), with
+  a second or more (below the ceiling, or below 60 with no ceiling; by
+  less when `ui.min_fps` is closer to the top than that, so a rate held at
+  the floor is always noted), with
   the rate, the smoothed cost and the budget; one when it is back at the
   ceiling after such a line; and, while limited, one when it moves by 5
   frames a second or more from the last one logged. Never a line per

@@ -263,7 +263,8 @@ out), the target
 `ui.max_fps` (with `max_fps` 0, limited only below 60 fps), falls at once
 and climbs by at most 5 fps a second. Its period paces every animation
 frame (`Scene::frame_period`, also the cartwall's sweep), and its notes
-are logged once each (limited by 5 fps or more below the ceiling, changed
+are logged once each (limited by 5 fps or more below the ceiling, or
+down to `min_fps` when that is closer, changed
 by 5 fps or more, back to the maximum after a limited note; a rate just
 below the ceiling, where a cost at the budget keeps it, is not noted). Measured on Xvfb (llvmpipe, two cores, one player playing): the
 process went from 147% to 66% of a core, at 12.9 fps. Android

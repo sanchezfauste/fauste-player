@@ -170,6 +170,50 @@ fn a_rate_just_below_the_ceiling_is_not_noted() {
     assert!(notes.is_empty(), "{notes:?}");
 }
 
+/// AF7: a range narrower than the margin (the floor within 5 fps of the
+/// ceiling) still notes a rate held at its floor.
+#[test]
+fn a_narrow_range_still_notes_the_floor() {
+    let ui = UiConfig {
+        max_fps: 30,
+        min_fps: 28,
+        ..UiConfig::default()
+    };
+    let mut rate = AdaptiveRate::default();
+    let mut now = 0.0;
+    let notes = run(&mut rate, &ui, 0.050, 60, &mut now);
+    assert_eq!(rate.fps(&ui), 28.0);
+    assert!(
+        notes.iter().any(|n| matches!(n, RateNote::Limited { .. })),
+        "{notes:?}"
+    );
+}
+
+/// AF7: after a real limit and its return, a cost hovering at the budget
+/// adds nothing to the log.
+#[test]
+fn hovering_after_a_real_limit_is_quiet() {
+    let ui = UiConfig::default();
+    let mut rate = AdaptiveRate::default();
+    let mut now = 0.0;
+    run(&mut rate, &ui, 0.030, 60, &mut now);
+    let back = run(&mut rate, &ui, 0.0128, 300, &mut now);
+    assert_eq!(rate.fps(&ui), 30.0);
+    assert_eq!(
+        back.iter()
+            .filter(|n| matches!(n, RateNote::Restored { .. }))
+            .count(),
+        1,
+        "{back:?}"
+    );
+    let mut notes = Vec::new();
+    for _ in 0..5 {
+        notes.extend(run(&mut rate, &ui, 0.0137, 60, &mut now));
+        notes.extend(run(&mut rate, &ui, 0.0128, 60, &mut now));
+    }
+    assert!(notes.is_empty(), "{notes:?}");
+}
+
 /// AF7: while limited, a note only when the rate moves by 5 fps or more.
 #[test]
 fn notes_are_few() {

@@ -757,13 +757,16 @@ impl AdaptiveRate {
         let budget = ui.frame_budget_percent;
         // A rate less than `NOTE_STEP` below the top (the ceiling, or the
         // display's rate with none) is not worth a note: a cost that hovers
-        // at the budget moves it there and back all the time (AF7).
+        // at the budget moves it there and back all the time (AF7). A range
+        // narrower than that notes its floor.
         let top = if ceiling.is_infinite() {
             UNCAPPED_REFERENCE_FPS
         } else {
             ceiling
         };
-        let noteworthy = self.limited.filter(|fps| top - fps >= NOTE_STEP);
+        let floor = (ui.min_fps as f32).min(ceiling);
+        let margin = NOTE_STEP.min(top - floor).max(0.0);
+        let noteworthy = self.limited.filter(|fps| top - fps >= margin);
         match (self.noted, noteworthy) {
             (Some(_), _) if self.limited.is_none() => {
                 self.noted = None;
