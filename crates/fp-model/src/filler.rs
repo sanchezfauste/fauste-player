@@ -31,6 +31,12 @@ pub struct FillerState {
     /// How many picks before a block found no track that fits and took
     /// the one that cuts least (AU25); runtime only.
     pub unfitted: u64,
+    /// How many hand-overs cut the song on air by more than
+    /// `automation.max_fade_cut_secs` (the music ran late: a pause, a
+    /// stalling output, a wrong length; AU25), and by how much the last
+    /// one did; runtime only.
+    pub over_cuts: u64,
+    pub last_over_cut_secs: f64,
     /// The row on air the queue was last fitted for (AU25); runtime only.
     pub fitted_for: Option<EntryId>,
     /// When the song on air was paused (runtime only): a pause moves
@@ -72,6 +78,8 @@ pub fn ensure(state: &mut AppState, playlist_name: &str) -> Vec<EngineAction> {
         starved: false,
         current_since: None,
         unfitted: 0,
+        over_cuts: 0,
+        last_over_cut_secs: 0.0,
         fitted_for: None,
         paused_since: None,
         rewind: HashMap::new(),
@@ -267,6 +275,36 @@ fn covers(state: &AppState, entry: EntryId, start: NaiveDateTime, block: NaiveDa
             .track_for_entry(entry)
             .and_then(|t| crate::selection::timing(state, t.id))
             .is_some_and(|(length, _)| start + millis(length) >= block)
+}
+
+/// AU25: at the hand-over to the block starting at `block`, counts a cut
+/// of the song on air beyond `automation.max_fade_cut_secs` (the queue
+/// was fitted, but the music ran late), for the log.
+pub(crate) fn note_cut(state: &mut AppState, block: NaiveDateTime) {
+    let Some(f) = state.filler.as_ref() else {
+        return;
+    };
+    let on_air = state
+        .players
+        .iter()
+        .find(|p| p.id == f.player)
+        .and_then(|p| p.current);
+    let Some((entry, since)) = f.current_since.filter(|(e, _)| Some(*e) == on_air) else {
+        return;
+    };
+    let Some((length, _)) = state
+        .track_for_entry(entry)
+        .and_then(|t| crate::selection::timing(state, t.id))
+    else {
+        return;
+    };
+    let cut = secs_between(block, since + millis(length));
+    if cut > f64::from(state.config.automation.max_fade_cut_secs)
+        && let Some(f) = state.filler.as_mut()
+    {
+        f.over_cuts += 1;
+        f.last_over_cut_secs = cut;
+    }
 }
 
 /// AU24, AU25: what the filler's last song must reach, the coming

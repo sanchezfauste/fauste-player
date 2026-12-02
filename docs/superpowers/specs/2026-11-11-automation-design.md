@@ -251,7 +251,11 @@ hand plays in full.
   *(maintainer: the goal; the selection method is the builder's call within
   §6's classic methods)*. If no choice satisfies both, the one that cuts least
   wins and a line is logged: a fragment is to be avoided, and accepted
-  only when nothing else is possible *(maintainer, 2026-11-19)*. The fit
+  only when nothing else is possible *(maintainer, 2026-11-19)*. A
+  hand-over that cuts the song on air beyond the maximum anyway (the
+  music ran late after the queue was fitted: a stalling output, a wrong
+  length) logs a warning with the cut *(found on a long automation run,
+  2026-12-01: a 52 s cut left no trace)*. The fit
   and the separation rules (AU31–AU32) are both kept whenever possible
   *(maintainer, 2026-11-19)*: a song that fits while keeping them comes
   before one that fits better but breaks them. *(My call, plan 5: a greedy fit of known

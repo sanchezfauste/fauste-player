@@ -174,6 +174,8 @@ pub struct Conductor {
     waker: WakerSlot,
     /// The filler's fallback picks already logged (automation spec AU25).
     unfitted_logged: u64,
+    /// The filler's cuts beyond the maximum already logged (AU25).
+    over_cuts_logged: u64,
 }
 
 /// What the conductor calls when it publishes a new model: the interface's
@@ -321,7 +323,8 @@ fn settle_air_times(state: &mut AppState) {
 
 impl Conductor {
     /// AU25: a line when the filler had to take a song that does not fit
-    /// before a block (the one that cuts least).
+    /// before a block (the one that cuts least), and one when a hand-over
+    /// cut the song on air beyond the maximum anyway.
     fn log_unfitted(&mut self) {
         let unfitted = self.state.filler.as_ref().map_or(0, |f| f.unfitted);
         if unfitted > self.unfitted_logged {
@@ -331,6 +334,19 @@ impl Conductor {
             );
         }
         self.unfitted_logged = unfitted;
+        let (cuts, secs) = self
+            .state
+            .filler
+            .as_ref()
+            .map_or((0, 0.0), |f| (f.over_cuts, f.last_over_cut_secs));
+        if cuts > self.over_cuts_logged {
+            tracing::warn!(
+                cut_secs = format_args!("{secs:.0}"),
+                max_secs = self.state.config.automation.max_fade_cut_secs,
+                "filler: the hand-over cut the song on air beyond the maximum; the music ran late (a pause, a stalling output, a wrong length)"
+            );
+        }
+        self.over_cuts_logged = cuts;
     }
 
     /// Takes over `state` (typically restored from disk) and runs the
@@ -378,6 +394,7 @@ impl Conductor {
             underrun_watches: HashMap::new(),
             waker: waker.clone(),
             unfitted_logged: 0,
+            over_cuts_logged: 0,
         };
         let handle = ConductorHandle {
             commands: tx,
