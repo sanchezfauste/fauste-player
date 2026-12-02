@@ -107,6 +107,39 @@ fn a_device_that_stops_rendering_is_declared_lost_by_the_watchdog() {
     assert_eq!(bus.health(), BusHealth::Lost);
 }
 
+/// Spec §4.7: the watchdog sees a silent device only after
+/// `watchdog_timeout`; the virtual clock makes up that wait, so a device
+/// that keeps stalling never puts the players behind real time.
+#[test]
+fn the_virtual_clock_makes_up_the_watchdog_wait() {
+    let (_b, device, mut bus, _t0) = setup(true);
+    device.render(480).unwrap();
+    let beat = Instant::now();
+    bus.supervise(beat);
+    wait_until(
+        || beat.elapsed() >= Duration::from_millis(600),
+        "the watchdog timeout passes",
+    );
+    bus.supervise(Instant::now());
+    assert_eq!(bus.health(), BusHealth::Lost);
+    // The timeline should cover the real time since the device's last
+    // block (less a margin for catch-up chunks and a loaded machine); a
+    // clock that starts at the loss stays the timeout behind for good.
+    let behind = |bus: &Bus| {
+        let owed = (beat.elapsed().as_secs_f64() + 0.01) * 48_000.0;
+        owed - bus.now_frame() as f64
+    };
+    let started = Instant::now();
+    while behind(&bus) > 0.25 * 48_000.0 {
+        assert!(
+            started.elapsed() < Duration::from_secs(2),
+            "the timeline is {:.0} ms behind real time",
+            behind(&bus) / 48.0
+        );
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
 #[test]
 fn a_slow_starting_device_gets_a_grace_period_before_its_first_block() {
     let (_b, _device, mut bus, t0) = setup(true);
