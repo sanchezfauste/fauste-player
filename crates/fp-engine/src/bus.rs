@@ -105,10 +105,21 @@ struct VirtualClock {
 }
 
 impl VirtualClock {
+    /// Renders `mixer` at real-time pace from now.
+    fn start(mixer: Arc<Mutex<Mixer>>, config: StreamConfig) -> Option<Self> {
+        Self::start_from(mixer, config, Instant::now(), Duration::ZERO)
+    }
+
     /// Renders `mixer` at real-time pace, the first block due at `from`
-    /// (now, or the moment the device stopped asking: the blocks owed
-    /// since are made up at once).
-    fn start(mixer: Arc<Mutex<Mixer>>, config: StreamConfig, from: Instant) -> Option<Self> {
+    /// (the moment the device stopped asking: the blocks owed since are
+    /// made up at once, unless they are more than `make_up` and the
+    /// pacer's own bound behind).
+    fn start_from(
+        mixer: Arc<Mutex<Mixer>>,
+        config: StreamConfig,
+        from: Instant,
+        make_up: Duration,
+    ) -> Option<Self> {
         let stop = Arc::new(AtomicBool::new(false));
         let flag = stop.clone();
         let channels = usize::from(config.channels.max(1));
@@ -121,7 +132,7 @@ impl VirtualClock {
                 // The same absolute schedule as the Null output: a late
                 // wake-up renders the blocks it owes, so countdowns keep
                 // real time while the device is lost.
-                let mut pacer = Pacer::new(period, from);
+                let mut pacer = Pacer::new(period, from).with_resync_after(make_up);
                 while !flag.load(Ordering::Acquire) {
                     let now = Instant::now();
                     let blocks = pacer.blocks_due(now);
@@ -342,8 +353,7 @@ impl Bus {
                     // pace, or its timeline would run fast or slow.
                     Some(clock) if !clock.paces(&self.config) => {
                         self.virtual_clock = None;
-                        self.virtual_clock =
-                            VirtualClock::start(self.mixer.clone(), self.config, Instant::now());
+                        self.virtual_clock = VirtualClock::start(self.mixer.clone(), self.config);
                     }
                     Some(_) => {}
                 }
@@ -388,13 +398,26 @@ impl Bus {
     /// Starts the virtual clock for a bus that has just lost its stream: a
     /// new loss, whose first stream that never starts is reported again.
     fn start_virtual_clock(&mut self) {
-        self.start_virtual_clock_from(Instant::now());
+        self.unstarted_reported = false;
+        self.virtual_clock = VirtualClock::start(self.mixer.clone(), self.config);
     }
 
-    /// `start_virtual_clock`, its first block due at `from`.
-    fn start_virtual_clock_from(&mut self, from: Instant) {
+    /// `start_virtual_clock` for a loss the watchdog found at `now`: the
+    /// first block is due where the device's last block ended, `owed`
+    /// before now on the real clock (the caller's clock may run ahead of
+    /// it in tests and simulations), so the watchdog's wait is made up,
+    /// whatever `watchdog_timeout` is (spec §4.7).
+    fn start_virtual_clock_after_silence(&mut self, now: Instant) {
+        let owed = now
+            .saturating_duration_since(self.last_beat_at)
+            .saturating_sub(block_period(&self.config));
+        let from = Instant::now()
+            .checked_sub(owed)
+            .unwrap_or_else(Instant::now);
+        let make_up = self.timing.watchdog_timeout + Pacer::RESYNC_AFTER;
         self.unstarted_reported = false;
-        self.virtual_clock = VirtualClock::start(self.mixer.clone(), self.config, from);
+        self.virtual_clock =
+            VirtualClock::start_from(self.mixer.clone(), self.config, from, make_up);
     }
 
     pub fn key(&self) -> &BusKey {
@@ -847,11 +870,9 @@ impl Bus {
                     self.last_retry = now;
                     // The device's last block covered one period from its
                     // beat; the virtual clock goes on from there, so the
-                    // watchdog's wait costs the timeline nothing (spec
-                    // §4.7). A wait beyond the pacer's resync bound (a new
-                    // stream's grace) restarts from now instead.
-                    let from = self.last_beat_at + block_period(&self.config);
-                    self.start_virtual_clock_from(from);
+                    // watchdog's wait costs the timeline nothing. A longer
+                    // wait (a new stream's startup grace) restarts from now.
+                    self.start_virtual_clock_after_silence(now);
                 }
             }
             BusHealth::Lost if self.stream.is_some() => self.await_first_block(beat, now),

@@ -44,6 +44,14 @@ impl Pacer {
         }
     }
 
+    /// The same schedule, restarting only after a gap beyond `after` (at
+    /// least [`Self::RESYNC_AFTER`] and one period): a schedule that starts
+    /// in the past makes up all of it.
+    pub fn with_resync_after(mut self, after: Duration) -> Self {
+        self.resync_after = self.resync_after.max(after);
+        self
+    }
+
     /// When the next block is due.
     pub fn deadline(&self) -> Instant {
         self.deadline

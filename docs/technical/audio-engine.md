@@ -172,8 +172,11 @@ chaining continue. It keeps the same absolute schedule as the Null output
 the blocks it owes, so the lost device's timeline does not fall behind the
 wall clock. A loss the watchdog finds starts that schedule at the end of
 the device's last block, not at the loss: the timeout it waited is made
-up at once (bounded by the Pacer's 1 s resync, so a new stream's startup
-grace is not), and a device that keeps stalling for a moment never puts
+up at once, whatever `watchdog_timeout_ms` is (`Pacer::with_resync_after`
+lets that schedule start up to the timeout plus 1 s in the past; a new
+stream's startup grace, longer than that, is not made up). The offset is
+measured on the conductor's clock and applied to the real one, so tests
+that drive the watchdog ahead of real time do not stall it; and a device that keeps stalling for a moment never puts
 the players, and the automation, behind real time. The device is reopened every
 `tuning.reconnect_interval_ms` (2 s). A reopened stream starts in standby
 (`BusShared::standby`): its callback plays idle fill (DSD silence in DSD
