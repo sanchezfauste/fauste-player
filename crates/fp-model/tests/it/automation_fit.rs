@@ -266,18 +266,6 @@ mod before_a_block {
     /// (the engine's segue), or ends at its end when it has no next.
     /// Returns the hand-over, if one happened.
     fn run(r: &mut Rig, from: NaiveDateTime, until: NaiveDateTime, segue: f64) -> Option<HandOver> {
-        run_late(r, from, until, segue, 0.0)
-    }
-
-    /// `run`, each song playing `late` seconds longer than its length (an
-    /// output that keeps stalling: the music falls behind the clock).
-    fn run_late(
-        r: &mut Rig,
-        from: NaiveDateTime,
-        until: NaiveDateTime,
-        segue: f64,
-        late: f64,
-    ) -> Option<HandOver> {
         let f = r.filler_player();
         let mut on_air: Option<OnAir> = None;
         let mut seen = None;
@@ -305,7 +293,7 @@ mod before_a_block {
                 None => len,
             };
             if let Some((_, since, len)) = on_air
-                && (t - since).num_seconds() as f64 >= lead(len) + late
+                && (t - since).num_seconds() as f64 >= lead(len)
             {
                 r.end_current(f);
                 let current = r.playing(f).and(r.player(f).current);
@@ -443,39 +431,6 @@ mod before_a_block {
     }
 
     #[test]
-    fn a_cut_beyond_the_maximum_is_counted_at_the_hand_over() {
-        // The songs run 40 s late each: the queue was fitted for a song
-        // that now starts too late, and the fade cuts more than
-        // `max_fade_cut_secs`. The model counts it for the log.
-        let mut r = Rig::new(vec![(11, 0, vec![song(1)])]);
-        r.s.config.players.auto_segue = false;
-        varied(&mut r);
-        r.at_hms(10, 40, 0);
-        r.apply(Command::StartAutomation);
-        let h = run_late(&mut r, hms(10, 40, 0), hms(11, 0, 5), 0.0, 40.0).expect("a hand-over");
-        let filler = r.s.filler.as_ref().unwrap();
-        assert!(h.left > 31.0, "the run cut no more than the maximum: {h:?}");
-        assert_eq!(filler.over_cuts, 1, "{h:?}");
-        assert!(
-            (filler.last_over_cut_secs - h.left).abs() <= 2.0,
-            "counted {} s, cut {h:?}",
-            filler.last_over_cut_secs
-        );
-    }
-
-    #[test]
-    fn a_cut_within_the_maximum_is_not_counted() {
-        let mut r = Rig::new(vec![(11, 0, vec![song(1)])]);
-        r.s.config.players.auto_segue = false;
-        varied(&mut r);
-        r.at_hms(10, 40, 0);
-        r.apply(Command::StartAutomation);
-        let h = run(&mut r, hms(10, 40, 0), hms(11, 0, 5), 0.0).expect("a hand-over");
-        assert!(h.left <= 30.0 + 2.0, "{h:?}");
-        assert_eq!(r.s.filler.as_ref().unwrap().over_cuts, 0);
-    }
-
-    #[test]
     fn nothing_fits_counts_once_per_pick() {
         // Every song is 700 s: the row before the block starts 98 s before
         // the fade, and no song can end that gap within the cut.
@@ -495,6 +450,38 @@ mod before_a_block {
         }
         assert_eq!(r.s.filler.as_ref().unwrap().unfitted, picks);
     }
+}
+
+/// AU25: the cut at the hand-over is measured from where the song really
+/// is (the engine's position): the part left after the fade, beyond
+/// `max_fade_cut_secs`, is reported; within it, nothing.
+#[test]
+fn the_hand_over_cut_is_measured_from_the_real_position() {
+    let mut r = Rig::new(vec![(11, 0, vec![song(1)])]);
+    r.at_hms(10, 40, 0);
+    r.apply(Command::StartAutomation);
+    let f = r.filler_player();
+    let entry = r.player(f).current.expect("the filler plays");
+    let end = r.s.track_for_entry(entry).unwrap().duration_secs;
+    let fade_ms = 2_000;
+    let at = |left_after_fade: f64| end - 2.0 - left_after_fade;
+    let cut = fp_model::filler::hand_over_cut(&r.s, at(52.0), fade_ms).expect("a cut");
+    assert!((cut - 52.0).abs() < 1e-6, "{cut}");
+    assert_eq!(
+        fp_model::filler::hand_over_cut(&r.s, at(29.0), fade_ms),
+        None
+    );
+    assert_eq!(
+        fp_model::filler::hand_over_cut(&r.s, at(-1.0), fade_ms),
+        None
+    );
+}
+
+/// With the filler stopped there is nothing to cut.
+#[test]
+fn no_hand_over_cut_without_a_song_on_air() {
+    let r = Rig::new(vec![(11, 0, vec![song(1)])]);
+    assert_eq!(fp_model::filler::hand_over_cut(&r.s, 0.0, 2_000), None);
 }
 
 #[test]

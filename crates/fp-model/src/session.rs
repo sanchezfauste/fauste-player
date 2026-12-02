@@ -335,8 +335,6 @@ fn restore_filler(state: &mut AppState, saved: Option<crate::filler::FillerSessi
         starved: false,
         current_since: None,
         unfitted: 0,
-        over_cuts: 0,
-        last_over_cut_secs: 0.0,
         fitted_for: None,
         paused_since: None,
         rewind: std::collections::HashMap::new(),

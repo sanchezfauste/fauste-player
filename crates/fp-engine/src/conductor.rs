@@ -174,8 +174,6 @@ pub struct Conductor {
     waker: WakerSlot,
     /// The filler's fallback picks already logged (automation spec AU25).
     unfitted_logged: u64,
-    /// The filler's cuts beyond the maximum already logged (AU25).
-    over_cuts_logged: u64,
 }
 
 /// What the conductor calls when it publishes a new model: the interface's
@@ -323,8 +321,7 @@ fn settle_air_times(state: &mut AppState) {
 
 impl Conductor {
     /// AU25: a line when the filler had to take a song that does not fit
-    /// before a block (the one that cuts least), and one when a hand-over
-    /// cut the song on air beyond the maximum anyway.
+    /// before a block (the one that cuts least).
     fn log_unfitted(&mut self) {
         let unfitted = self.state.filler.as_ref().map_or(0, |f| f.unfitted);
         if unfitted > self.unfitted_logged {
@@ -334,19 +331,35 @@ impl Conductor {
             );
         }
         self.unfitted_logged = unfitted;
-        let (cuts, secs) = self
+    }
+
+    /// AU25: a warning when the automation's fade of the filler, about to
+    /// run, cuts the song beyond `automation.max_fade_cut_secs`, measured
+    /// from where the engine really is in it (the music may have run late
+    /// after the queue was fitted).
+    fn log_hand_over_cut(&self, action: &EngineAction) {
+        let EngineAction::FadeOutAndStop { player, fade_ms } = action else {
+            return;
+        };
+        let filler = self.state.filler.as_ref().map(|f| f.player);
+        let handing_over = self
             .state
-            .filler
+            .automation
             .as_ref()
-            .map_or((0, 0.0), |f| (f.over_cuts, f.last_over_cut_secs));
-        if cuts > self.over_cuts_logged {
+            .is_some_and(|a| a.handing_over.is_some());
+        if !handing_over || filler != Some(*player) {
+            return;
+        }
+        let Some(position) = self.engine.telemetry(*player).position_secs else {
+            return;
+        };
+        if let Some(cut) = fp_model::filler::hand_over_cut(&self.state, position, *fade_ms) {
             tracing::warn!(
-                cut_secs = format_args!("{secs:.0}"),
+                cut_secs = format_args!("{cut:.0}"),
                 max_secs = self.state.config.automation.max_fade_cut_secs,
-                "filler: the hand-over cut the song on air beyond the maximum; the music ran late (a pause, a stalling output, a wrong length)"
+                "filler: the hand-over cuts the song on air beyond the maximum; the music ran late (a stalling output, a seek, a wrong length)"
             );
         }
-        self.over_cuts_logged = cuts;
     }
 
     /// Takes over `state` (typically restored from disk) and runs the
@@ -394,7 +407,6 @@ impl Conductor {
             underrun_watches: HashMap::new(),
             waker: waker.clone(),
             unfitted_logged: 0,
-            over_cuts_logged: 0,
         };
         let handle = ConductorHandle {
             commands: tx,
@@ -477,6 +489,7 @@ impl Conductor {
         let (actions, moved) = fp_model::automation::tick(&mut self.state);
         changed |= moved;
         for action in actions {
+            self.log_hand_over_cut(&action);
             self.execute(action, now);
         }
         self.log_unfitted();

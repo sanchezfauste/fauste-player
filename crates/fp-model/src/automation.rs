@@ -1222,7 +1222,6 @@ fn drive(state: &mut AppState, out: &mut Vec<EngineAction>, starting: bool) {
     if filler_on {
         if !handing && lead_ms <= i64::from(fade) {
             let fade_ms = u32::try_from(lead_ms.max(0)).unwrap_or(fade).min(fade);
-            crate::filler::note_cut(state, start);
             fade_filler(state, fade_ms, out);
             if let Some(a) = state.automation.as_mut() {
                 a.handing_over = Some(next);
