@@ -164,11 +164,7 @@ fn fill_view(scene: &Scene<'_>, log: &fp_model::PlayerState, filler: PlayerView)
 /// The filler, when `id` is the Log and the music fill's song is on air
 /// (or paused) for it.
 fn log_shows_fill(state: &fp_model::AppState, id: PlayerId) -> Option<PlayerId> {
-    let a = state.automation.as_ref()?;
-    let fill = fp_model::automation::fill_is_current(state) || a.paused_fill;
-    (state.is_schedule(id) && fill)
-        .then(|| state.filler.as_ref().map(|f| f.player))
-        .flatten()
+    fp_model::automation::log_fill_player(state).filter(|_| state.is_schedule(id))
 }
 
 /// A player's playlist tabs, track table and footer, filling `ui`.
