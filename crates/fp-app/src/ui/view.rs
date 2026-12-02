@@ -651,7 +651,8 @@ const WARMUP_FRAMES: u32 = 10;
 /// slow frame barely moves it while a sustained cost still shows within a
 /// few frames.
 const SPIKE_FACTOR: f32 = 3.0;
-/// How far the rate moves before a new log line (AF7).
+/// How far the rate moves before a new log line, and how far below the
+/// top it must be for the first (AF7).
 const NOTE_STEP: f32 = 5.0;
 
 /// With `ui.max_fps` 0 (every display frame) the rate is limited only below
@@ -754,7 +755,23 @@ impl AdaptiveRate {
         self.limited = (next < ceiling && !uncapped).then_some(next);
         let cost_ms = average * 1000.0;
         let budget = ui.frame_budget_percent;
-        match (self.noted, self.limited) {
+        // A rate less than `NOTE_STEP` below the top (the ceiling, or the
+        // display's rate with none) is not worth a note: a cost that hovers
+        // at the budget moves it there and back all the time (AF7). A range
+        // narrower than that notes its floor.
+        let top = if ceiling.is_infinite() {
+            UNCAPPED_REFERENCE_FPS
+        } else {
+            ceiling
+        };
+        let floor = (ui.min_fps as f32).min(ceiling);
+        let margin = NOTE_STEP.min(top - floor).max(0.0);
+        let noteworthy = self.limited.filter(|fps| top - fps >= margin);
+        match (self.noted, noteworthy) {
+            (Some(_), _) if self.limited.is_none() => {
+                self.noted = None;
+                Some(RateNote::Restored { fps: ceiling })
+            }
             (None, Some(fps)) => {
                 self.noted = Some(fps);
                 Some(RateNote::Limited {
@@ -762,10 +779,6 @@ impl AdaptiveRate {
                     cost_ms,
                     budget,
                 })
-            }
-            (Some(_), None) => {
-                self.noted = None;
-                Some(RateNote::Restored { fps: ceiling })
             }
             (Some(noted), Some(fps)) if (fps - noted).abs() >= NOTE_STEP => {
                 self.noted = Some(fps);
