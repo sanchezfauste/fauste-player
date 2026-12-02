@@ -452,6 +452,38 @@ mod before_a_block {
     }
 }
 
+/// AU25: the cut at the hand-over is measured from where the song really
+/// is (the engine's position): the part left after the fade, beyond
+/// `max_fade_cut_secs`, is reported; within it, nothing.
+#[test]
+fn the_hand_over_cut_is_measured_from_the_real_position() {
+    let mut r = Rig::new(vec![(11, 0, vec![song(1)])]);
+    r.at_hms(10, 40, 0);
+    r.apply(Command::StartAutomation);
+    let f = r.filler_player();
+    let entry = r.player(f).current.expect("the filler plays");
+    let end = r.s.track_for_entry(entry).unwrap().duration_secs;
+    let fade_ms = 2_000;
+    let at = |left_after_fade: f64| end - 2.0 - left_after_fade;
+    let cut = fp_model::filler::hand_over_cut(&r.s, at(52.0), fade_ms).expect("a cut");
+    assert!((cut - 52.0).abs() < 1e-6, "{cut}");
+    assert_eq!(
+        fp_model::filler::hand_over_cut(&r.s, at(29.0), fade_ms),
+        None
+    );
+    assert_eq!(
+        fp_model::filler::hand_over_cut(&r.s, at(-1.0), fade_ms),
+        None
+    );
+}
+
+/// With the filler stopped there is nothing to cut.
+#[test]
+fn no_hand_over_cut_without_a_song_on_air() {
+    let r = Rig::new(vec![(11, 0, vec![song(1)])]);
+    assert_eq!(fp_model::filler::hand_over_cut(&r.s, 0.0, 2_000), None);
+}
+
 #[test]
 fn far_from_a_block_a_track_of_unknown_length_may_play() {
     use fp_model::rotation::StepSource;

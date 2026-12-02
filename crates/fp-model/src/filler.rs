@@ -269,6 +269,28 @@ fn covers(state: &AppState, entry: EntryId, start: NaiveDateTime, block: NaiveDa
             .is_some_and(|(length, _)| start + millis(length) >= block)
 }
 
+/// AU25: the cut of a hand-over fade of `fade_ms` that starts with the
+/// filler's song at `position_secs` (the engine's position, in track
+/// seconds): what is left of the song after the fade, when that is more
+/// than `automation.max_fade_cut_secs` (the music ran late after the
+/// queue was fitted: a stalling output, a seek, a wrong length).
+pub fn hand_over_cut(state: &AppState, position_secs: f64, fade_ms: u32) -> Option<f64> {
+    let f = state.filler.as_ref()?;
+    let entry = state
+        .players
+        .iter()
+        .find(|p| p.id == f.player)
+        .filter(|p| p.transport != crate::player::Transport::Stopped)
+        .and_then(|p| p.current)?;
+    let end = state
+        .track_for_entry(entry)?
+        .play_range(state.config.players.use_cue_markers)
+        .known_end()
+        .filter(|e| e.is_finite())?;
+    let cut = end - position_secs - f64::from(fade_ms) / 1000.0;
+    (cut > f64::from(state.config.automation.max_fade_cut_secs)).then_some(cut)
+}
+
 /// AU24, AU25: what the filler's last song must reach, the coming
 /// block's start. The fade before it ends there, so a song that ends
 /// inside the fade would leave the block to start early.

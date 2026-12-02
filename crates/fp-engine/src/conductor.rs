@@ -333,6 +333,35 @@ impl Conductor {
         self.unfitted_logged = unfitted;
     }
 
+    /// AU25: a warning when the automation's fade of the filler, about to
+    /// run, cuts the song beyond `automation.max_fade_cut_secs`, measured
+    /// from where the engine really is in it (the music may have run late
+    /// after the queue was fitted).
+    fn log_hand_over_cut(&self, action: &EngineAction) {
+        let EngineAction::FadeOutAndStop { player, fade_ms } = action else {
+            return;
+        };
+        let filler = self.state.filler.as_ref().map(|f| f.player);
+        let handing_over = self
+            .state
+            .automation
+            .as_ref()
+            .is_some_and(|a| a.handing_over.is_some());
+        if !handing_over || filler != Some(*player) {
+            return;
+        }
+        let Some(position) = self.engine.telemetry(*player).position_secs else {
+            return;
+        };
+        if let Some(cut) = fp_model::filler::hand_over_cut(&self.state, position, *fade_ms) {
+            tracing::warn!(
+                cut_secs = format_args!("{cut:.0}"),
+                max_secs = self.state.config.automation.max_fade_cut_secs,
+                "filler: the hand-over cuts the song on air beyond the maximum; the music ran late (a stalling output, a seek, a wrong length)"
+            );
+        }
+    }
+
     /// Takes over `state` (typically restored from disk) and runs the
     /// `initial` actions that came with it (e.g. `LoadPaused`).
     pub fn new(
@@ -460,6 +489,7 @@ impl Conductor {
         let (actions, moved) = fp_model::automation::tick(&mut self.state);
         changed |= moved;
         for action in actions {
+            self.log_hand_over_cut(&action);
             self.execute(action, now);
         }
         self.log_unfitted();

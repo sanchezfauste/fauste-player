@@ -511,8 +511,15 @@ known lengths, a classic method.
   separation rules allow, else the track rule alone, else any; then the
   same among tracks of unknown length; `Picked::unfitted` says so, and
   `FillerState::unfitted` counts it; the conductor logs a line when that
-  count grows. Far from the block (a gap of at least twice the pool's
-  longest track plus the minimum) every known track leaves room, and the
+  count grows. A queue that fitted can still be cut more at the
+  hand-over when the music ran late (the timeline expects each song to
+  last its length; a stalling output, a seek or a wrong length makes it
+  longer): as the conductor runs the automation's fade of the filler, it
+  passes the engine's real position in the song to
+  `filler::hand_over_cut`, which returns what is left after the fade when
+  that is beyond `max_fade_cut_secs`, and logs a warning with it. Far
+  from the block (a gap of at least twice the pool's longest track plus
+  the minimum) every known track leaves room, and the
   choice is the ordinary `pick`, so tracks of unknown length still play
   then.
 - **Pauses** move the timeline: `FillerState::paused_since` notes when the
