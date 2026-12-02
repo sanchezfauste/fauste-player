@@ -107,6 +107,89 @@ fn a_device_that_stops_rendering_is_declared_lost_by_the_watchdog() {
     assert_eq!(bus.health(), BusHealth::Lost);
 }
 
+/// Opens a bus with `watchdog_timeout`, lets its device render one block
+/// and fall silent until the watchdog finds it, and fails unless the
+/// timeline then catches up with the real time since that block (less a
+/// margin for catch-up chunks and a loaded machine). A clock that starts
+/// at the loss stays the timeout behind for good.
+fn assert_watchdog_wait_made_up(watchdog_timeout: Duration) {
+    let backend = OfflineBackend::new();
+    let device = backend.add_device("card", 2);
+    let key = BusKey {
+        backend: "offline".into(),
+        device: "card".into(),
+    };
+    let timing = BusTiming {
+        watchdog_timeout,
+        ..TIMING
+    };
+    let mut bus = Bus::open(
+        key,
+        Arc::new(backend.clone()),
+        CONFIG,
+        4,
+        MIXER,
+        timing,
+        Instant::now(),
+    );
+    device.render(480).unwrap();
+    let beat = Instant::now();
+    bus.supervise(beat);
+    wait_until(
+        || beat.elapsed() >= watchdog_timeout + Duration::from_millis(50),
+        "the watchdog timeout passes",
+    );
+    bus.supervise(Instant::now());
+    assert_eq!(bus.health(), BusHealth::Lost);
+    let behind = |bus: &Bus| {
+        let owed = (beat.elapsed().as_secs_f64() + 0.01) * 48_000.0;
+        owed - bus.now_frame() as f64
+    };
+    let started = Instant::now();
+    while behind(&bus) > 0.25 * 48_000.0 {
+        assert!(
+            started.elapsed() < Duration::from_secs(3),
+            "the timeline is {:.0} ms behind real time",
+            behind(&bus) / 48.0
+        );
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
+/// Spec §4.7: the watchdog sees a silent device only after
+/// `watchdog_timeout`; the virtual clock makes up that wait, so a device
+/// that keeps stalling never puts the players behind real time.
+#[test]
+fn the_virtual_clock_makes_up_the_watchdog_wait() {
+    assert_watchdog_wait_made_up(Duration::from_millis(200));
+}
+
+/// The same with a timeout longer than the pacer's own resync bound (the
+/// setting goes up to 10 s).
+#[test]
+fn the_virtual_clock_makes_up_a_watchdog_wait_longer_than_a_second() {
+    assert_watchdog_wait_made_up(Duration::from_millis(1_500));
+}
+
+/// Tests and simulations drive the watchdog with their own clock, ahead
+/// of the real one: the virtual clock still renders at once.
+#[test]
+fn a_watchdog_clock_ahead_of_real_time_does_not_stall_the_virtual_clock() {
+    let (_b, device, mut bus, t0) = setup(true);
+    device.render(480).unwrap();
+    bus.supervise(t0 + Duration::from_secs(60));
+    bus.supervise(t0 + Duration::from_secs(61));
+    assert_eq!(bus.health(), BusHealth::Lost);
+    let before = bus.now_frame();
+    let started = Instant::now();
+    wait_until(|| bus.now_frame() > before, "the virtual clock renders");
+    assert!(
+        started.elapsed() < Duration::from_secs(5),
+        "the virtual clock waited {:?}",
+        started.elapsed()
+    );
+}
+
 #[test]
 fn a_slow_starting_device_gets_a_grace_period_before_its_first_block() {
     let (_b, _device, mut bus, t0) = setup(true);
