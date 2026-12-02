@@ -151,6 +151,25 @@ fn a_sustained_cost_drops_the_rate_and_it_climbs_back_slowly() {
     );
 }
 
+/// AF7: a frame cost that hovers around the budget moves the rate just
+/// below the ceiling and back again and again; that is not worth a line
+/// each time (a software renderer logged thousands a day).
+#[test]
+fn a_rate_just_below_the_ceiling_is_not_noted() {
+    let ui = UiConfig::default();
+    let mut rate = AdaptiveRate::default();
+    let mut now = 0.0;
+    run(&mut rate, &ui, 0.0128, 20, &mut now);
+    let mut notes = Vec::new();
+    for _ in 0..10 {
+        notes.extend(run(&mut rate, &ui, 0.0137, 60, &mut now));
+        assert!(rate.fps(&ui) < 30.0, "the rate is limited a little");
+        notes.extend(run(&mut rate, &ui, 0.0128, 60, &mut now));
+        assert_eq!(rate.fps(&ui), 30.0, "and back at the ceiling");
+    }
+    assert!(notes.is_empty(), "{notes:?}");
+}
+
 /// AF7: while limited, a note only when the rate moves by 5 fps or more.
 #[test]
 fn notes_are_few() {

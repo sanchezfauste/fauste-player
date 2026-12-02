@@ -84,11 +84,15 @@ Anti-goals (a failure even if it works):
   rate in use. The blink of a paused player (4 frames a second) and the
   idle frame (once a second) are below any sensible floor and do not
   change.
-- AF7. **Log.** One info line when the rate becomes limited (below the
-  ceiling), with the rate, the smoothed cost and the budget; one when it
-  is back at the ceiling; and, while limited, one when it moves by 5
+- AF7. **Log.** One info line when the rate becomes limited by 5 frames
+  a second or more (below the ceiling, or below 60 with no ceiling), with
+  the rate, the smoothed cost and the budget; one when it is back at the
+  ceiling after such a line; and, while limited, one when it moves by 5
   frames a second or more from the last one logged. Never a line per
-  frame.
+  frame. A rate just below the ceiling gets no line: a frame cost that
+  hovers at the budget moves it there and back all the time *(found on a
+  long run with a software renderer, 2026-12-01: hundreds of lines an
+  hour at 29.x frames a second)*.
 - AF8. **Configuration** (`UiConfig`, config-file only, lenient):
   `frame_budget_percent` (default 40, 5–100): the share of one core the
   interface may spend on frames while something moves. `min_fps`
