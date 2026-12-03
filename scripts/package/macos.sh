@@ -98,7 +98,10 @@ mkdir -p "${image}"
 cp -R "${app}" "${image}/"
 ln -s /Applications "${image}/Applications"
 rm -f "${dmg}"
-hdiutil create -volname "Fauste Player" -srcfolder "${image}" -ov -format UDZO "${dmg}" >/dev/null
+# An explicit size: hdiutil's own estimate from -srcfolder sometimes falls
+# short ("create failed - No space left on device" on the CI runners).
+size_mb=$(( $(du -sm "${image}" | cut -f1) + 64 ))
+hdiutil create -volname "Fauste Player" -srcfolder "${image}" -size "${size_mb}m" -ov -format UDZO "${dmg}" >/dev/null
 
 # 5. Notarisation.
 if [ -n "${identity}" ]; then
