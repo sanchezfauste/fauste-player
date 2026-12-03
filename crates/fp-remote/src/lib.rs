@@ -5,6 +5,7 @@
 #![deny(clippy::indexing_slicing)]
 
 pub mod api;
+pub mod automation;
 pub mod control;
 pub mod dto;
 pub mod events;

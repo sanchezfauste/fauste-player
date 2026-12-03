@@ -51,6 +51,12 @@ pub enum Operation {
     },
     StopAllCarts,
     ShowCartPage(CartPageId),
+    /// Automation remote spec RA7: the Log's next item, by hand.
+    SetAutomationNext(fp_model::automation::ItemRef),
+    /// RA7: the Log's next follows the clock again.
+    ClearAutomationNext,
+    /// RA9: the rotation the Music fill plays (`None`: the default).
+    SetFillRotation(Option<fp_model::RotationId>),
 }
 
 /// Why a request was refused (remote control spec §3.5).
@@ -346,6 +352,22 @@ fn commands_for(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiErro
         O::ShowCartPage(page) => {
             state.cartwall.page(page).ok_or(ApiError::NotFound)?;
             Ok(vec![Command::ShowCartPage(page)])
+        }
+        O::SetAutomationNext(item) => {
+            state.automation.as_ref().ok_or(ApiError::NotFound)?;
+            crate::automation::item_row(state, item).ok_or(ApiError::NotFound)?;
+            Ok(vec![Command::SetScheduleNext(item)])
+        }
+        O::ClearAutomationNext => {
+            state.automation.as_ref().ok_or(ApiError::NotFound)?;
+            Ok(vec![Command::ClearScheduleNext])
+        }
+        O::SetFillRotation(rotation) => {
+            state.filler.as_ref().ok_or(ApiError::NotFound)?;
+            if let Some(r) = rotation {
+                state.rotations.get(r).ok_or(ApiError::NotFound)?;
+            }
+            Ok(vec![Command::SetFillerRotation(rotation)])
         }
     }
 }

@@ -4,6 +4,7 @@
 //! tracing subscriber) keep their own binary next to this directory.
 
 mod api;
+mod automation;
 mod dto;
 mod edit;
 mod events;
