@@ -227,6 +227,7 @@ these routes answer `404`.
 | `DELETE /automation/next` | — | The Log's next follows the clock again |
 | `GET /rotations` | — | `[{id, name, default}]` |
 | `PUT /automation/rotation` | `{"rotation": id \| null}` | The rotation the Music fill plays; `null` is the default |
+| `POST /automation/log/{date}/edits` | one edit, plus `"revision"?: n` | Edits that date's Log as the desktop Log does. The body is one of `{"insert": {"block", "index", "items": [{"track": id, "time_critical"?: bool} \| {"category": id, "time_critical"?: bool} \| {"music_fill": rotation_id}]}}`, `{"remove": {"block", "index"}}`, `{"move": {"from": {"block", "index"}, "to": {"block", "index"}}}` (also to another block), `{"hard_start": {"block", "index", "on"}}`, `{"set_start": {"block", "start": "HH:MM:SS"}}`, `{"add_block": {"start": "HH:MM:SS"}}`, `{"remove_block": {"block"}}` or `{"revert": {"block"}}` (back to the template). Today and later only (`409 past_date`); the row on air and the rows before it cannot change (`409 row_locked`); an unknown block, item, track, category or rotation is `404`; an empty insert, a bad time or date, more than one edit, an unknown key or an item field of another kind (`time_critical` on a `music_fill`) is `400`; a stale `revision` is `409 stale`. Files cannot be inserted |
 | `GET /automation/as-run[?since=seq]` | — | The as-run entries the model keeps (yesterday and today), oldest first, from `seq` on: `{seq, date, scheduled, started, track, item, source, outcome}` with `source` `schedule` or `filler` and `outcome` `aired` or `missed` |
 
 ## Events (SSE)
@@ -353,6 +354,8 @@ Errors carry `{"error": code, "message": text}`.
 | 409 | `use_automation_next` | `PUT /players/{log}/next`: the Log's next is an item |
 | 409 | `filler_playlist` | Renaming or deleting the Music fill's list, or an edit the model refuses on it |
 | 409 | `stale` | A request with a `revision` the model has moved past |
+| 409 | `row_locked` | A Log edit of the row on air or a row before it |
+| 409 | `past_date` | A Log edit of a date before today |
 | 413 | `payload_too_large` | Body over `max_body_bytes` |
 | 415 | `unsupported_media_type` | A body that is not `application/json` |
 | 503 | `busy` | The command queue is full |

@@ -165,6 +165,7 @@ pub fn router(ctx: Ctx) -> Router {
         )
         .route("/automation/log", get(h::automation_log))
         .route("/automation/log/{date}", get(h::automation_log_on))
+        .route("/automation/log/{date}/edits", post(h::edit_log))
         .route("/automation/rotation", put(h::set_fill_rotation))
         .route("/automation/as-run", get(h::as_run))
         .route("/rotations", get(h::rotations));

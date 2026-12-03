@@ -157,6 +157,14 @@ impl ApiError {
                 code: "filler_playlist",
                 message: e.to_string(),
             },
+            e @ ModelError::LogRowLocked => Self::Conflict {
+                code: "row_locked",
+                message: e.to_string(),
+            },
+            e @ ModelError::PastDate => Self::Conflict {
+                code: "past_date",
+                message: e.to_string(),
+            },
             other => Self::Unavailable(other.to_string()),
         }
     }
@@ -413,6 +421,11 @@ fn dry_run(state: &AppState, commands: &[Command]) -> Result<(), ApiError> {
 /// One editing action of a remote client (remote control spec §3.4).
 #[derive(Debug, Clone, PartialEq)]
 pub enum Edit {
+    /// Automation remote spec RA15: one edit of a date's Log.
+    LogEdit {
+        date: chrono::NaiveDate,
+        edit: fp_model::log_edit::LogEdit,
+    },
     CreatePlaylist(String),
     RenamePlaylist(PlaylistId, String),
     DeletePlaylist(PlaylistId),
@@ -482,6 +495,34 @@ fn edit_commands(state: &AppState, edit: Edit) -> Result<Vec<Command>, ApiError>
     let track = |id: TrackId| state.library.get(id).ok_or(ApiError::NotFound);
     let page = |id: CartPageId| state.cartwall.page(id).ok_or(ApiError::NotFound);
     Ok(match edit {
+        Edit::LogEdit { date, edit } => {
+            state.automation.as_ref().ok_or(ApiError::NotFound)?;
+            if let fp_model::log_edit::LogEdit::Insert { items, .. } = &edit {
+                if items.is_empty() {
+                    return Err(ApiError::BadRequest("items must not be empty".to_owned()));
+                }
+                for item in items {
+                    let known = match item {
+                        fp_model::schedule::Item::Track { track: t, .. } => {
+                            state.library.get(*t).is_some()
+                        }
+                        fp_model::schedule::Item::Category { category, .. } => {
+                            state.categories.get(*category).is_some()
+                        }
+                        fp_model::schedule::Item::Rotation { rotation } => {
+                            state.rotations.get(*rotation).is_some()
+                        }
+                    };
+                    if !known {
+                        return Err(ApiError::NotFound);
+                    }
+                }
+            }
+            vec![Command::EditPlan {
+                target: fp_model::log_edit::EditTarget::Date(date),
+                edit,
+            }]
+        }
         Edit::CreatePlaylist(n) => vec![Command::CreatePlaylist { name: name(&n)? }],
         Edit::RenamePlaylist(playlist, n) => {
             list_len(playlist)?;
