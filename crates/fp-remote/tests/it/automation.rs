@@ -440,4 +440,34 @@ mod edits {
         let (status, _, _) = call(ctx(&fake), "POST", &post_uri("2026-12-02"), Some(body(5))).await;
         assert_eq!(status, StatusCode::ACCEPTED);
     }
+
+    /// Final review: the body is strict, like every other body of the API;
+    /// a second edit, an unknown key or a misplaced item field is 400 and
+    /// nothing is sent.
+    #[tokio::test]
+    async fn a_loose_body_is_400() {
+        let s = support::automation_state();
+        let b = block(&s).0;
+        let track = s.library.iter().next().unwrap().id.0;
+        let rotation = s.rotations.default_id().unwrap().0;
+        let fake = FakeControl::new(s);
+        for body in [
+            json!({"insert": {"block": b, "index": 0, "items": [{"track": track}]}, "remove": {"block": b, "index": 0}}),
+            json!({"remove": {"block": b, "index": 0}, "foo": 1}),
+            json!({"remove": {"block": b, "index": 0, "extra": 1}}),
+            json!({"insert": {"block": b, "index": 0, "items": [{"music_fill": rotation, "time_critical": true}]}}),
+            json!({"insert": {"block": b, "index": 0, "items": [{"track": track, "tme_critical": true}]}}),
+            json!({"revision": 1}),
+        ] {
+            let (status, answer, _) = call(
+                ctx(&fake),
+                "POST",
+                &post_uri("2026-12-02"),
+                Some(body.clone()),
+            )
+            .await;
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{body} → {answer}");
+        }
+        assert!(fake.take_sent().is_empty());
+    }
 }

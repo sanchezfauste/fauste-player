@@ -676,25 +676,39 @@ pub struct At {
 }
 
 #[derive(Deserialize)]
-#[serde(untagged)]
-pub enum ItemBody {
-    Track {
-        track: u64,
-        #[serde(default)]
-        time_critical: bool,
-    },
-    Category {
-        category: u64,
-        #[serde(default)]
-        time_critical: bool,
-    },
-    MusicFill {
-        music_fill: u64,
-    },
+#[serde(deny_unknown_fields)]
+pub struct TrackItem {
+    track: u64,
+    #[serde(default)]
+    time_critical: bool,
 }
 
 #[derive(Deserialize)]
-#[serde(rename_all = "snake_case")]
+#[serde(deny_unknown_fields)]
+pub struct CategoryItem {
+    category: u64,
+    #[serde(default)]
+    time_critical: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MusicFillItem {
+    music_fill: u64,
+}
+
+/// One item of an insert; each shape takes only its own fields, so a
+/// misplaced or misspelt one is refused instead of dropped.
+#[derive(Deserialize)]
+#[serde(untagged)]
+pub enum ItemBody {
+    Track(TrackItem),
+    Category(CategoryItem),
+    MusicFill(MusicFillItem),
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum LogEditBody {
     Insert {
         block: u64,
@@ -729,12 +743,25 @@ pub enum LogEditBody {
     },
 }
 
-#[derive(Deserialize)]
-pub struct EditLogBody {
-    #[serde(flatten)]
-    edit: LogEditBody,
-    #[serde(default)]
-    revision: Option<u64>,
+/// `{<edit>: {...}, "revision"?: n}`, strict: exactly one edit and no
+/// other key (serde's `flatten` cannot deny unknown fields).
+fn edit_log_body(
+    mut body: serde_json::Map<String, serde_json::Value>,
+) -> Result<(LogEditBody, Option<u64>), ApiError> {
+    let bad = |m: &str| ApiError::BadRequest(m.to_owned());
+    let revision = match body.remove("revision") {
+        None | Some(serde_json::Value::Null) => None,
+        Some(v) => Some(
+            v.as_u64()
+                .ok_or_else(|| bad("revision must be a whole number"))?,
+        ),
+    };
+    if body.len() != 1 {
+        return Err(bad("the body takes exactly one edit"));
+    }
+    let edit = serde_json::from_value(serde_json::Value::Object(body))
+        .map_err(|e| ApiError::BadRequest(e.to_string()))?;
+    Ok((edit, revision))
 }
 
 /// A local time of day as a client writes it (`HH:MM:SS`).
@@ -764,22 +791,16 @@ fn log_edit(body: LogEditBody) -> Result<fp_model::log_edit::LogEdit, ApiError> 
             items: items
                 .into_iter()
                 .map(|i| match i {
-                    ItemBody::Track {
-                        track,
-                        time_critical,
-                    } => Item::Track {
-                        track: TrackId(track),
-                        time_critical,
+                    ItemBody::Track(t) => Item::Track {
+                        track: TrackId(t.track),
+                        time_critical: t.time_critical,
                     },
-                    ItemBody::Category {
-                        category,
-                        time_critical,
-                    } => Item::Category {
-                        category: CategoryId(category),
-                        time_critical,
+                    ItemBody::Category(c) => Item::Category {
+                        category: CategoryId(c.category),
+                        time_critical: c.time_critical,
                     },
-                    ItemBody::MusicFill { music_fill } => Item::Rotation {
-                        rotation: RotationId(music_fill),
+                    ItemBody::MusicFill(m) => Item::Rotation {
+                        rotation: RotationId(m.music_fill),
                     },
                 })
                 .collect(),
@@ -816,11 +837,12 @@ fn log_edit(body: LogEditBody) -> Result<fp_model::log_edit::LogEdit, ApiError> 
 pub async fn edit_log(
     State(ctx): State<Ctx>,
     Path(raw): Path<String>,
-    JsonBody(b): JsonBody<EditLogBody>,
+    JsonBody(body): JsonBody<serde_json::Map<String, serde_json::Value>>,
 ) -> Reply {
     let date = crate::automation::parse_date(&raw)
         .ok_or_else(|| ApiError::BadRequest("the date must be YYYY-MM-DD".to_owned()))?;
-    fresh(&ctx, b.revision)?;
-    let edit = log_edit(b.edit)?;
+    let (edit, revision) = edit_log_body(body)?;
+    fresh(&ctx, revision)?;
+    let edit = log_edit(edit)?;
     run_edit(&ctx, Edit::LogEdit { date, edit })
 }
