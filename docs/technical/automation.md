@@ -121,8 +121,9 @@ The filler (AU27–AU29) is an ordinary `PlayerState`, kept **last** in
 (`FillerState`) names both. Fades, segues, routes, preloading and the engine
 are the players' own. `AppState::aux_players()` is every player but the
 automation players (the filler and the schedule's): the player count, the numbered shortcuts and MIDI controls, the
-saved player sessions, the remote API and the phone count and number only
-those. Rules about sound (on air, playout, pre-listen) see the filler too.
+saved player sessions, the remote API's and OSC's numbers and the phone
+count and number only those (the remote API also lists the two automation
+players, by role and without a number; see [remote API](remote-api.md)). Rules about sound (on air, playout, pre-listen) see the filler too.
 
 `filler::settle` runs at the end of every command and engine event, before
 `reconcile`:
@@ -245,8 +246,9 @@ AU40). The schedule plays through its own player and list, made by
 - **The players:** `players` holds the schedule's player just before the
   filler's, both last. `player_ids` shows the schedule first, then the
   Music fill column, then P1…. `is_automation` and `is_automation_playlist` keep
-  both players and their lists out of the operator's lists, the remote API
-  and the player count, and the reducer refuses edits to them with
+  both players and their lists out of the operator's lists and the player
+  count (the remote API serves both players and the Music fill's list, not
+  the Log's own list), and the reducer refuses edits to them with
   `FillerPlaylist`.
 - **Local time:** the model never reads the clock. The conductor sets
   `local_now` (local date and time) next to `wall_now` on every tick, then

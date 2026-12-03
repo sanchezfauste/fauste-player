@@ -124,7 +124,7 @@ The file path is never exposed.
 | Method and path | Returns |
 |---|---|
 | `GET /state` | State |
-| `GET /players` | Players, in display order: the Log and the Music fill first, then the numbered players |
+| `GET /players` | Players, in display order: the Log and the Music fill first, then the numbered players. The Log's own list is never served: `/playlists` leaves it out and `/playlists/{id}` answers 404 for it (its day is `/automation/log`) |
 | `GET /players/{id}` | Player |
 | `GET /playlists` | Playlist summaries |
 | `GET /playlists/{id}` | Playlist |

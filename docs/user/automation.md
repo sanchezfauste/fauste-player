@@ -173,8 +173,10 @@ list:
   played.
 
 Its outputs are set in Settings → Audio outputs, on the **Music fill** row, as
-for any player. It has no number, no keyboard shortcuts or MIDI bindings,
-and remote control does not see it.
+for any player. It has no number, no keyboard shortcuts or MIDI bindings.
+[Remote control](remote-control.md) reaches it, and the Log, by name
+(`/fauste/music/…`, `/fauste/log/…`, and the API's players with their
+role).
 
 Press **Play** to start it and **Stop at end** to let the song on air
 end and stop. Like every player, it never starts by itself, not even after
