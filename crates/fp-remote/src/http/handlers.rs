@@ -665,3 +665,162 @@ pub async fn as_run(State(ctx): State<Ctx>, RawQuery(query): RawQuery) -> Reply 
     };
     ok(crate::automation::as_run(&ctx.control.model(), since))
 }
+
+// Live edits of a date's Log (automation remote spec RA15–RA17).
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct At {
+    block: u64,
+    index: usize,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+pub enum ItemBody {
+    Track {
+        track: u64,
+        #[serde(default)]
+        time_critical: bool,
+    },
+    Category {
+        category: u64,
+        #[serde(default)]
+        time_critical: bool,
+    },
+    MusicFill {
+        music_fill: u64,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LogEditBody {
+    Insert {
+        block: u64,
+        index: usize,
+        items: Vec<ItemBody>,
+    },
+    Remove {
+        block: u64,
+        index: usize,
+    },
+    Move {
+        from: At,
+        to: At,
+    },
+    HardStart {
+        block: u64,
+        index: usize,
+        on: bool,
+    },
+    SetStart {
+        block: u64,
+        start: String,
+    },
+    AddBlock {
+        start: String,
+    },
+    RemoveBlock {
+        block: u64,
+    },
+    Revert {
+        block: u64,
+    },
+}
+
+#[derive(Deserialize)]
+pub struct EditLogBody {
+    #[serde(flatten)]
+    edit: LogEditBody,
+    #[serde(default)]
+    revision: Option<u64>,
+}
+
+/// A local time of day as a client writes it (`HH:MM:SS`).
+fn time_of_day(raw: &str) -> Result<fp_model::local_time::TimeOfDay, ApiError> {
+    let bad = || ApiError::BadRequest("start must be HH:MM:SS".to_owned());
+    let mut parts = raw.split(':').map(|p| p.parse::<u32>().map_err(|_| bad()));
+    let (Some(h), Some(m), Some(s), None) =
+        (parts.next(), parts.next(), parts.next(), parts.next())
+    else {
+        return Err(bad());
+    };
+    fp_model::local_time::TimeOfDay::hms(h?, m?, s?).ok_or_else(bad)
+}
+
+fn log_edit(body: LogEditBody) -> Result<fp_model::log_edit::LogEdit, ApiError> {
+    use fp_model::log_edit::LogEdit as E;
+    use fp_model::schedule::Item;
+    use fp_model::{BlockId, CategoryId, RotationId};
+    Ok(match body {
+        LogEditBody::Insert {
+            block,
+            index,
+            items,
+        } => E::Insert {
+            block: BlockId(block),
+            index,
+            items: items
+                .into_iter()
+                .map(|i| match i {
+                    ItemBody::Track {
+                        track,
+                        time_critical,
+                    } => Item::Track {
+                        track: TrackId(track),
+                        time_critical,
+                    },
+                    ItemBody::Category {
+                        category,
+                        time_critical,
+                    } => Item::Category {
+                        category: CategoryId(category),
+                        time_critical,
+                    },
+                    ItemBody::MusicFill { music_fill } => Item::Rotation {
+                        rotation: RotationId(music_fill),
+                    },
+                })
+                .collect(),
+        },
+        LogEditBody::Remove { block, index } => E::Remove {
+            block: BlockId(block),
+            index,
+        },
+        LogEditBody::Move { from, to } => E::Move {
+            from: (BlockId(from.block), from.index),
+            to: (BlockId(to.block), to.index),
+        },
+        LogEditBody::HardStart { block, index, on } => E::SetHardStart {
+            block: BlockId(block),
+            index,
+            on,
+        },
+        LogEditBody::SetStart { block, start } => E::MoveBlock {
+            block: BlockId(block),
+            start: time_of_day(&start)?,
+        },
+        LogEditBody::AddBlock { start } => E::AddBlock {
+            start: time_of_day(&start)?,
+        },
+        LogEditBody::RemoveBlock { block } => E::RemoveBlock {
+            block: BlockId(block),
+        },
+        LogEditBody::Revert { block } => E::Revert {
+            block: BlockId(block),
+        },
+    })
+}
+
+pub async fn edit_log(
+    State(ctx): State<Ctx>,
+    Path(raw): Path<String>,
+    JsonBody(b): JsonBody<EditLogBody>,
+) -> Reply {
+    let date = crate::automation::parse_date(&raw)
+        .ok_or_else(|| ApiError::BadRequest("the date must be YYYY-MM-DD".to_owned()))?;
+    fresh(&ctx, b.revision)?;
+    let edit = log_edit(b.edit)?;
+    run_edit(&ctx, Edit::LogEdit { date, edit })
+}
