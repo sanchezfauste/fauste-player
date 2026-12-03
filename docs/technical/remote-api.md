@@ -5,6 +5,17 @@ web page, a phone app, a station's automation. The design is the
 [remote control spec](../superpowers/specs/2026-10-01-remote-control-design.md).
 This page describes what is implemented: reading, operating and editing
 over HTTP, live events over Server-Sent Events, OSC, and Settings → Remote.
+Automation (the Log and the Music fill) is reached as the
+[automation remote spec](../superpowers/specs/2026-12-02-automation-remote-control-design.md)
+describes: the two columns are players, plus the resources under
+`/automation` (see [Automation](#automation)).
+
+**Changes in 0.16 (breaking, no client used the API yet):** `/players`
+lists the Log and the Music fill with a `role`, and their `position` is
+`null`; `playlist` is `null` for the Log; a Log's `next` may have
+`entry: null`; `/playlists` lists the Music fill's list with
+`role: "music_fill"`. OSC's numbered addresses still count only the
+numbered players.
 
 ## Overview
 
@@ -45,14 +56,15 @@ over HTTP, live events over Server-Sent Events, OSC, and Settings → Remote.
 | Field | Meaning |
 |---|---|
 | `id` | Player id |
-| `position` | 1-based, in display order |
+| `role` | `player`, `log` (the Log column: Play on it starts automation) or `music_fill` |
+| `position` | 1-based, in display order, for `player`; `null` for `log` and `music_fill` (not numbered) |
 | `transport` | `stopped`, `playing` or `paused` |
 | `fading`, `stop_after_current` | Booleans |
 | `mode` | `single` or `continuous` |
 | `fader` | Fader travel 0–1 |
 | `fader_locked` | `true` while the fader is held at 100 % because the player's Main output is bit-perfect; such a player also starts every track hard, without a crossfade |
-| `playlist` | Id of the playlist shown in the player |
-| `current`, `next` | `null` or `{entry, track}` |
+| `playlist` | Id of the playlist shown in the player; `null` for the Log, whose day is `/automation/log` |
+| `current`, `next` | `null` or `{entry, track}`. For the Log, `current` is the Music fill's song while a music fill row is current; `next` is the next row of the block on air, else the Log's next item's track, with `entry: null` while its block is not loaded |
 | `cue` | `null` or `{entry}` (pre-listening) |
 | `elapsed_secs`, `remaining_secs` | As the countdown computes them: the position in track seconds, and cue-out minus it. `null` without a current entry |
 | `normalization` | `null` while the player is stopped; otherwise `{gain_db, status}`, the loudness normalization the current entry started with (see below) |
@@ -70,7 +82,13 @@ is the gain the source was started with (for a scheduled transition, the one
 the engine reports having started). `config.loudness` itself is not
 exposed: station configuration stays local.
 
-**Playlist summary:** `id`, `name`, `entry_count`. **Playlist:** the
+The Log is shown as the desktop header shows it: `transport` is
+`playing` while a Log row is on air or a music fill row is current,
+`paused` while the Log paused, else `stopped`; `stop_after_current` is the
+Log's Stop at end.
+
+**Playlist summary:** `id`, `role` (`playlist`, or `music_fill` for the
+Music fill's list), `name`, `entry_count`. **Playlist:** the
 summary plus `entries`, each with `id`, `track`, `repeat`, `stop_after`,
 `on_air` (ids of players playing it), `next_on` (players that will play it
 next) and `cued_on` (players pre-listening it).
@@ -106,7 +124,7 @@ The file path is never exposed.
 | Method and path | Returns |
 |---|---|
 | `GET /state` | State |
-| `GET /players` | Players, in display order (the automation players, the schedule's and the music fill's, and their playlists are not part of the API: `/players/{id}` and `/playlists/{id}` answer 404 for them, as does every operation or edit on them, their lists or their rows, and OSC numbers only the other players) |
+| `GET /players` | Players, in display order: the Log and the Music fill first, then the numbered players. The Log's own list is never served: `/playlists` leaves it out and `/playlists/{id}` answers 404 for it (its day is `/automation/log`) |
 | `GET /players/{id}` | Player |
 | `GET /playlists` | Playlist summaries |
 | `GET /playlists/{id}` | Playlist |
@@ -153,6 +171,15 @@ file is missing, or whose file cannot be decoded, answers `404 not_found`.
 | `POST /cartwall/stop-all` | — | |
 | `PUT /cartwall/shown` | `{"page": id}` | Show a cart page |
 
+The Log and the Music fill take these routes like any player; the model
+gives them their automation meaning (Play on the Log starts automation;
+Pause, Stop, Fade stop and Stop at end stop it). On the Log, `next` is
+`409 use_automation_next` (its next is an item: `PUT /automation/next`)
+and `previous` is unavailable; neither automation player shows another
+playlist (`409`). The Music fill's list cannot be renamed or deleted
+(`409 filler_playlist`); its rows follow the model's rules (rows the fill
+generated may be replaced).
+
 On a player whose Main output is bit-perfect, `play` and `previous` are
 accepted as usual and start the track hard, without a crossfade
 (bit-perfect rate and fader spec BR16). Neither protocol has a separate
@@ -185,6 +212,23 @@ half applied.
 
 Names are trimmed and must not be empty.
 
+### Automation
+
+Times are local, as the desktop shows them: `YYYY-MM-DDTHH:MM:SS`
+without an offset; dates `YYYY-MM-DD`. Without automation (no Log yet)
+these routes answer `404`.
+
+| Method and path | Body | Returns or does |
+|---|---|---|
+| `GET /automation` | — | `{revision, log_player, music_fill_player, running, stop_at_end, mode, on_air, fill_current, next, next_block, fill_rotation, starved}`: `on_air` is the item on air for the Log (`{date, block, index}`) or `null`; `next` is `{date, block, index, by_hand, starts_at, kind, track}` (`kind` `track`, `category` or `music_fill`); `next_block` is `{date, block, start}`; `fill_rotation` is the rotation the Music fill plays (`{id, name}`, the default one when none was chosen) |
+| `GET /automation/log` | — | `{revision, rows}`: the Log column's rows, yesterday's last block to tomorrow's first. A row is `{"type": "block", date, block, start, origin, status, total_secs, overrun_secs, count}` or `{"type": "item", date, block, index, kind, track, category, rotation, length_secs, time_critical, status, starts_at, late, nothing_to_play}`; `status` is `aired`, `on_air`, `next`, `missed` or `coming`; `origin` is `template`, `changed` or `date_only` |
+| `GET /automation/log/{date}` | — | One date's Log, as the Automation window builds it, for any date |
+| `PUT /automation/next` | `{"date", "block": id, "index": n, "revision"?: n}` | The Log's next item, chosen by hand (an item of yesterday, today or tomorrow); an item that does not exist is `404`. With `revision`, a model that changed since is `409 stale` and nothing changes |
+| `DELETE /automation/next` | — | The Log's next follows the clock again |
+| `GET /rotations` | — | `[{id, name, default}]` |
+| `PUT /automation/rotation` | `{"rotation": id \| null}` | The rotation the Music fill plays; `null` is the default |
+| `GET /automation/as-run[?since=seq]` | — | The as-run entries the model keeps (yesterday and today), oldest first, from `seq` on: `{seq, date, scheduled, started, track, item, source, outcome}` with `source` `schedule` or `filler` and `outcome` `aired` or `missed` |
+
 ## Events (SSE)
 
 `GET /api/v1/events` is a Server-Sent Events stream
@@ -201,10 +245,16 @@ one line of JSON `data`.
 | `track` | A Track of some playlist or cart whose metadata, markers, loudness measurement or loudness edit changed (for example when analysis finishes) |
 | `position` | `{players: [{id, elapsed_secs, remaining_secs}], carts: [{cart, elapsed_secs, remaining_secs}]}`, every `events.position_interval_ms` while a player or cart plays |
 | `resync` | The whole State again, after the client fell behind |
+| `automation` | The `/automation` document, when it changes |
+| `log` | `{revision}`: the Log's rows changed; read `/automation/log` again. Sent also when the clock alone changes them (a status, a `late` flag, midnight) |
+| `as_run` | One new as-run entry, as `/automation/as-run` gives it |
 
 - Events carry whole resources, not patches. A moving position alone is not
   a `player` change; `position` reports it.
 - A change in the number of players sends a `state`.
+- `automation`, `log` and `as_run` are compared on every publisher cycle
+  (50 ms) while a client listens, not only when the model changes; the
+  first look after the first client connects tells nothing.
 - **Reconnection.** The server keeps no history: every connection, with or
   without `Last-Event-ID`, starts with a full `state`.
 - **Slow clients.** The publisher never waits. A client more than 256
@@ -240,6 +290,8 @@ the page shown, `p` a page.
 | `/fauste/player/{n}/play` (also `pause`, `stop`, `fade-stop`, `restart`, `previous`) | none, or a number | Acts with no argument or a number above 0, so a surface that sends 1 on press and 0 on release acts once |
 | `/fauste/player/{n}/cue` | a number or boolean | Cue on (above 0, true) or off. There is no force: a CUE that would ask is refused (logged as `cue_on_air`) |
 | `/fauste/player/{n}/volume` | `f` 0–1 | Fader travel. Refused below 1 while the player's fader is locked (bit-perfect output), like an unavailable action |
+| `/fauste/log/{action}`, `/fauste/music/{action}` | as for a player | The Log and the Music fill, with every player action above (`play` on the Log starts automation) |
+| `/fauste/log/stop-after-current`, `/fauste/music/stop-after-current` | a number or boolean | Stop at end on (above 0, true) or off |
 | `/fauste/cart/{c}/fire` | as `play` | Fire a cart of the page shown |
 | `/fauste/cartwall/page/{p}/cart/{c}/fire` | as `play` | Fire a cart of a given page |
 | `/fauste/cartwall/stop-all` | as `play` | Stop every cart |
@@ -266,6 +318,9 @@ packet is dropped with a log line, at most one per source per second.
 | `/fauste/cart/{c}/playing` | `i` 0/1, for the page shown |
 | `/fauste/cart/{c}/name` | `s`, for the page shown |
 | `/fauste/cartwall/page` | `i` 1-based page shown |
+| `/fauste/log/…`, `/fauste/music/…` | Every `/fauste/player/{n}/…` address above, for the Log and the Music fill |
+| `/fauste/log/running` | `i` 0/1: automation runs |
+| `/fauste/log/next/start`, `/fauste/log/next-block/start` | `s` local `HH:MM:SS` (empty for none) |
 
 A new subscriber gets every address once, then only values that change.
 Times follow `events.position_interval_ms`. A change in the player count or
@@ -295,6 +350,9 @@ Errors carry `{"error": code, "message": text}`.
 | 408 | (empty) | The request took longer than `request_timeout_ms` |
 | 409 | `unavailable` | The action is not available now, or the model refuses it |
 | 409 | `cue_on_air` | A pre-listen would be heard on air while something plays there; send `"force": true` to start it anyway |
+| 409 | `use_automation_next` | `PUT /players/{log}/next`: the Log's next is an item |
+| 409 | `filler_playlist` | Renaming or deleting the Music fill's list, or an edit the model refuses on it |
+| 409 | `stale` | A request with a `revision` the model has moved past |
 | 413 | `payload_too_large` | Body over `max_body_bytes` |
 | 415 | `unsupported_media_type` | A body that is not `application/json` |
 | 503 | `busy` | The command queue is full |

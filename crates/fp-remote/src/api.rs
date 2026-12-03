@@ -51,6 +51,12 @@ pub enum Operation {
     },
     StopAllCarts,
     ShowCartPage(CartPageId),
+    /// Automation remote spec RA7: the Log's next item, by hand.
+    SetAutomationNext(fp_model::automation::ItemRef),
+    /// RA7: the Log's next follows the clock again.
+    ClearAutomationNext,
+    /// RA9: the rotation the Music fill plays (`None`: the default).
+    SetFillRotation(Option<fp_model::RotationId>),
 }
 
 /// Why a request was refused (remote control spec §3.5).
@@ -69,9 +75,22 @@ pub enum ApiError {
     UnsupportedMediaType,
     MethodNotAllowed,
     Busy,
+    /// A refusal with its own code (automation remote spec §8): 409.
+    Conflict {
+        code: &'static str,
+        message: String,
+    },
 }
 
 impl ApiError {
+    /// `Conflict` with `code` and `message`.
+    pub fn conflict(code: &'static str, message: &str) -> Self {
+        Self::Conflict {
+            code,
+            message: message.to_owned(),
+        }
+    }
+
     pub fn status(&self) -> u16 {
         match self {
             Self::BadRequest(_) => 400,
@@ -79,7 +98,7 @@ impl ApiError {
             Self::ForbiddenOrigin => 403,
             Self::NotFound | Self::NotAnalyzed => 404,
             Self::MethodNotAllowed => 405,
-            Self::Unavailable(_) | Self::CueOnAir => 409,
+            Self::Unavailable(_) | Self::CueOnAir | Self::Conflict { .. } => 409,
             Self::PayloadTooLarge => 413,
             Self::UnsupportedMediaType => 415,
             Self::Busy => 503,
@@ -99,12 +118,15 @@ impl ApiError {
             Self::UnsupportedMediaType => "unsupported_media_type",
             Self::MethodNotAllowed => "method_not_allowed",
             Self::Busy => "busy",
+            Self::Conflict { code, .. } => code,
         }
     }
 
     pub fn message(&self) -> String {
         match self {
-            Self::BadRequest(m) | Self::Unavailable(m) => m.clone(),
+            Self::BadRequest(m) | Self::Unavailable(m) | Self::Conflict { message: m, .. } => {
+                m.clone()
+            }
             Self::CueOnAir => "the pre-listen would be heard on air, where something plays now; send \"force\": true to pre-listen anyway".to_owned(),
             Self::Unauthorized => "a valid token is required".to_owned(),
             Self::ForbiddenOrigin => "this origin or host is not allowed".to_owned(),
@@ -127,7 +149,14 @@ impl ApiError {
             | ModelError::UnknownTrack(_)
             | ModelError::UnknownCart(_)
             | ModelError::UnknownCartPage(_)
-            | ModelError::UnknownCartPosition(_) => Self::NotFound,
+            | ModelError::UnknownCartPosition(_)
+            | ModelError::UnknownBlock(_)
+            | ModelError::UnknownItem
+            | ModelError::UnknownRotation(_) => Self::NotFound,
+            e @ ModelError::FillerPlaylist(_) => Self::Conflict {
+                code: "filler_playlist",
+                message: e.to_string(),
+            },
             other => Self::Unavailable(other.to_string()),
         }
     }
@@ -140,35 +169,46 @@ pub fn plan(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiError> {
     Ok(commands)
 }
 
-/// A playlist the API shows: not the list of an automation player (the
-/// schedule's or the music filler's).
+/// The Log's own list: never served (automation remote spec RA5).
+fn is_log_list(state: &AppState, id: PlaylistId) -> bool {
+    state.automation.as_ref().is_some_and(|a| a.playlist == id)
+}
+
+/// A playlist the API shows: any but the Log's own list (RA5).
 fn visible_list(state: &AppState, id: PlaylistId) -> Result<&fp_model::Playlist, ApiError> {
-    if state.is_automation_playlist(id) {
+    if is_log_list(state, id) {
         return Err(ApiError::NotFound);
     }
     state.playlists.get(id).ok_or(ApiError::NotFound)
 }
 
-/// An entry the API shows: the rows of the music filler's list are not.
+/// An entry the API shows: not a row of the Log's own list.
 fn visible_entry(state: &AppState, id: EntryId) -> Result<&fp_model::PlaylistEntry, ApiError> {
     match state.playlists.find(id) {
-        Some((list, _)) if !state.is_automation_playlist(list) => {
+        Some((list, _)) if !is_log_list(state, list) => {
             state.playlists.entry(id).ok_or(ApiError::NotFound)
         }
         _ => Err(ApiError::NotFound),
     }
 }
 
+/// RA5: the Music fill's list keeps its name and is never deleted.
+fn not_the_fill_list(state: &AppState, id: PlaylistId) -> Result<(), ApiError> {
+    if state.is_filler_playlist(id) {
+        Err(ApiError::conflict(
+            "filler_playlist",
+            "the Music fill's list cannot be renamed or deleted",
+        ))
+    } else {
+        Ok(())
+    }
+}
+
 fn commands_for(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiError> {
     use Operation as O;
-    // The automation players, their lists and their rows are not part of
-    // the API.
-    let player = |id: PlayerId| {
-        if state.is_automation(id) {
-            return Err(ApiError::NotFound);
-        }
-        state.player(id).map_err(|_| ApiError::NotFound)
-    };
+    // The Log and the Music fill are players too (automation remote spec
+    // RA2); the model gives their commands their automation meaning.
+    let player = |id: PlayerId| state.player(id).map_err(|_| ApiError::NotFound);
     let entry = |id: EntryId| visible_entry(state, id);
     let cart = |id: CartId| state.cartwall.cart(id).ok_or(ApiError::NotFound);
     // A value already in place sends nothing. Otherwise the toggle's
@@ -200,13 +240,24 @@ fn commands_for(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiErro
             cue_on(state, Command::SetCue(p, on), force)
         }
         O::SetStopAfterCurrent(p, on) => toggle(
-            player(p)?.stop_after_current,
+            // The Log's Stop at end is automation's (rework AR6): the Log
+            // player's own flag follows it only while a block is on air.
+            match state.automation.as_ref().filter(|a| a.player == p) {
+                Some(a) => a.stop_at_end,
+                None => player(p)?.stop_after_current,
+            },
             on,
             Command::ToggleStopAfterCurrent(p),
             Command::SetStopAfterCurrent(p, on),
         ),
         O::SetNext(p, e) => {
             player(p)?;
+            if state.is_schedule(p) {
+                return Err(ApiError::conflict(
+                    "use_automation_next",
+                    "the Log's next is an item: PUT /automation/next",
+                ));
+            }
             entry(e)?;
             Ok(vec![Command::SetNext(p, e)])
         }
@@ -272,6 +323,11 @@ fn commands_for(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiErro
         }
         O::ShowPlaylist(p, list) => {
             player(p)?;
+            if state.is_automation(p) {
+                return Err(ApiError::Unavailable(
+                    "an automation player shows only its own list".to_owned(),
+                ));
+            }
             visible_list(state, list)?;
             Ok(vec![Command::ShowPlaylist(p, list)])
         }
@@ -301,6 +357,22 @@ fn commands_for(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiErro
         O::ShowCartPage(page) => {
             state.cartwall.page(page).ok_or(ApiError::NotFound)?;
             Ok(vec![Command::ShowCartPage(page)])
+        }
+        O::SetAutomationNext(item) => {
+            state.automation.as_ref().ok_or(ApiError::NotFound)?;
+            crate::automation::item_row(state, item).ok_or(ApiError::NotFound)?;
+            Ok(vec![Command::SetScheduleNext(item)])
+        }
+        O::ClearAutomationNext => {
+            state.automation.as_ref().ok_or(ApiError::NotFound)?;
+            Ok(vec![Command::ClearScheduleNext])
+        }
+        O::SetFillRotation(rotation) => {
+            state.filler.as_ref().ok_or(ApiError::NotFound)?;
+            if let Some(r) = rotation {
+                state.rotations.get(r).ok_or(ApiError::NotFound)?;
+            }
+            Ok(vec![Command::SetFillerRotation(rotation)])
         }
     }
 }
@@ -413,6 +485,7 @@ fn edit_commands(state: &AppState, edit: Edit) -> Result<Vec<Command>, ApiError>
         Edit::CreatePlaylist(n) => vec![Command::CreatePlaylist { name: name(&n)? }],
         Edit::RenamePlaylist(playlist, n) => {
             list_len(playlist)?;
+            not_the_fill_list(state, playlist)?;
             vec![Command::RenamePlaylist {
                 playlist,
                 name: name(&n)?,
@@ -420,6 +493,7 @@ fn edit_commands(state: &AppState, edit: Edit) -> Result<Vec<Command>, ApiError>
         }
         Edit::DeletePlaylist(playlist) => {
             list_len(playlist)?;
+            not_the_fill_list(state, playlist)?;
             vec![Command::DeletePlaylist(playlist)]
         }
         Edit::InsertTrack {

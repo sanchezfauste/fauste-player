@@ -167,3 +167,102 @@ fn events_serialise_to_json() {
         serde_json::from_str(&diff(&old, &new, &Playback::default())[0].json()).unwrap();
     assert!(json["playing"].is_array());
 }
+
+mod automation {
+    use super::support::{self, auto_now, log_and_fill};
+    use fp_model::Command;
+    use fp_remote::events::{AutomationWatch, Event};
+
+    fn names(events: &[Event]) -> Vec<&'static str> {
+        events.iter().map(Event::name).collect()
+    }
+
+    #[test]
+    fn the_first_look_is_a_baseline() {
+        let s = support::automation_state();
+        let mut watch = AutomationWatch::default();
+        assert!(watch.changes(&s, 1).is_empty());
+    }
+
+    #[test]
+    fn a_command_that_starts_automation_emits_automation_and_log() {
+        let mut s = support::automation_state();
+        let mut watch = AutomationWatch::default();
+        watch.changes(&s, 1);
+        let (log, _) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        let events = watch.changes(&s, 2);
+        let names = names(&events);
+        assert!(names.contains(&"automation"), "{names:?}");
+        assert!(names.contains(&"log"), "{names:?}");
+        let Some(Event::Automation(dto)) = events.iter().find(|e| e.name() == "automation") else {
+            panic!("{events:?}")
+        };
+        assert!(dto.running);
+        assert_eq!(dto.revision, 2);
+    }
+
+    #[test]
+    fn the_clock_alone_moves_a_row_and_emits_log_once() {
+        let mut s = support::automation_state();
+        let mut watch = AutomationWatch::default();
+        watch.changes(&s, 1);
+        // Automation stopped: the 21:00 block's start passes and its rows
+        // turn missed, with no command.
+        support::set_clock(&mut s, auto_now() + chrono::TimeDelta::minutes(70));
+        let events = watch.changes(&s, 1);
+        assert!(names(&events).contains(&"log"), "{events:?}");
+        assert!(watch.changes(&s, 1).is_empty());
+    }
+
+    #[test]
+    fn each_new_as_run_entry_is_emitted_once() {
+        let mut s = support::automation_state();
+        let mut watch = AutomationWatch::default();
+        watch.changes(&s, 1);
+        let (log, _) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        let first: Vec<u64> = watch
+            .changes(&s, 2)
+            .iter()
+            .filter_map(|e| match e {
+                Event::AsRun(dto) => Some(dto.seq),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(first.len(), 1, "{first:?}");
+        let again = watch.changes(&s, 2);
+        assert!(!names(&again).contains(&"as_run"), "{again:?}");
+    }
+
+    #[test]
+    fn nothing_changes_nothing_is_emitted() {
+        let mut s = support::automation_state();
+        let (log, _) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        let mut watch = AutomationWatch::default();
+        watch.changes(&s, 1);
+        assert!(watch.changes(&s, 1).is_empty());
+    }
+
+    #[test]
+    fn a_model_without_automation_emits_nothing() {
+        let s = support::demo_state();
+        let mut watch = AutomationWatch::default();
+        watch.changes(&s, 1);
+        assert!(watch.changes(&s, 2).is_empty());
+    }
+}
+
+/// Final review: RA11, the Log is in `position` while the music fill plays
+/// for it (its own transport is stopped then).
+#[test]
+fn position_includes_the_log_while_the_fill_plays_for_it() {
+    let mut s = support::automation_state();
+    let (log, fill) = support::log_and_fill(&s);
+    support::run(&mut s, Command::Play(log));
+    let pos = position(&s, &Playback::default()).unwrap();
+    let ids: Vec<fp_model::PlayerId> = pos.players.iter().map(|p| p.id).collect();
+    assert!(ids.contains(&log), "{ids:?}");
+    assert!(ids.contains(&fill), "{ids:?}");
+}

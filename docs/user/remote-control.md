@@ -81,6 +81,18 @@ A client can:
   markers; exclude a track from [loudness normalization](loudness.md) or
   trim it.
 
+- run [automation](automation.md): the **Log** and **Music fill** columns
+  are players like the others (`role` `log` and `music_fill`, with no
+  number). Play on the Log starts automation; Pause, Stop, Fade stop or
+  Stop at end on it stop automation, as on screen. `GET /api/v1/automation`
+  says whether it runs, what is next and when the next block starts;
+  `GET /api/v1/automation/log` lists the Log's rows with their times and
+  states; `PUT /api/v1/automation/next` chooses the Log's next item and
+  `DELETE` gives it back to the clock; `PUT /api/v1/automation/rotation`
+  changes the rotation the Music fill plays; and
+  `GET /api/v1/automation/as-run` gives what aired and what was missed
+  today and yesterday.
+
 Removing what is on air is refused, as it is on screen. Files that are not
 loaded yet cannot be added remotely: they live on this computer, so add
 them here first.
@@ -118,13 +130,19 @@ Try it from a terminal:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Nothing remote can put anything on air by itself after a start: automation
+waits for someone to press Play, on screen or through the API.
 
 ## Live updates
 
 A client can follow changes as they happen instead of asking again and
 again. `GET /api/v1/events` is a stream of events: the whole state first,
 then each player, playlist, track or cartwall change, and the times of what
-is playing a few times a second.
+is playing a few times a second. Automation adds three: `automation` (its
+state changed), `log` (the Log's rows changed, also by the clock alone:
+read the Log again) and `as_run` (one more item aired or was missed).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -141,10 +159,12 @@ port 7381 of this computer. To accept packets from other computers, set
 `remote.osc.allowed_sources` (for example `"192.168.1.0/24"`). OSC has no
 password, so keep it on a trusted studio network.
 
-Players are numbered 1, 2, 3… as they appear on screen. The **Music fill**
-column (the music fill, see [Automation](automation.md)) has no number
-and is not part of remote control. Carts are numbered
-in the page shown.
+Players are numbered 1, 2, 3… as they appear on screen. The **Log** and
+**Music fill** columns (see [Automation](automation.md)) have no number:
+they are `/fauste/log/…` and `/fauste/music/…`, with the same actions
+(`/fauste/log/play` starts automation) and `stop-after-current` (1 on, 0
+off). Subscribers also get `/fauste/log/running` and the start times of
+the next item and the next block. Carts are numbered in the page shown.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

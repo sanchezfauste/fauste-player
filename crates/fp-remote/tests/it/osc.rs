@@ -366,3 +366,95 @@ fn bf13_osc_values_follow_the_lock() {
     assert_eq!(get(&s, "/fauste/player/1/volume"), OscType::Float(1.0));
     assert_eq!(get(&s, "/fauste/player/2/volume-locked"), OscType::Int(0));
 }
+
+mod automation {
+    use super::{msg, support};
+    use fp_model::Command;
+    use fp_remote::api::Operation as O;
+    use fp_remote::control::Playback;
+    use fp_remote::osc::{OscRequest, parse, values};
+    use rosc::OscType;
+
+    #[test]
+    fn log_play_parses_to_play_on_the_log() {
+        let s = support::automation_state();
+        let (log, fill) = support::log_and_fill(&s);
+        assert_eq!(
+            parse(&msg("/fauste/log/play", vec![]), &s),
+            Ok(OscRequest::Op(O::Play(log)))
+        );
+        assert_eq!(
+            parse(&msg("/fauste/music/fade-stop", vec![OscType::Int(1)]), &s),
+            Ok(OscRequest::Op(O::FadeStop(fill)))
+        );
+        assert!(parse(&msg("/fauste/log/play", vec![OscType::Int(0)]), &s).is_err());
+    }
+
+    #[test]
+    fn music_stop_after_current_with_one_sets_it() {
+        let s = support::automation_state();
+        let (log, fill) = support::log_and_fill(&s);
+        assert_eq!(
+            parse(
+                &msg("/fauste/music/stop-after-current", vec![OscType::Int(1)]),
+                &s
+            ),
+            Ok(OscRequest::Op(O::SetStopAfterCurrent(fill, true)))
+        );
+        assert_eq!(
+            parse(
+                &msg("/fauste/log/stop-after-current", vec![OscType::Bool(false)]),
+                &s
+            ),
+            Ok(OscRequest::Op(O::SetStopAfterCurrent(log, false)))
+        );
+    }
+
+    #[test]
+    fn log_address_without_automation_is_an_error() {
+        let s = support::demo_state();
+        assert!(parse(&msg("/fauste/log/play", vec![]), &s).is_err());
+        assert!(parse(&msg("/fauste/music/play", vec![]), &s).is_err());
+    }
+
+    fn value<'a>(all: &'a [(String, OscType)], addr: &str) -> &'a OscType {
+        &all.iter().find(|(a, _)| a == addr).unwrap().1
+    }
+
+    #[test]
+    fn values_include_log_and_music_addresses() {
+        let mut s = support::automation_state();
+        let (log, _) = support::log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        let all = values(&s, &Playback::default());
+        assert_eq!(
+            value(&all, "/fauste/log/transport"),
+            &OscType::String("playing".into())
+        );
+        assert_eq!(value(&all, "/fauste/log/running"), &OscType::Int(1));
+        assert_eq!(
+            value(&all, "/fauste/log/next/start"),
+            &OscType::String("21:00:00".into())
+        );
+        assert_eq!(
+            value(&all, "/fauste/log/next-block/start"),
+            &OscType::String("21:00:00".into())
+        );
+        assert!(matches!(
+            value(&all, "/fauste/music/title"),
+            OscType::String(_)
+        ));
+        assert_eq!(
+            value(&all, "/fauste/music/transport"),
+            &OscType::String("playing".into())
+        );
+    }
+
+    #[test]
+    fn numbered_addresses_skip_the_automation_players() {
+        let s = support::automation_state();
+        let all = values(&s, &Playback::default());
+        assert!(all.iter().any(|(a, _)| a == "/fauste/player/4/transport"));
+        assert!(!all.iter().any(|(a, _)| a == "/fauste/player/5/transport"));
+    }
+}

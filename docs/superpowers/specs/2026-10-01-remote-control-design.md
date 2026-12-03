@@ -9,7 +9,8 @@
 - **Scope:** a network API that external integrations and complete remote
   clients (a web page, an Android app) use to read and operate Fauste Player:
   HTTP/JSON with Server-Sent Events, and OSC over UDP. Delivered in three plans
-  (§10).
+  (§10). Automation (the Log and Music fill players, `/automation`) is
+  added by the [automation remote spec](2026-12-02-automation-remote-control-design.md).
 
 ---
 

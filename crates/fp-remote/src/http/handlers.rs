@@ -578,3 +578,90 @@ pub async fn method_not_allowed() -> ApiError {
 pub async fn not_found() -> ApiError {
     ApiError::NotFound
 }
+
+// Automation (automation remote spec RA6–RA10, RA17).
+
+pub async fn automation(State(ctx): State<Ctx>) -> Reply {
+    let revision = ctx.control.playback().revision;
+    ok(crate::automation::automation(&ctx.control.model(), revision).ok_or(ApiError::NotFound)?)
+}
+
+pub async fn automation_log(State(ctx): State<Ctx>) -> Reply {
+    let revision = ctx.control.playback().revision;
+    ok(crate::automation::log(&ctx.control.model(), revision).ok_or(ApiError::NotFound)?)
+}
+
+pub async fn automation_log_on(State(ctx): State<Ctx>, Path(raw): Path<String>) -> Reply {
+    let on = crate::automation::parse_date(&raw).ok_or(ApiError::NotFound)?;
+    let revision = ctx.control.playback().revision;
+    ok(crate::automation::log_on(&ctx.control.model(), on, revision).ok_or(ApiError::NotFound)?)
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct NextBody {
+    date: String,
+    block: u64,
+    index: usize,
+    /// RA17: the model revision the client read.
+    #[serde(default)]
+    revision: Option<u64>,
+}
+
+/// RA17: a request planned from an older read changes nothing.
+fn fresh(ctx: &Ctx, revision: Option<u64>) -> Result<(), ApiError> {
+    match revision {
+        Some(r) if r != ctx.control.playback().revision => Err(ApiError::conflict(
+            "stale",
+            "the model changed since that revision: read it again",
+        )),
+        _ => Ok(()),
+    }
+}
+
+pub async fn set_automation_next(State(ctx): State<Ctx>, JsonBody(b): JsonBody<NextBody>) -> Reply {
+    fresh(&ctx, b.revision)?;
+    let date = crate::automation::parse_date(&b.date)
+        .ok_or_else(|| ApiError::BadRequest("date must be YYYY-MM-DD".to_owned()))?;
+    let item = fp_model::automation::ItemRef {
+        date,
+        block: fp_model::BlockId(b.block),
+        index: b.index,
+    };
+    run(&ctx, Operation::SetAutomationNext(item))
+}
+
+pub async fn clear_automation_next(State(ctx): State<Ctx>) -> Reply {
+    run(&ctx, Operation::ClearAutomationNext)
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RotationBody {
+    rotation: Option<u64>,
+}
+
+pub async fn set_fill_rotation(
+    State(ctx): State<Ctx>,
+    JsonBody(b): JsonBody<RotationBody>,
+) -> Reply {
+    run(
+        &ctx,
+        Operation::SetFillRotation(b.rotation.map(fp_model::RotationId)),
+    )
+}
+
+pub async fn rotations(State(ctx): State<Ctx>) -> Reply {
+    ok(crate::automation::rotations(&ctx.control.model()))
+}
+
+pub async fn as_run(State(ctx): State<Ctx>, RawQuery(query): RawQuery) -> Reply {
+    let since = match query.as_deref().and_then(|q| super::param(q, "since")) {
+        Some(n) => Some(
+            n.parse::<u64>()
+                .map_err(|_| ApiError::BadRequest("since must be a whole number".to_owned()))?,
+        ),
+        None => None,
+    };
+    ok(crate::automation::as_run(&ctx.control.model(), since))
+}

@@ -409,6 +409,16 @@ pub fn fill_is_current(state: &AppState) -> bool {
         && transport_of(state, filler_player(state)) != Transport::Stopped
 }
 
+/// The filler's player when the Log shows the music fill (rework AR16,
+/// remote spec RA3): a music fill row is current, or the Log paused the
+/// fill. The desktop header and the remote API both follow it.
+pub fn log_fill_player(state: &AppState) -> Option<PlayerId> {
+    let a = state.automation.as_ref()?;
+    (fill_is_current(state) || a.paused_fill)
+        .then(|| state.filler.as_ref().map(|f| f.player))
+        .flatten()
+}
+
 /// The rotation the filler plays, which a Log on music fill names (AR16):
 /// the one a rotation item gave it, else the default (AU4, AU20).
 pub fn fill_rotation(state: &AppState) -> Option<&crate::rotation::Rotation> {

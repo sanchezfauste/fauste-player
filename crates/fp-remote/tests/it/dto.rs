@@ -18,8 +18,8 @@ fn the_state_lists_players_in_display_order_with_one_based_positions() {
     );
     assert_eq!(out.revision, 7);
     assert_eq!(out.players.len(), 4);
-    assert_eq!(out.players[0].position, 1);
-    assert_eq!(out.players[3].position, 4);
+    assert_eq!(out.players[0].position, Some(1));
+    assert_eq!(out.players[3].position, Some(4));
     assert_eq!(out.players[0].transport, "stopped");
     assert_eq!(out.players[0].mode, "continuous");
     assert_eq!(out.playlists.len(), 2);
@@ -417,14 +417,137 @@ fn a_track_reports_its_bit_rate_in_bit_per_second() {
     assert_eq!(t.format.unwrap().bitrate, Some(320_000));
 }
 
+/// Automation remote spec RA1, RA5: the Music fill and its list are
+/// listed with their role (they were hidden before).
 #[test]
-fn the_api_lists_neither_the_filler_nor_its_playlist() {
+fn the_api_lists_the_filler_and_its_playlist_with_their_role() {
     let mut s = demo_state();
     fp_model::filler::ensure(&mut s, "Music filler");
     let filler = s.filler.clone().unwrap();
     let out = dto::state(&s, &Playback::default());
-    assert_eq!(out.players.len(), 4);
-    assert_eq!(out.playlists.len(), 2);
-    assert!(dto::player(&s, &Playback::default(), filler.player).is_none());
-    assert!(dto::playlist(&s, filler.playlist).is_none());
+    assert_eq!(out.players.len(), 5);
+    assert_eq!(out.playlists.len(), 3);
+    let p = dto::player(&s, &Playback::default(), filler.player).unwrap();
+    assert_eq!((p.role, p.position), ("music_fill", None));
+    assert_eq!(
+        dto::playlist(&s, filler.playlist).unwrap().role,
+        "music_fill"
+    );
+}
+
+#[test]
+fn players_lists_the_automation_players_first_with_their_roles() {
+    let s = support::automation_state();
+    let out = dto::players(&s, &Playback::default());
+    let roles: Vec<&str> = out.iter().map(|p| p.role).collect();
+    assert_eq!(
+        roles,
+        ["log", "music_fill", "player", "player", "player", "player"]
+    );
+    let positions: Vec<Option<usize>> = out.iter().map(|p| p.position).collect();
+    assert_eq!(positions, [None, None, Some(1), Some(2), Some(3), Some(4)]);
+    assert_eq!(out[0].playlist, None);
+    assert!(out[1].playlist.is_some());
+}
+
+#[test]
+fn the_log_follows_the_music_fill_while_it_is_current() {
+    let mut s = support::automation_state();
+    let (log, fill) = support::log_and_fill(&s);
+    support::run(&mut s, Command::Play(log));
+    assert!(s.automation.as_ref().unwrap().running);
+    let fill_song = s.player(fill).unwrap().current.unwrap();
+    let out = dto::player(&s, &Playback::default(), log).unwrap();
+    assert_eq!(out.role, "log");
+    assert_eq!(out.transport, "playing");
+    assert_eq!(out.current.unwrap().entry, Some(fill_song));
+    assert_eq!(out.playlist, None);
+}
+
+#[test]
+fn the_log_next_is_the_next_items_track_without_an_entry() {
+    let s = support::automation_state();
+    let (log, _) = support::log_and_fill(&s);
+    let first = s.library.iter().next().unwrap().id;
+    let out = dto::player(&s, &Playback::default(), log).unwrap();
+    let next = out.next.expect("the 21:00 block's first item is next");
+    assert_eq!(next.entry, None);
+    assert_eq!(next.track.id, first);
+}
+
+#[test]
+fn the_music_fill_list_is_listed_with_its_role() {
+    let s = support::automation_state();
+    let fill_list = s.filler.as_ref().unwrap().playlist;
+    let lists = dto::playlists(&s);
+    let fill = lists.iter().find(|l| l.id == fill_list).unwrap();
+    assert_eq!(fill.role, "music_fill");
+    assert!(
+        lists
+            .iter()
+            .filter(|l| l.id != fill_list)
+            .all(|l| l.role == "playlist")
+    );
+    assert_eq!(dto::playlist(&s, fill_list).unwrap().role, "music_fill");
+}
+
+#[test]
+fn the_logs_list_is_never_listed() {
+    let s = support::automation_state();
+    let log_list = s.automation.as_ref().unwrap().playlist;
+    assert!(dto::playlists(&s).iter().all(|l| l.id != log_list));
+    assert!(dto::playlist(&s, log_list).is_none());
+}
+
+#[test]
+fn a_model_without_automation_lists_only_the_players() {
+    let s = demo_state();
+    let out = dto::players(&s, &Playback::default());
+    assert!(out.iter().all(|p| p.role == "player"));
+    assert_eq!(out.len(), 4);
+}
+
+/// Final review ruling: while a block is on air, the Log's next is the
+/// block's next row, as the desktop header shows it (RA3, anti-goal: the
+/// API never differs from the desktop).
+#[test]
+fn while_a_block_plays_the_log_next_is_its_next_row() {
+    use fp_model::schedule::{Block, Item};
+    let mut s = support::automation_state();
+    let (log, _) = support::log_and_fill(&s);
+    let base = s.schedule.templates()[0].id;
+    let block = s.schedule.templates()[0].blocks[0].clone();
+    let tracks: Vec<_> = s.library.iter().map(|t| t.id).take(2).collect();
+    let items = tracks
+        .iter()
+        .map(|t| Item::Track {
+            track: *t,
+            time_critical: false,
+        })
+        .collect();
+    support::run(
+        &mut s,
+        Command::UpdateBlock {
+            template: base,
+            block: Block { items, ..block },
+        },
+    );
+    support::run(&mut s, Command::Play(log));
+    let at = |h, m, sec| support::auto_now().date().and_hms_opt(h, m, sec).unwrap();
+    for t in [
+        at(20, 30, 0),
+        at(20, 59, 30),
+        at(20, 59, 59),
+        at(21, 0, 0),
+        at(21, 0, 1),
+    ] {
+        support::set_clock(&mut s, t);
+    }
+    let p = s.player(log).unwrap();
+    assert!(p.current.is_some(), "the block is on air");
+    let row_next = p.next.expect("the block's second row is next");
+    let out = dto::player(&s, &Playback::default(), log).unwrap();
+    let next = out.next.unwrap();
+    assert_eq!(next.entry, Some(row_next));
+    assert_eq!(next.track.id, tracks[1]);
 }

@@ -7,6 +7,7 @@ use std::collections::HashSet;
 use fp_model::{AppState, EntryId, PlayerId, PlaylistId, TrackId, Transport};
 use serde::Serialize;
 
+use crate::automation::{self, AsRunDto, AutomationDto, LogRowDto};
 use crate::control::Playback;
 use crate::dto::{self, CartwallDto, PlayerDto, PlayingCartDto, PlaylistDto, StateDto, TrackDto};
 
@@ -28,6 +29,13 @@ pub struct RemovedDto {
     pub id: PlaylistId,
 }
 
+/// The `log` event: the Log's rows changed; the client reads
+/// `/automation/log` again (automation remote spec RA11).
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct LogHintDto {
+    pub revision: u64,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum Event {
     State(Box<StateDto>),
@@ -37,6 +45,9 @@ pub enum Event {
     Cartwall(Box<CartwallDto>),
     Track(Box<TrackDto>),
     Position(PositionDto),
+    Automation(Box<AutomationDto>),
+    Log(LogHintDto),
+    AsRun(Box<AsRunDto>),
 }
 
 /// An event with the revision it belongs to, as the publisher sends it.
@@ -69,6 +80,9 @@ impl Event {
             Self::Cartwall(_) => "cartwall",
             Self::Track(_) => "track",
             Self::Position(_) => "position",
+            Self::Automation(_) => "automation",
+            Self::Log(_) => "log",
+            Self::AsRun(_) => "as_run",
         }
     }
 
@@ -81,6 +95,9 @@ impl Event {
             Self::Cartwall(d) => serde_json::to_string(d),
             Self::Track(d) => serde_json::to_string(d),
             Self::Position(d) => serde_json::to_string(d),
+            Self::Automation(d) => serde_json::to_string(d),
+            Self::Log(d) => serde_json::to_string(d),
+            Self::AsRun(d) => serde_json::to_string(d),
         };
         value.unwrap_or_default()
     }
@@ -171,8 +188,15 @@ pub fn position(model: &AppState, playback: &Playback) -> Option<PositionDto> {
     let players: Vec<PlayerTimesDto> = model
         .players
         .iter()
-        .filter(|p| p.transport == Transport::Playing)
+        // The Log plays while the music fill plays for it, its own
+        // transport stopped (automation remote spec RA3, RA11).
+        .filter(|p| {
+            p.transport == Transport::Playing
+                || (model.is_schedule(p.id)
+                    && fp_model::automation::log_fill_player(model).is_some())
+        })
         .filter_map(|p| dto::player(model, playback, p.id))
+        .filter(|d| d.transport == "playing")
         .map(|d| PlayerTimesDto {
             id: d.id,
             elapsed_secs: d.elapsed_secs,
@@ -181,4 +205,52 @@ pub fn position(model: &AppState, playback: &Playback) -> Option<PositionDto> {
         .collect();
     let carts = dto::cartwall(model, playback).playing;
     (!players.is_empty() || !carts.is_empty()).then_some(PositionDto { players, carts })
+}
+
+/// What the publisher last told about automation (RA11, RA12). Unlike the
+/// other resources it is looked at on every cycle, not only when the model
+/// changed: the clock alone moves a row's status, a `late` flag, the window
+/// at midnight. The first look is a baseline and tells nothing.
+#[derive(Debug, Default)]
+pub struct AutomationWatch {
+    seen: bool,
+    automation: Option<AutomationDto>,
+    rows: Vec<LogRowDto>,
+    /// The next as-run sequence number not told yet.
+    as_run_next: u64,
+}
+
+impl AutomationWatch {
+    /// The events that take a client from the last look to `model`.
+    pub fn changes(&mut self, model: &AppState, revision: u64) -> Vec<Event> {
+        // Compared without the revision, which moves with every change.
+        let now = automation::automation(model, 0);
+        let rows = automation::log(model, 0)
+            .map(|l| l.rows)
+            .unwrap_or_default();
+        let as_run_next = model.as_run.entries().last().map_or(0, |e| e.seq + 1);
+        let mut out = Vec::new();
+        if self.seen {
+            if now != self.automation
+                && let Some(mut dto) = now.clone()
+            {
+                dto.revision = revision;
+                out.push(Event::Automation(Box::new(dto)));
+            }
+            if rows != self.rows {
+                out.push(Event::Log(LogHintDto { revision }));
+            }
+            out.extend(
+                model
+                    .as_run
+                    .since(self.as_run_next)
+                    .map(|e| Event::AsRun(Box::new(automation::as_run_entry(e)))),
+            );
+        }
+        self.seen = true;
+        self.automation = now;
+        self.rows = rows;
+        self.as_run_next = self.as_run_next.max(as_run_next);
+        out
+    }
 }

@@ -157,7 +157,17 @@ pub fn router(ctx: Ctx) -> Router {
         .route("/cartwall/shown", put(h::show_cart_page))
         .route("/carts/{id}/fire", post(h::fire_cart))
         .route("/carts/{id}/stop", post(h::stop_cart))
-        .route("/carts/{id}/cue", put(h::cart_cue));
+        .route("/carts/{id}/cue", put(h::cart_cue))
+        .route("/automation", get(h::automation))
+        .route(
+            "/automation/next",
+            put(h::set_automation_next).delete(h::clear_automation_next),
+        )
+        .route("/automation/log", get(h::automation_log))
+        .route("/automation/log/{date}", get(h::automation_log_on))
+        .route("/automation/rotation", put(h::set_fill_rotation))
+        .route("/automation/as-run", get(h::as_run))
+        .route("/rotations", get(h::rotations));
     let config = ctx.config.clone();
     Router::new()
         .nest(

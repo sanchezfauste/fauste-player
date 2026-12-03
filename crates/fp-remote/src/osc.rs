@@ -112,30 +112,29 @@ pub fn parse(msg: &OscMessage, state: &AppState) -> Result<OscRequest, &'static 
     let parts: Vec<&str> = path.split('/').collect();
     let args = msg.args.as_slice();
     let op = match parts.as_slice() {
-        ["player", n, action] => {
-            let p = player_at(state, n)?;
-            match *action {
-                // OSC has no force (on-air pre-listen spec CA6): a CUE the
-                // console would ask about is refused with `cue_on_air`.
-                "cue" => {
-                    return Ok(OscRequest::Op(Operation::SetCue {
-                        player: p,
-                        on: switch(args)?,
-                        force: false,
-                    }));
-                }
-                "volume" => {
-                    let v = number(args).ok_or("volume needs a number")?;
-                    return Ok(OscRequest::Op(Operation::SetFader(p, v as f32)));
-                }
-                "play" => Operation::Play(p),
-                "pause" => Operation::Pause(p),
-                "stop" => Operation::Stop(p),
-                "fade-stop" => Operation::FadeStop(p),
-                "restart" => Operation::Restart(p),
-                "previous" => Operation::Previous(p),
-                _ => return Err("unknown player action"),
-            }
+        ["player", n, action] => return player_action(player_at(state, n)?, action, args),
+        // Automation remote spec RA13: the Log and the Music fill, by name.
+        ["log", "stop-after-current"] => {
+            let log = state.automation.as_ref().ok_or("no automation")?.player;
+            return Ok(OscRequest::Op(Operation::SetStopAfterCurrent(
+                log,
+                switch(args)?,
+            )));
+        }
+        ["music", "stop-after-current"] => {
+            let fill = state.filler.as_ref().ok_or("no music fill")?.player;
+            return Ok(OscRequest::Op(Operation::SetStopAfterCurrent(
+                fill,
+                switch(args)?,
+            )));
+        }
+        ["log", action] => {
+            let log = state.automation.as_ref().ok_or("no automation")?.player;
+            return player_action(log, action, args);
+        }
+        ["music", action] => {
+            let fill = state.filler.as_ref().ok_or("no music fill")?.player;
+            return player_action(fill, action, args);
         }
         ["cart", c, "fire"] => {
             let page = state.cartwall.shown_page().ok_or("no cart page")?;
@@ -159,6 +158,34 @@ pub fn parse(msg: &OscMessage, state: &AppState) -> Result<OscRequest, &'static 
         ["subscribe"] => return Ok(OscRequest::Subscribe(port(args)?)),
         ["unsubscribe"] => return Ok(OscRequest::Unsubscribe(port(args)?)),
         _ => return Err("unknown address"),
+    };
+    pressed(args)?;
+    Ok(OscRequest::Op(op))
+}
+
+/// A player's button or control (spec §4.1).
+fn player_action(p: PlayerId, action: &str, args: &[OscType]) -> Result<OscRequest, &'static str> {
+    let op = match action {
+        // OSC has no force (on-air pre-listen spec CA6): a CUE the
+        // console would ask about is refused with `cue_on_air`.
+        "cue" => {
+            return Ok(OscRequest::Op(Operation::SetCue {
+                player: p,
+                on: switch(args)?,
+                force: false,
+            }));
+        }
+        "volume" => {
+            let v = number(args).ok_or("volume needs a number")?;
+            return Ok(OscRequest::Op(Operation::SetFader(p, v as f32)));
+        }
+        "play" => Operation::Play(p),
+        "pause" => Operation::Pause(p),
+        "stop" => Operation::Stop(p),
+        "fade-stop" => Operation::FadeStop(p),
+        "restart" => Operation::Restart(p),
+        "previous" => Operation::Previous(p),
+        _ => return Err("unknown player action"),
     };
     pressed(args)?;
     Ok(OscRequest::Op(op))
@@ -245,9 +272,16 @@ fn text(s: Option<&str>) -> OscType {
 /// Every address subscribers follow, with its current value (spec §4.2).
 pub fn values(model: &AppState, playback: &Playback) -> Vec<(String, OscType)> {
     let mut out = Vec::new();
+    // Numbered addresses for the numbered players; the Log and the Music
+    // fill by name (automation remote spec RA14).
     for p in dto::players(model, playback) {
-        let n = p.position;
-        let at = |leaf: &str| format!("/fauste/player/{n}/{leaf}");
+        let prefix = match (p.role, p.position) {
+            ("log", _) => "/fauste/log".to_owned(),
+            ("music_fill", _) => "/fauste/music".to_owned(),
+            (_, Some(n)) => format!("/fauste/player/{n}"),
+            (_, None) => continue,
+        };
+        let at = |leaf: &str| format!("{prefix}/{leaf}");
         let current = p.current.as_ref().map(|c| &c.track);
         let next = p.next.as_ref();
         out.push((at("transport"), OscType::String(p.transport.to_owned())));
@@ -266,12 +300,29 @@ pub fn values(model: &AppState, playback: &Playback) -> Vec<(String, OscType)> {
             at("remaining"),
             OscType::Float(p.remaining_secs.unwrap_or(0.0) as f32),
         ));
-        let entry = next.map_or(-1, |e| i64::try_from(e.entry.0).unwrap_or(-1));
+        let entry = next
+            .and_then(|e| e.entry)
+            .map_or(-1, |e| i64::try_from(e.0).unwrap_or(-1));
         out.push((at("next/entry"), OscType::Long(entry)));
         out.push((at("next/title"), text(next.map(|e| e.track.title.as_str()))));
         out.push((
             at("next/artist"),
             text(next.map(|e| e.track.artist.as_str())),
+        ));
+    }
+    if let Some(a) = crate::automation::automation(model, 0) {
+        let clock = |t: Option<&str>| {
+            // `YYYY-MM-DDTHH:MM:SS` → `HH:MM:SS`.
+            text(t.and_then(|t| t.get(11..)))
+        };
+        out.push(("/fauste/log/running".to_owned(), flag(a.running)));
+        out.push((
+            "/fauste/log/next/start".to_owned(),
+            clock(a.next.as_ref().map(|n| n.starts_at.as_str())),
+        ));
+        out.push((
+            "/fauste/log/next-block/start".to_owned(),
+            clock(a.next_block.as_ref().map(|b| b.start.as_str())),
         ));
     }
     let cw = dto::cartwall(model, playback);

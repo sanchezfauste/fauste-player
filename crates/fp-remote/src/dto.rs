@@ -23,8 +23,12 @@ pub struct StateDto {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct PlayerDto {
     pub id: PlayerId,
-    /// 1-based, in display order.
-    pub position: usize,
+    /// What the player is (automation remote spec RA1): `player`, `log` or
+    /// `music_fill`.
+    pub role: &'static str,
+    /// 1-based, in display order, for the `player` role; `null` for the
+    /// Log and the Music fill, which are not numbered.
+    pub position: Option<usize>,
     pub transport: &'static str,
     pub fading: bool,
     pub mode: &'static str,
@@ -35,8 +39,9 @@ pub struct PlayerDto {
     /// bit-perfect; such a player also starts every track without a
     /// crossfade (bit-perfect rate and fader spec BF13, BR16).
     pub fader_locked: bool,
-    /// The playlist shown in the player.
-    pub playlist: PlaylistId,
+    /// The playlist shown in the player; `null` for the Log, whose day is
+    /// `/automation/log` (RA3).
+    pub playlist: Option<PlaylistId>,
     pub current: Option<EntryRefDto>,
     pub next: Option<EntryRefDto>,
     pub cue: Option<CueDto>,
@@ -51,7 +56,8 @@ pub struct PlayerDto {
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct EntryRefDto {
-    pub entry: EntryId,
+    /// `null` for a Log item whose block is not loaded yet (RA3).
+    pub entry: Option<EntryId>,
     pub track: TrackDto,
 }
 
@@ -63,6 +69,8 @@ pub struct CueDto {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct PlaylistSummaryDto {
     pub id: PlaylistId,
+    /// `playlist`, or `music_fill` for the Music fill's list (RA5).
+    pub role: &'static str,
     pub name: String,
     pub entry_count: usize,
 }
@@ -70,6 +78,7 @@ pub struct PlaylistSummaryDto {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct PlaylistDto {
     pub id: PlaylistId,
+    pub role: &'static str,
     pub name: String,
     pub entry_count: usize,
     pub entries: Vec<EntryDto>,
@@ -203,31 +212,91 @@ pub fn state(model: &AppState, playback: &Playback) -> StateDto {
     }
 }
 
+/// Every player in display order (RA1): the Log and the Music fill
+/// first, then the numbered players.
 pub fn players(model: &AppState, playback: &Playback) -> Vec<PlayerDto> {
-    // The music filler is not one of the numbered players.
     model
-        .aux_players()
-        .enumerate()
-        .map(|(i, p)| player_dto(model, playback, i, p))
+        .player_ids()
+        .into_iter()
+        .filter_map(|id| player(model, playback, id))
         .collect()
 }
 
 pub fn player(model: &AppState, playback: &Playback, id: PlayerId) -> Option<PlayerDto> {
-    let (i, p) = model.aux_players().enumerate().find(|(_, p)| p.id == id)?;
-    Some(player_dto(model, playback, i, p))
+    let p = model.player(id).ok()?;
+    let position = model.aux_players().position(|q| q.id == id).map(|i| i + 1);
+    let mut dto = player_dto(model, playback, position, p);
+    if model.is_schedule(id) {
+        log_dto(model, playback, &mut dto);
+    }
+    Some(dto)
+}
+
+/// What a player is (RA1).
+pub fn role_of(model: &AppState, id: PlayerId) -> &'static str {
+    if model.is_schedule(id) {
+        "log"
+    } else if model.is_filler(id) {
+        "music_fill"
+    } else {
+        "player"
+    }
+}
+
+/// RA3: the Log as the desktop header shows it. While the music fill
+/// plays (or is paused) for it, the filler's transport and song; its Stop
+/// at end is automation's; its next is the next item's track, with the
+/// Log row's entry once its block is loaded.
+fn log_dto(model: &AppState, playback: &Playback, dto: &mut PlayerDto) {
+    let Some(a) = model.automation.as_ref() else {
+        return;
+    };
+    if let Some(fill) =
+        fp_model::automation::log_fill_player(model).and_then(|f| model.player(f).ok())
+    {
+        let f = player_dto(model, playback, None, fill);
+        dto.transport = if a.paused_fill { "paused" } else { f.transport };
+        dto.fading = f.fading;
+        dto.current = f.current;
+        dto.elapsed_secs = f.elapsed_secs;
+        dto.remaining_secs = f.remaining_secs;
+        dto.normalization = f.normalization;
+    }
+    dto.stop_after_current = a.stop_at_end;
+    dto.playlist = None;
+    // While a block plays, its next row, as the desktop header shows it;
+    // otherwise the Log's next item.
+    if a.on_air.is_some() && dto.next.is_some() {
+        return;
+    }
+    dto.next = a.next.and_then(|item| {
+        let entry = a.rows.iter().find(|(_, i)| **i == item).map(|(e, _)| *e);
+        let track = fp_model::automation::schedule_view(model)
+            .into_iter()
+            .find_map(|row| match row {
+                fp_model::automation::ScheduleRow::Item { item: i, track, .. } if i == item => {
+                    track
+                }
+                _ => None,
+            })?;
+        model.library.get(track).map(|t| EntryRefDto {
+            entry,
+            track: track_dto(t),
+        })
+    });
 }
 
 pub fn playlists(model: &AppState) -> Vec<PlaylistSummaryDto> {
     model
         .playlists
         .iter()
-        .filter(|p| !model.is_automation_playlist(p.id))
-        .map(summary)
+        .filter(|p| !is_log_list(model, p.id))
+        .map(|p| summary(model, p))
         .collect()
 }
 
 pub fn playlist(model: &AppState, id: PlaylistId) -> Option<PlaylistDto> {
-    if model.is_automation_playlist(id) {
+    if is_log_list(model, id) {
         return None;
     }
     let list = model.playlists.get(id)?;
@@ -257,6 +326,7 @@ pub fn playlist(model: &AppState, id: PlaylistId) -> Option<PlaylistDto> {
         .collect();
     Some(PlaylistDto {
         id: list.id,
+        role: list_role(model, list.id),
         name: list.name.clone(),
         entry_count: list.entries.len(),
         entries,
@@ -303,7 +373,12 @@ pub fn cartwall(model: &AppState, playback: &Playback) -> CartwallDto {
     }
 }
 
-fn player_dto(model: &AppState, playback: &Playback, index: usize, p: &PlayerState) -> PlayerDto {
+fn player_dto(
+    model: &AppState,
+    playback: &Playback,
+    position: Option<usize>,
+    p: &PlayerState,
+) -> PlayerDto {
     let use_markers = model.config.players.use_cue_markers;
     let current = p.current.and_then(|e| model.track_for_entry(e));
     let elapsed = current.map(|t| {
@@ -314,14 +389,15 @@ fn player_dto(model: &AppState, playback: &Playback, index: usize, p: &PlayerSta
     });
     PlayerDto {
         id: p.id,
-        position: index + 1,
+        role: role_of(model, p.id),
+        position,
         transport: transport_name(p.transport),
         fading: p.fading,
         mode: mode_name(p.mode),
         stop_after_current: p.stop_after_current,
         fader: fader_from_gain(p.volume),
         fader_locked: fp_model::fader_locked(model, p.id),
-        playlist: p.playlist,
+        playlist: Some(p.playlist),
         current: p.current.and_then(|e| entry_ref(model, e)),
         next: p.next.and_then(|e| entry_ref(model, e)),
         cue: p.cue.map(|c| CueDto { entry: c.entry }),
@@ -364,14 +440,29 @@ fn normalization_dto(n: &Normalization) -> NormalizationDto {
 
 fn entry_ref(model: &AppState, entry: EntryId) -> Option<EntryRefDto> {
     model.track_for_entry(entry).map(|t| EntryRefDto {
-        entry,
+        entry: Some(entry),
         track: track_dto(t),
     })
 }
 
-fn summary(list: &Playlist) -> PlaylistSummaryDto {
+/// The Log's own list: never served (RA5); its day is `/automation/log`.
+fn is_log_list(model: &AppState, id: PlaylistId) -> bool {
+    model.automation.as_ref().is_some_and(|a| a.playlist == id)
+}
+
+/// RA5: `music_fill` for the Music fill's list, else `playlist`.
+pub fn list_role(model: &AppState, id: PlaylistId) -> &'static str {
+    if model.is_filler_playlist(id) {
+        "music_fill"
+    } else {
+        "playlist"
+    }
+}
+
+fn summary(model: &AppState, list: &Playlist) -> PlaylistSummaryDto {
     PlaylistSummaryDto {
         id: list.id,
+        role: list_role(model, list.id),
         name: list.name.clone(),
         entry_count: list.entries.len(),
     }

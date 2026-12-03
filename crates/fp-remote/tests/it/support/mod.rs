@@ -231,3 +231,113 @@ pub fn on_air_cue_state() -> AppState {
     fp_model::apply(&mut s, Command::Play(p2)).unwrap();
     s
 }
+
+/// The date and time the automation tests run at.
+pub fn auto_now() -> chrono::NaiveDateTime {
+    chrono::NaiveDate::from_ymd_opt(2026, 12, 2)
+        .unwrap()
+        .and_hms_opt(20, 0, 0)
+        .unwrap()
+}
+
+/// `demo_state` with automation: the default rotation over all music, the
+/// Music fill and Log players, and a Base template with one 21:00 block
+/// (track "a" then a Music fill item); the clock at `auto_now`.
+pub fn automation_state() -> AppState {
+    use fp_model::local_time::TimeOfDay;
+    use fp_model::schedule::{Block, Item};
+    let mut s = demo_state();
+    s.config.automation.track_separation_mins = 0;
+    s.config.automation.track_separation_percent = 0;
+    s.config.automation.artist_separation_mins = 0;
+    fp_model::rotation::ensure_default(&mut s, "Music");
+    let _ = fp_model::filler::ensure(&mut s, "Music fill");
+    let _ = fp_model::automation::ensure(&mut s, "Log");
+    fp_model::schedule::ensure_default(&mut s, "Base");
+    let base = s.schedule.templates()[0].id;
+    let start = TimeOfDay::hms(21, 0, 0).unwrap();
+    fp_model::apply(
+        &mut s,
+        Command::AddBlock {
+            template: base,
+            start,
+        },
+    )
+    .unwrap();
+    let block = s.schedule.template(base).unwrap().blocks[0].id;
+    let first = s.library.iter().next().unwrap().id;
+    let rotation = s.rotations.default_id().unwrap();
+    let items = vec![
+        Item::Track {
+            track: first,
+            time_critical: false,
+        },
+        Item::Rotation { rotation },
+    ];
+    fp_model::apply(
+        &mut s,
+        Command::UpdateBlock {
+            template: base,
+            block: Block {
+                id: block,
+                start,
+                items,
+            },
+        },
+    )
+    .unwrap();
+    set_clock(&mut s, auto_now());
+    s
+}
+
+/// Sets the model's clocks (local time is UTC here) and lets automation
+/// look at it.
+pub fn set_clock(s: &mut AppState, at: chrono::NaiveDateTime) {
+    s.local_now = at;
+    s.wall_now = fp_model::WallTime(at.and_utc().timestamp_millis());
+    let (actions, _) = fp_model::automation::tick(s);
+    drive(s, &actions);
+}
+
+/// A fake engine: a start is reported at once, a fade out ends at once.
+pub fn drive(s: &mut AppState, actions: &[fp_model::EngineAction]) {
+    use fp_model::{EngineAction, EngineEvent};
+    for action in actions {
+        let event = match action {
+            EngineAction::StartCurrent { player, request }
+            | EngineAction::Crossfade {
+                player, request, ..
+            } => EngineEvent::TransitionStarted {
+                player: *player,
+                entry: request.entry,
+                normalization: fp_model::Normalization::default(),
+            },
+            EngineAction::FadeOutAndStop { player, .. } => {
+                let Some(entry) = s.player(*player).ok().and_then(|p| p.current) else {
+                    continue;
+                };
+                EngineEvent::ReachedEnd {
+                    player: *player,
+                    entry,
+                }
+            }
+            _ => continue,
+        };
+        let more = fp_model::on_event(s, event);
+        drive(s, &more);
+    }
+}
+
+/// Applies `command` and drives what it asks of the engine.
+pub fn run(s: &mut AppState, command: Command) {
+    let actions = fp_model::apply(s, command).unwrap();
+    drive(s, &actions);
+}
+
+/// The Log's and the Music fill's player ids.
+pub fn log_and_fill(s: &AppState) -> (fp_model::PlayerId, fp_model::PlayerId) {
+    (
+        s.automation.as_ref().unwrap().player,
+        s.filler.as_ref().unwrap().player,
+    )
+}

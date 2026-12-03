@@ -9,6 +9,7 @@ license.workspace = true
 
 [dependencies]
 fp-model.workspace = true
+chrono.workspace = true
 arc-swap.workspace = true
 axum.workspace = true
 tokio.workspace = true
