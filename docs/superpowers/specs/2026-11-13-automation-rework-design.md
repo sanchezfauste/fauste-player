@@ -69,6 +69,7 @@ category tracks, music fill items).
 **Goals:** §3–§7 on the desktop.
 
 **Non-goals:** Android screens, remote API and MIDI commands for automation
+(the remote API and OSC were added later, see the [automation remote spec](2026-12-02-automation-remote-control-design.md))
 (still the automation spec's non-goals; the transport now being a player's
 makes mapping them later easier), changes to selection, timing, the as-run
 log or persistence formats beyond what §6 needs.
@@ -182,8 +183,9 @@ and the Edit button.
   stop the Log.
 - Unchanged: automation is stopped after every start, restart or crash and
   nothing goes on air until the operator presses Play (AU15, rule 10).
-- Shortcuts, the remote API and MIDI keep addressing P1–P4 only (non-goal);
-  the Log and Music fill players are not numbered.
+- Shortcuts and MIDI keep addressing P1–P4 only (non-goal); the Log and
+  Music fill players are not numbered. The remote API and OSC address them
+  by role since the [automation remote spec](2026-12-02-automation-remote-control-design.md).
 
 ## 5. Next: what the operator selected (replaces AU16 and part of AU18)
 

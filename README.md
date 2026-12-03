@@ -152,8 +152,9 @@ The user guide is in English, with AI translations into Català, Deutsch, Españ
 - **Remote control:** an HTTP/JSON API with live events (Server-Sent
   Events) and OSC, off by default and set up in Settings → Remote. A web
   page, a phone app, automation or a control surface can follow the
-  players, playlists and cartwall, operate them, and edit playlists, cart
-  pages, markers and a track's loudness settings. A token, origin checks and source allow-lists protect
+  players, playlists and cartwall, operate them, run automation (start
+  and stop it, choose what is next, follow the Log and the as-run log),
+  and edit playlists, cart pages, markers and a track's loudness settings. A token, origin checks and source allow-lists protect
   it when it listens on the network.
 - **M3U / M3U8 / PLS import and M3U8 export.**
 - **Bit-perfect output:** a special mode for audiophile playback, off by

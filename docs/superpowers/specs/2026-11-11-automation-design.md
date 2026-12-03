@@ -61,8 +61,8 @@ phase (track library spec §12).
 
 - Android. The model and store work there (shared core), but the phone gets
   no automation screens in this phase.
-- Automation commands on the remote API and MIDI. They are the obvious next
-  step (start, stop after current, set next); §11 keeps the door open.
+- Automation commands on MIDI. (The remote API and OSC now reach
+  automation: see the [automation remote spec](2026-12-02-automation-remote-control-design.md), 2026-12-02.)
 - Exporting the as-run log (CSV, PDF) and any spot billing.
 - Validity dates for spots (a spot that stops airing after a date), live
   inserts or network feeds, voice tracking, satellite or stream relays.
@@ -417,7 +417,7 @@ came from the maintainer.
 | `automation.as_run_keep_days` | 90 | 1–3 650 | AU36 |
 | `automation.overrides_keep_days` | 30 | 1–3 650 | AU38 |
 
-The remote API and MIDI (non-goals) will reach automation through the same
+The remote API and OSC reach automation since the [automation remote spec](2026-12-02-automation-remote-control-design.md); MIDI (a non-goal) will reach it through the same
 commands the UI sends (start, stop after current, set next), so adding them
 later is a mapping, not a redesign.
 
