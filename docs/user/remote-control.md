@@ -91,7 +91,12 @@ A client can:
   `DELETE` gives it back to the clock; `PUT /api/v1/automation/rotation`
   changes the rotation the Music fill plays; and
   `GET /api/v1/automation/as-run` gives what aired and what was missed
-  today and yesterday.
+  today and yesterday;
+- edit the Log of today or a later date, as on screen: add tracks,
+  categories or a music fill, remove or move items, mark a hard start,
+  move, add, remove or restore a block
+  (`POST /api/v1/automation/log/<date>/edits`). As on screen, the row on
+  air and the rows before it cannot change.
 
 Removing what is on air is refused, as it is on screen. Files that are not
 loaded yet cannot be added remotely: they live on this computer, so add
