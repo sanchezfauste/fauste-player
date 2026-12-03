@@ -180,7 +180,8 @@ role).
 
 Press **Play** to start it and **Stop at end** to let the song on air
 end and stop. Like every player, it never starts by itself, not even after
-a restart. While it plays for the Log between blocks, stopping or pausing
+a restart: a song it had on air comes back paused, and Play on the Log
+plays it on from there. While it plays for the Log between blocks, stopping or pausing
 it stops automation too, and its Stop at end stops automation when the
 song ends; if a block's time comes first, the block plays and the mark is
 cleared. After the Log was paused during the music, Play on the Music

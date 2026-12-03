@@ -321,7 +321,8 @@ AU40). The schedule plays through its own player and list, made by
 The hand-over is exact to one conductor tick (`tuning.conductor_tick_ms`),
 not to the sample, as the spec's AU24 accepts. `AutomationSession` (the `kv`
 value `automation`) keeps the schedule's player and list ids across a
-restart. Automation always comes back stopped.
+restart. Automation always comes back stopped; a filler song restored
+paused goes on with the `start` that Play on the Log runs.
 
 ### The Log's transport (rework spec §4–§5)
 
