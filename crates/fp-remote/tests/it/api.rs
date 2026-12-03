@@ -745,27 +745,22 @@ fn with_filler() -> (fp_model::AppState, PlayerId, PlaylistId, EntryId) {
     (s, f.player, f.playlist, row)
 }
 
+/// Automation remote spec RA2, RA5: the Music fill, its list and its rows
+/// reach the model like any player's; the model decides (AU28), never a
+/// blanket 404.
 #[test]
-fn the_filler_is_not_found_for_remote_operations() {
+fn the_filler_is_reached_and_the_model_decides() {
     let (s, filler, list, row) = with_filler();
     let aux = s.players[0].id;
-    for op in [
-        O::Play(filler),
-        O::Stop(filler),
-        O::ShowPlaylist(aux, list),
-        O::SetNext(aux, row),
-    ] {
-        assert_eq!(plan(&s, op).unwrap_err(), ApiError::NotFound, "{op:?}");
-    }
-}
-
-#[test]
-fn the_filler_list_is_not_found_for_remote_edits() {
-    let (s, _, list, row) = with_filler();
     let mine = s.players[0].playlist;
+    assert_eq!(
+        plan(&s, O::Play(filler)).unwrap(),
+        vec![Command::Play(filler)]
+    );
+    for op in [O::ShowPlaylist(aux, list), O::SetNext(aux, row)] {
+        assert_ne!(plan(&s, op).err(), Some(ApiError::NotFound), "{op:?}");
+    }
     for edit in [
-        Edit::RenamePlaylist(list, "Mine".into()),
-        Edit::DeletePlaylist(list),
         Edit::RemoveEntry(row),
         Edit::DuplicateEntry(row),
         Edit::MoveEntry {
@@ -774,10 +769,107 @@ fn the_filler_list_is_not_found_for_remote_edits() {
             index: 0,
         },
     ] {
-        assert_eq!(
-            plan_edit(&s, edit.clone()).unwrap_err(),
-            ApiError::NotFound,
+        assert_ne!(
+            plan_edit(&s, edit.clone()).err(),
+            Some(ApiError::NotFound),
             "{edit:?}"
+        );
+    }
+}
+
+mod automation_players {
+    use super::support::{self, log_and_fill};
+    use fp_model::{Command, EntryId};
+    use fp_remote::api::{ApiError, Edit, Operation as O, plan, plan_edit};
+
+    #[test]
+    fn play_on_the_log_starts_automation() {
+        let s = support::automation_state();
+        let (log, _) = log_and_fill(&s);
+        assert_eq!(plan(&s, O::Play(log)).unwrap(), vec![Command::Play(log)]);
+    }
+
+    #[test]
+    fn stop_after_current_on_the_log_sets_stop_at_end() {
+        let mut s = support::automation_state();
+        let (log, _) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        assert_eq!(
+            plan(&s, O::SetStopAfterCurrent(log, true)).unwrap(),
+            vec![Command::SetStopAfterCurrent(log, true)]
+        );
+    }
+
+    #[test]
+    fn previous_on_the_log_is_unavailable() {
+        let mut s = support::automation_state();
+        let (log, _) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        let e = plan(&s, O::Previous(log)).unwrap_err();
+        assert_eq!((e.status(), e.code()), (409, "unavailable"));
+    }
+
+    #[test]
+    fn set_next_on_the_log_points_to_automation_next() {
+        let s = support::automation_state();
+        let (log, _) = log_and_fill(&s);
+        let e = plan(&s, O::SetNext(log, EntryId(1))).unwrap_err();
+        assert_eq!((e.status(), e.code()), (409, "use_automation_next"));
+    }
+
+    #[test]
+    fn show_playlist_on_an_automation_player_is_refused() {
+        let s = support::automation_state();
+        let (log, fill) = log_and_fill(&s);
+        let other = s.playlists.first_id().unwrap();
+        for p in [log, fill] {
+            let e = plan(&s, O::ShowPlaylist(p, other)).unwrap_err();
+            assert_eq!(e.status(), 409, "{p:?}");
+        }
+    }
+
+    #[test]
+    fn the_music_fill_takes_a_next_entry_from_its_list() {
+        let mut s = support::automation_state();
+        let (log, fill) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        let list = s.filler.as_ref().unwrap().playlist;
+        let current = s.player(fill).unwrap().current;
+        let other = s
+            .playlists
+            .get(list)
+            .unwrap()
+            .entries
+            .iter()
+            .map(|e| e.id)
+            .find(|e| Some(*e) != current)
+            .expect("the fill queued a song ahead");
+        assert_eq!(
+            plan(&s, O::SetNext(fill, other)).unwrap(),
+            vec![Command::SetNext(fill, other)]
+        );
+    }
+
+    #[test]
+    fn the_music_fill_list_cannot_be_renamed_or_deleted() {
+        let s = support::automation_state();
+        let list = s.filler.as_ref().unwrap().playlist;
+        for edit in [
+            Edit::RenamePlaylist(list, "x".into()),
+            Edit::DeletePlaylist(list),
+        ] {
+            let e = plan_edit(&s, edit).unwrap_err();
+            assert_eq!((e.status(), e.code()), (409, "filler_playlist"));
+        }
+    }
+
+    #[test]
+    fn the_logs_list_is_not_found() {
+        let s = support::automation_state();
+        let list = s.automation.as_ref().unwrap().playlist;
+        assert_eq!(
+            plan_edit(&s, Edit::DeletePlaylist(list)).unwrap_err(),
+            ApiError::NotFound
         );
     }
 }

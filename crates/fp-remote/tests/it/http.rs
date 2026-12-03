@@ -546,3 +546,35 @@ async fn force_must_be_a_boolean() {
     }
     assert!(fake.take_sent().is_empty());
 }
+
+#[tokio::test]
+async fn play_on_the_log_is_accepted_over_http() {
+    let s = crate::support::automation_state();
+    let (log, _) = crate::support::log_and_fill(&s);
+    let fake = FakeControl::new(s);
+    let (status, _, _) = call(
+        ctx(&fake),
+        "POST",
+        &format!("/api/v1/players/{}/play", log.0),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    assert_eq!(fake.take_sent(), vec![Command::Play(log)]);
+}
+
+#[tokio::test]
+async fn deleting_the_music_fill_list_is_a_409_filler_playlist() {
+    let s = crate::support::automation_state();
+    let list = s.filler.as_ref().unwrap().playlist;
+    let fake = FakeControl::new(s);
+    let (status, body, _) = call(
+        ctx(&fake),
+        "DELETE",
+        &format!("/api/v1/playlists/{}", list.0),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(body["error"], "filler_playlist");
+}
