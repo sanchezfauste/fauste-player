@@ -103,6 +103,42 @@ pub(crate) fn prime(state: &mut AppState) {
     state.as_run.seen_filler = filler;
 }
 
+/// After a restart: the saved entries of yesterday and today (`entries`,
+/// in sequence order) come back, and with them what the Log shows as aired
+/// and as missed.
+pub fn restore(state: &mut AppState, entries: Vec<AsRunEntry>) {
+    if let Some(a) = state.automation.as_mut() {
+        for e in &entries {
+            let Some(item) = e.item else {
+                continue;
+            };
+            match e.outcome {
+                // A block with an item that aired started: the clock never
+                // plays it again (AU40), and a missed item played later is
+                // no longer missed.
+                AsRunOutcome::Aired => {
+                    a.started.insert((item.date, item.block));
+                    a.missed.remove(&item);
+                }
+                AsRunOutcome::Missed => {
+                    a.missed.insert(item);
+                }
+            }
+        }
+        // Already recorded: the first look records them again otherwise.
+        state.as_run.seen_missed = a.missed.clone();
+    }
+    let log = &mut state.as_run;
+    let known: BTreeSet<u64> = log.entries.iter().map(|e| e.seq).collect();
+    let next = entries.iter().map(|e| e.seq.saturating_add(1)).max();
+    log.entries
+        .extend(entries.into_iter().filter(|e| !known.contains(&e.seq)));
+    log.entries.make_contiguous().sort_by_key(|e| e.seq);
+    if let Some(next) = next {
+        log.resume_at(next);
+    }
+}
+
 /// AU36: records what started on the two automation players and what was
 /// newly missed since the last look; drops entries before yesterday.
 pub(crate) fn record(state: &mut AppState) {

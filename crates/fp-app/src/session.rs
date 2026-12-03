@@ -65,7 +65,8 @@ impl AppSession {
             &mut loaded.state,
             &named.tr("schedule-template-default-name"),
         );
-        fp_model::schedule::prune_dates(&mut loaded.state, chrono::Local::now().date_naive());
+        let today = chrono::Local::now().date_naive();
+        fp_model::schedule::prune_dates(&mut loaded.state, today);
         // §8.1: the schedule's player, added to the engine with the others
         // by `Conductor::new`.
         let _ =
@@ -73,6 +74,10 @@ impl AppSession {
         // AU27: the music filler's player, added to the engine with the
         // others by `Conductor::new`.
         let _ = fp_model::filler::ensure(&mut loaded.state, &named.tr("filler-playlist-name"));
+        // AU36: yesterday's and today's as-run entries, so the Log shows
+        // what aired and what was missed before the restart.
+        let notes = store.restore_as_run(&mut loaded.state, today);
+        loaded.warnings.extend(notes);
         for warning in &loaded.warnings {
             tracing::warn!(%warning, "while loading the saved state");
         }

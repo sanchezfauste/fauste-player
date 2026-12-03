@@ -161,6 +161,21 @@ fn a_song_restored_paused_after_a_restart_is_not_recorded() {
     r.apply(Command::StartAutomation);
     let filler = r.filler_player();
     assert!(r.playing(filler).is_some());
+    let mut back = restart(&r);
+    let restored = back.players.iter().find(|p| p.id == filler).unwrap();
+    assert_eq!(restored.transport, fp_model::Transport::Paused);
+    back.local_now = today().and_hms_opt(8, 5, 0).unwrap();
+    let _ = fp_model::automation::tick(&mut back);
+    let _ = fp_model::apply(
+        &mut back,
+        Command::SetMode(filler, fp_model::PlayMode::Continuous),
+    );
+    let aired: Vec<AsRunEntry> = back.as_run.entries().cloned().collect();
+    assert!(aired.is_empty(), "{aired:?}");
+}
+
+/// The state a restart of `r` brings back, with no as-run entries yet.
+fn restart(r: &Rig) -> fp_model::AppState {
     let s = &r.s;
     let parts = fp_model::RestoreParts {
         rotations: s.rotations.clone(),
@@ -179,15 +194,64 @@ fn a_song_restored_paused_after_a_restart_is_not_recorded() {
         layout: s.layout.clone(),
         ids: s.ids.clone(),
     };
-    let (mut back, _) = fp_model::AppState::restore(parts, &s.sessions(|_| 10.0), "Main");
-    let restored = back.players.iter().find(|p| p.id == filler).unwrap();
-    assert_eq!(restored.transport, fp_model::Transport::Paused);
-    back.local_now = today().and_hms_opt(8, 5, 0).unwrap();
+    fp_model::AppState::restore(parts, &s.sessions(|_| 10.0), "Main").0
+}
+
+fn item_status(
+    s: &fp_model::AppState,
+    item: fp_model::automation::ItemRef,
+) -> fp_model::automation::RowStatus {
+    fp_model::automation::schedule_view(s)
+        .into_iter()
+        .find_map(|row| match row {
+            fp_model::automation::ScheduleRow::Item {
+                item: i, status, ..
+            } if i == item => Some(status),
+            _ => None,
+        })
+        .unwrap()
+}
+
+/// Found on air, 2026-12-03: after a restart the Log showed the blocks that
+/// aired overnight as still to come. The saved as-run log says what aired
+/// and what was missed.
+#[test]
+fn a_restart_keeps_what_aired_and_what_was_missed() {
+    use fp_model::automation::RowStatus;
+    let mut r = rig();
+    r.at_hms(9, 59, 0);
+    r.apply(Command::StartAutomation);
+    r.at_hms(10, 0, 0);
+    r.apply(Command::Stop(r.schedule_player()));
+    r.at_hms(12, 5, 0);
+    let aired = r.item(today(), 10, 0, 0);
+    let missed = r.item(today(), 12, 0, 0);
+    assert_eq!(item_status(&r.s, aired), RowStatus::Aired);
+    assert_eq!(item_status(&r.s, missed), RowStatus::Missed);
+    let saved = entries(&r);
+    let mut back = restart(&r);
+    fp_model::as_run::restore(&mut back, saved.clone());
+    back.local_now = today().and_hms_opt(12, 6, 0).unwrap();
     let _ = fp_model::automation::tick(&mut back);
-    let _ = fp_model::apply(
-        &mut back,
-        Command::SetMode(filler, fp_model::PlayMode::Continuous),
-    );
-    let aired: Vec<AsRunEntry> = back.as_run.entries().cloned().collect();
-    assert!(aired.is_empty(), "{aired:?}");
+    assert_eq!(item_status(&back, aired), RowStatus::Aired);
+    assert_eq!(item_status(&back, missed), RowStatus::Missed);
+    // Served again, and nothing recorded twice.
+    assert_eq!(back.as_run.entries().cloned().collect::<Vec<_>>(), saved);
+}
+
+#[test]
+fn an_item_missed_then_played_by_hand_is_not_missed_after_a_restart() {
+    use fp_model::automation::RowStatus;
+    let mut r = rig();
+    r.at_hms(9, 0, 0);
+    r.at_hms(10, 5, 0);
+    let first = r.item(today(), 10, 0, 0);
+    r.apply(Command::SetScheduleNext(first));
+    r.apply(Command::StartAutomation);
+    r.apply(Command::Stop(r.schedule_player()));
+    let mut back = restart(&r);
+    fp_model::as_run::restore(&mut back, entries(&r));
+    back.local_now = today().and_hms_opt(10, 6, 0).unwrap();
+    let _ = fp_model::automation::tick(&mut back);
+    assert_eq!(item_status(&back, first), RowStatus::Aired);
 }

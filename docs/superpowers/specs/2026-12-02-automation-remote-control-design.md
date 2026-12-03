@@ -158,8 +158,9 @@ documentation lists the changes. The path stays `/api/v1`.
 - **RA10. `GET /automation/as-run?since=<seq>`** — the as-run log the model
   keeps (`AsRunLog`), oldest first, from `seq` on (all kept when omitted):
   `seq`, `date`, `scheduled`, `started`, `track`, `item`, `source`
-  (`schedule`/`filler`), `outcome`. Older history (the database) is not
-  served.
+  (`schedule`/`filler`), `outcome`. The model keeps yesterday's and
+  today's entries, read back from the database after a restart; older
+  history is not served.
 
 ## 5. Events (plan 1)
 
