@@ -261,7 +261,9 @@ fn a_kind_source_takes_every_track_of_that_kind() {
 
 /// Final review, Important 1: a choice over a 50 000-track library, every
 /// track aired, runs on the conductor thread and must stay short. The
-/// bound is generous for a debug build on a busy machine.
+/// bound is generous for a debug build on a busy machine: about 20 ms
+/// locally, 60 ms on the Windows coverage run (which failed three times at
+/// a 60 ms bound); the quadratic choice it guards against takes seconds.
 #[test]
 fn a_choice_over_a_large_library_is_quick() {
     let mut s = state();
@@ -284,5 +286,5 @@ fn a_choice_over_a_large_library_is_quick() {
         .min()
         .unwrap();
     eprintln!("pick over 50 000 tracks: {best:?}");
-    assert!(best < std::time::Duration::from_millis(60), "{best:?}");
+    assert!(best < std::time::Duration::from_millis(200), "{best:?}");
 }
