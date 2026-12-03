@@ -95,7 +95,8 @@ documentation lists the changes. The path stays `/api/v1`.
   the Log paused (its own row or the fill, AR5), `stopped` otherwise. Its
   `current` is the Log row on air, or the filler's song while a fill row
   is current (the API gives data; the desktop header shows the fill's
-  name instead, AR16); `next` is the Log's next item's track when it has
+  name instead, AR16); `next` is, while a block plays, its next row (as
+  the desktop header shows it), else the Log's next item's track when it has
   one (a track item, or a category item with a chosen track), else
   `null`; the next item itself is on `/automation` (RA6). For that,
   `EntryRefDto.entry` becomes optional: `null` for a Log item whose block
@@ -130,8 +131,9 @@ documentation lists the changes. The path stays `/api/v1`.
     `by_hand` (AU16), its planned start (`starts_at`), what it is (RA8)
     and its track when known;
   - `next_block`: the coming block's `{date, block, start}`;
-  - `fill_rotation`: the rotation the Music fill plays (id and name, or
-    `null` for the default);
+  - `fill_rotation`: the rotation the Music fill plays (id and name; the
+    default one when none was chosen, so a client always has the name it
+    hears; `null` only without rotations);
   - `starved`: the filler found nothing to play (AU34).
 - **RA7. The Log's next.** `PUT /automation/next` with
   `{"date": "YYYY-MM-DD", "block": id, "index": n}` sends

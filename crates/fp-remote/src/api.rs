@@ -240,7 +240,12 @@ fn commands_for(state: &AppState, op: Operation) -> Result<Vec<Command>, ApiErro
             cue_on(state, Command::SetCue(p, on), force)
         }
         O::SetStopAfterCurrent(p, on) => toggle(
-            player(p)?.stop_after_current,
+            // The Log's Stop at end is automation's (rework AR6): the Log
+            // player's own flag follows it only while a block is on air.
+            match state.automation.as_ref().filter(|a| a.player == p) {
+                Some(a) => a.stop_at_end,
+                None => player(p)?.stop_after_current,
+            },
             on,
             Command::ToggleStopAfterCurrent(p),
             Command::SetStopAfterCurrent(p, on),

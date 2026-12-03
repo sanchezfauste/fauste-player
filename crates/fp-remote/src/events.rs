@@ -188,8 +188,15 @@ pub fn position(model: &AppState, playback: &Playback) -> Option<PositionDto> {
     let players: Vec<PlayerTimesDto> = model
         .players
         .iter()
-        .filter(|p| p.transport == Transport::Playing)
+        // The Log plays while the music fill plays for it, its own
+        // transport stopped (automation remote spec RA3, RA11).
+        .filter(|p| {
+            p.transport == Transport::Playing
+                || (model.is_schedule(p.id)
+                    && fp_model::automation::log_fill_player(model).is_some())
+        })
         .filter_map(|p| dto::player(model, playback, p.id))
+        .filter(|d| d.transport == "playing")
         .map(|d| PlayerTimesDto {
             id: d.id,
             elapsed_secs: d.elapsed_secs,

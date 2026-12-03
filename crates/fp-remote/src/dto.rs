@@ -264,6 +264,11 @@ fn log_dto(model: &AppState, playback: &Playback, dto: &mut PlayerDto) {
     }
     dto.stop_after_current = a.stop_at_end;
     dto.playlist = None;
+    // While a block plays, its next row, as the desktop header shows it;
+    // otherwise the Log's next item.
+    if a.on_air.is_some() && dto.next.is_some() {
+        return;
+    }
     dto.next = a.next.and_then(|item| {
         let entry = a.rows.iter().find(|(_, i)| **i == item).map(|(e, _)| *e);
         let track = fp_model::automation::schedule_view(model)

@@ -506,3 +506,48 @@ fn a_model_without_automation_lists_only_the_players() {
     assert!(out.iter().all(|p| p.role == "player"));
     assert_eq!(out.len(), 4);
 }
+
+/// Final review ruling: while a block is on air, the Log's next is the
+/// block's next row, as the desktop header shows it (RA3, anti-goal: the
+/// API never differs from the desktop).
+#[test]
+fn while_a_block_plays_the_log_next_is_its_next_row() {
+    use fp_model::schedule::{Block, Item};
+    let mut s = support::automation_state();
+    let (log, _) = support::log_and_fill(&s);
+    let base = s.schedule.templates()[0].id;
+    let block = s.schedule.templates()[0].blocks[0].clone();
+    let tracks: Vec<_> = s.library.iter().map(|t| t.id).take(2).collect();
+    let items = tracks
+        .iter()
+        .map(|t| Item::Track {
+            track: *t,
+            time_critical: false,
+        })
+        .collect();
+    support::run(
+        &mut s,
+        Command::UpdateBlock {
+            template: base,
+            block: Block { items, ..block },
+        },
+    );
+    support::run(&mut s, Command::Play(log));
+    let at = |h, m, sec| support::auto_now().date().and_hms_opt(h, m, sec).unwrap();
+    for t in [
+        at(20, 30, 0),
+        at(20, 59, 30),
+        at(20, 59, 59),
+        at(21, 0, 0),
+        at(21, 0, 1),
+    ] {
+        support::set_clock(&mut s, t);
+    }
+    let p = s.player(log).unwrap();
+    assert!(p.current.is_some(), "the block is on air");
+    let row_next = p.next.expect("the block's second row is next");
+    let out = dto::player(&s, &Playback::default(), log).unwrap();
+    let next = out.next.unwrap();
+    assert_eq!(next.entry, Some(row_next));
+    assert_eq!(next.track.id, tracks[1]);
+}

@@ -64,7 +64,7 @@ numbered players.
 | `fader` | Fader travel 0–1 |
 | `fader_locked` | `true` while the fader is held at 100 % because the player's Main output is bit-perfect; such a player also starts every track hard, without a crossfade |
 | `playlist` | Id of the playlist shown in the player; `null` for the Log, whose day is `/automation/log` |
-| `current`, `next` | `null` or `{entry, track}`. For the Log, `current` is the Music fill's song while a music fill row is current, and `next` is the next item's track, with `entry: null` while its block is not loaded |
+| `current`, `next` | `null` or `{entry, track}`. For the Log, `current` is the Music fill's song while a music fill row is current; `next` is the next row of the block on air, else the Log's next item's track, with `entry: null` while its block is not loaded |
 | `cue` | `null` or `{entry}` (pre-listening) |
 | `elapsed_secs`, `remaining_secs` | As the countdown computes them: the position in track seconds, and cue-out minus it. `null` without a current entry |
 | `normalization` | `null` while the player is stopped; otherwise `{gain_db, status}`, the loudness normalization the current entry started with (see below) |

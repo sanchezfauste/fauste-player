@@ -873,3 +873,29 @@ mod automation_players {
         );
     }
 }
+
+mod log_stop_at_end {
+    use super::support::{self, log_and_fill};
+    use fp_model::Command;
+    use fp_remote::api::{Operation as O, plan};
+
+    /// Final review: the Log's Stop at end lives in `automation.stop_at_end`
+    /// while the music fill is current; turning it off must reach the model.
+    #[test]
+    fn stop_at_end_can_be_turned_off_while_the_fill_is_current() {
+        let mut s = support::automation_state();
+        let (log, _) = log_and_fill(&s);
+        support::run(&mut s, Command::Play(log));
+        support::run(&mut s, Command::SetStopAfterCurrent(log, true));
+        assert!(s.automation.as_ref().unwrap().stop_at_end);
+        assert_eq!(
+            plan(&s, O::SetStopAfterCurrent(log, false)).unwrap(),
+            vec![Command::SetStopAfterCurrent(log, false)]
+        );
+        assert!(
+            plan(&s, O::SetStopAfterCurrent(log, true))
+                .unwrap()
+                .is_empty()
+        );
+    }
+}

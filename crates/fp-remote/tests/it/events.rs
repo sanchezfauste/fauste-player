@@ -253,3 +253,16 @@ mod automation {
         assert!(watch.changes(&s, 2).is_empty());
     }
 }
+
+/// Final review: RA11, the Log is in `position` while the music fill plays
+/// for it (its own transport is stopped then).
+#[test]
+fn position_includes_the_log_while_the_fill_plays_for_it() {
+    let mut s = support::automation_state();
+    let (log, fill) = support::log_and_fill(&s);
+    support::run(&mut s, Command::Play(log));
+    let pos = position(&s, &Playback::default()).unwrap();
+    let ids: Vec<fp_model::PlayerId> = pos.players.iter().map(|p| p.id).collect();
+    assert!(ids.contains(&log), "{ids:?}");
+    assert!(ids.contains(&fill), "{ids:?}");
+}
