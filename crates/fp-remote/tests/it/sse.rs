@@ -182,3 +182,32 @@ async fn after_a_resync_old_buffered_events_are_skipped() {
     let after = next(&mut body).await.unwrap();
     assert!(after.contains("{\"id\":99}"), "{after}");
 }
+
+/// Automation remote spec RA11: the automation events reach a client that
+/// asks for their topics.
+#[tokio::test]
+async fn automation_events_are_streamed_by_topic() {
+    let (ctx, tx) = ctx_with(HttpRemoteConfig::default(), 16);
+    let res = router(ctx)
+        .oneshot(get("/api/v1/events?topics=automation,log"))
+        .await
+        .unwrap();
+    let mut body = res.into_body();
+    assert!(next(&mut body).await.unwrap().contains("event: state"));
+    let mut s = support::automation_state();
+    let (log, _) = support::log_and_fill(&s);
+    support::run(&mut s, fp_model::Command::Play(log));
+    let dto = fp_remote::automation::automation(&s, 8).unwrap();
+    tx.send(Arc::new(Envelope::new(8, Event::Automation(Box::new(dto)))))
+        .unwrap();
+    let got = next(&mut body).await.unwrap();
+    assert!(got.contains("event: automation"), "{got}");
+    assert!(got.contains("\"running\":true"), "{got}");
+    tx.send(Arc::new(Envelope::new(
+        9,
+        Event::Log(fp_remote::events::LogHintDto { revision: 9 }),
+    )))
+    .unwrap();
+    let got = next(&mut body).await.unwrap();
+    assert!(got.contains("event: log"), "{got}");
+}

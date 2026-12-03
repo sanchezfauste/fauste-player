@@ -240,6 +240,7 @@ const PUBLISH_EVERY: Duration = Duration::from_millis(50);
 /// `position_interval_ms` while something plays. Idle without listeners.
 async fn publish(control: Arc<dyn RemoteControl>, events: broadcast::Sender<Arc<Envelope>>) {
     let mut last = control.model();
+    let mut watch = events::AutomationWatch::default();
     let mut last_position = tokio::time::Instant::now();
     let mut tick = tokio::time::interval(PUBLISH_EVERY);
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
@@ -248,6 +249,8 @@ async fn publish(control: Arc<dyn RemoteControl>, events: broadcast::Sender<Arc<
         let model = control.model();
         if events.receiver_count() == 0 {
             last = model;
+            // A new listener starts from its own `state`: a fresh baseline.
+            watch = events::AutomationWatch::default();
             continue;
         }
         let playback = control.playback();
@@ -256,6 +259,11 @@ async fn publish(control: Arc<dyn RemoteControl>, events: broadcast::Sender<Arc<
                 let _ = events.send(Arc::new(Envelope::new(playback.revision, event)));
             }
             last = model.clone();
+        }
+        // Automation remote spec RA12: every cycle, as the clock alone
+        // changes the Log.
+        for event in watch.changes(&model, playback.revision) {
+            let _ = events.send(Arc::new(Envelope::new(playback.revision, event)));
         }
         let every = Duration::from_millis(model.config.remote.events.position_interval_ms.into());
         if last_position.elapsed() >= every {
