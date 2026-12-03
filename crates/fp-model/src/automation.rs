@@ -1339,6 +1339,13 @@ pub(crate) fn start(state: &mut AppState, out: &mut Vec<EngineAction>) -> Result
             p.stop_after_current = false;
         }
     }
+    // A filler song restored paused after a restart goes on: a paused
+    // filler is not a stopped one, so `drive` would leave it silent.
+    if let Some(f) = filler_player(state)
+        && transport_of(state, Some(f)) == Transport::Paused
+    {
+        crate::reducer::play(state, f, out)?;
+    }
     drive(state, out, true);
     note_fill(state);
     Ok(())

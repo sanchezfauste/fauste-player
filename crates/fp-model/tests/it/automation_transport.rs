@@ -643,3 +643,24 @@ fn a_next_chosen_during_music_stays_pinned_after_a_stop() {
     r.apply(Command::Play(log));
     assert_eq!(r.playing(log), Some(TrackId(2)));
 }
+
+#[test]
+fn play_on_the_log_resumes_a_music_fill_restored_paused() {
+    // After a restart the filler's song comes back paused and automation
+    // stopped (rule 10); Play on the Log starts automation with it.
+    let mut r = two_blocks();
+    r.at_hms(10, 30, 0);
+    r.apply(Command::Play(r.schedule_player()));
+    let f = r.filler_player();
+    let song = r.playing(f);
+    assert!(song.is_some());
+    let i = r.s.players.iter().position(|p| p.id == f).unwrap();
+    r.s.players[i].transport = fp_model::Transport::Paused;
+    let a = r.s.automation.as_mut().unwrap();
+    a.running = false;
+    a.paused_fill = false;
+    r.apply(Command::Play(r.schedule_player()));
+    assert!(running(&r));
+    assert_eq!(r.player(f).transport, fp_model::Transport::Playing);
+    assert_eq!(r.playing(f), song);
+}

@@ -135,6 +135,10 @@ and the Edit button.
   coming block starts at its time: such a stop does not pin next unless
   the operator chose it, and next follows the clock as at start-up
   *(maintainer, 2026-11-19)*.
+  A Music fill song that came back paused after a restart plays on with
+  the Play that starts automation *(found on air, 2026-12-03: automation
+  said it ran while the restored song stayed paused and nothing was
+  heard)*.
 - **AR5. Pause, Stop, Fade stop** do what they do on a player to whatever
   is on air **for the Log**, and stop automation. "On air for the Log"
   includes the filler's song while a music fill row is current: Stop on the
