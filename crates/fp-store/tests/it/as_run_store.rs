@@ -162,3 +162,27 @@ fn a_forward_clock_jump_does_not_prune_the_log() {
     s.save_state(&state, |_| 0.0, five_days).unwrap();
     assert_eq!(count(&s, "SELECT COUNT(*) FROM as_run"), 0);
 }
+
+/// Found on air, 2026-12-03: after a restart the as-run log was empty and
+/// the Log showed what aired as still to come. Yesterday's and today's
+/// entries come back; older ones stay in the database only.
+#[test]
+fn a_restart_brings_back_yesterdays_and_todays_entries() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut s = store(&dir);
+    let state = started();
+    let saved: Vec<_> = state.as_run.entries().cloned().collect();
+    save_all(&mut s, &state, 0.0);
+    let mut back = store(&dir);
+    let mut loaded = back.load("Main");
+    assert_eq!(loaded.state.as_run.entries().count(), 0);
+    let warnings = back.restore_as_run(&mut loaded.state, day(18));
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let restored: Vec<_> = loaded.state.as_run.entries().cloned().collect();
+    assert_eq!(restored, saved);
+    // Two days later, the 17th is before yesterday.
+    let mut later = store(&dir);
+    let mut loaded = later.load("Main");
+    let _ = later.restore_as_run(&mut loaded.state, day(19));
+    assert_eq!(loaded.state.as_run.entries().count(), 0);
+}

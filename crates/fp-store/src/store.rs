@@ -105,6 +105,19 @@ impl Store {
         &self.paths
     }
 
+    /// After `load`: the as-run entries of `today`'s yesterday and of
+    /// today go back into the model (AU36), which rebuilds what the Log
+    /// shows as aired and as missed. Returns the rows it could not read.
+    pub fn restore_as_run(&self, state: &mut AppState, today: chrono::NaiveDate) -> Vec<String> {
+        let Some(db) = self.db.as_ref() else {
+            return Vec::new();
+        };
+        let from = today.pred_opt().unwrap_or(today);
+        let (entries, warnings) = crate::read_as_run(db, from);
+        fp_model::as_run::restore(state, entries);
+        warnings
+    }
+
     /// The open database (tests).
     #[doc(hidden)]
     pub fn db_for_tests(&mut self) -> Option<&mut Db> {

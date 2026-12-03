@@ -352,6 +352,9 @@ played order, simple separation rules (track library spec §12, patents).
   are non-goals)*. A song that comes back paused after a restart aired
   before it and is not recorded again *(found on air, 2026-12-02: the
   filler's song was logged as aired at the second the app started)*.
+  After a restart the Log still shows what aired and what was missed
+  yesterday and today, from the saved log *(found on air, 2026-12-03:
+  the blocks aired overnight showed as still to come)*.
 
 ## 8. Screens (desktop)
 

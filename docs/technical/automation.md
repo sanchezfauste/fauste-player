@@ -556,7 +556,13 @@ and its resume are one airing) and the
 
 What a restart restores paused aired before it: `AppState::restore` ends
 with `as_run::prime`, which takes the two players' restored rows as
-already seen, so the first look records nothing for them.
+already seen, so the first look records nothing for them. Then the
+start-up hands the saved entries of yesterday and today to
+`as_run::restore` (`Store::restore_as_run`): they are served again, and
+they rebuild `started` (a block with an item that aired) and `missed`
+(an item missed and not aired after), so the Log shows what aired and
+what was missed before the restart. `seen_missed` takes the rebuilt
+`missed`, so nothing is recorded twice.
 
 A missed item played by hand later has both entries. Each entry takes the
 next sequence number, which only grows (`resume_at` never goes back), so
