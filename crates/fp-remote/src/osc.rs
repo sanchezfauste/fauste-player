@@ -245,8 +245,11 @@ fn text(s: Option<&str>) -> OscType {
 /// Every address subscribers follow, with its current value (spec §4.2).
 pub fn values(model: &AppState, playback: &Playback) -> Vec<(String, OscType)> {
     let mut out = Vec::new();
+    // Numbered addresses for the numbered players only (RA14).
     for p in dto::players(model, playback) {
-        let n = p.position;
+        let Some(n) = p.position else {
+            continue;
+        };
         let at = |leaf: &str| format!("/fauste/player/{n}/{leaf}");
         let current = p.current.as_ref().map(|c| &c.track);
         let next = p.next.as_ref();
@@ -266,7 +269,9 @@ pub fn values(model: &AppState, playback: &Playback) -> Vec<(String, OscType)> {
             at("remaining"),
             OscType::Float(p.remaining_secs.unwrap_or(0.0) as f32),
         ));
-        let entry = next.map_or(-1, |e| i64::try_from(e.entry.0).unwrap_or(-1));
+        let entry = next
+            .and_then(|e| e.entry)
+            .map_or(-1, |e| i64::try_from(e.0).unwrap_or(-1));
         out.push((at("next/entry"), OscType::Long(entry)));
         out.push((at("next/title"), text(next.map(|e| e.track.title.as_str()))));
         out.push((
