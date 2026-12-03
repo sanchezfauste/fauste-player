@@ -118,6 +118,9 @@ api() {
 
 # json <python expression over d>: reads JSON on stdin, prints the value.
 json() { python3 -c "import json,sys; d=json.load(sys.stdin); v=($1); print(v if not isinstance(v,(dict,list)) else json.dumps(v))"; }
+# The numbered players P1, P2… as the API lists them (the Log and the
+# Music fill come first, with their own role and no number).
+numbered_players() { api GET /players | json "[p for p in d if p['role'] == 'player']"; }
 
 x() { env -u WAYLAND_DISPLAY DISPLAY=":$display" "$@"; }
 
@@ -463,7 +466,7 @@ all_analysed() {
 
 # The ids of the tracks on the players (current and next).
 player_tracks() {
-    api GET /players | json "' '.join(str(e['track']['id']) for p in d for e in (p['current'], p['next']) if e)"
+    numbered_players | json "' '.join(str(e['track']['id']) for p in d for e in (p['current'], p['next']) if e)"
 }
 
 # saved_measured <track id>...: succeeds when the saved library
@@ -501,7 +504,7 @@ build_scene() {
     local players p1 p2 p3 list current next half cart
     wait_analysed
     wait_for 120 all_analysed || die "the playlists and carts are not all analysed and measured after 120 s"
-    players=$(api GET /players)
+    players=$(numbered_players)
     p1=$(json "d[0]['id']" <<<"$players")
     p2=$(json "d[1]['id']" <<<"$players")
     p3=$(json "d[2]['id']" <<<"$players")
@@ -542,7 +545,7 @@ shoot_guide() {
     capture "$guide/cartwall.png" 1920x124+0+932
 
     # The CUE window of player 4 (stopped: it pre-listens its next track).
-    p4=$(api GET /players | json "d[3]['id']")
+    p4=$(numbered_players | json "d[3]['id']")
     api PUT "/players/$p4/cue" '{"on": true}' >/dev/null
     park
     sleep 1.5
