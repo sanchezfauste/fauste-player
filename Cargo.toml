@@ -33,7 +33,7 @@ symphonia = { version = "0.6.1", features = ["all"] }
 ape-decoder = "0.3.2"
 opus-decoder = "0.1.1"
 opus-pure = "0.2.1"
-wavicle = { version = "0.1.0", default-features = false, features = ["decode"] }
+wavicle = { version = "0.2.0", default-features = false, features = ["decode"] }
 rubato = "5.0.0"
 audioadapter-buffers = "5.2.0"
 rtrb = "0.4.0"
