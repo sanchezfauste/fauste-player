@@ -7,6 +7,7 @@
 //! Asking the system (rtkit, over D-Bus) is I/O, so it cannot happen on the
 //! callback: the callback names its thread once, and a helper thread asks.
 
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::thread::{self, Thread};
 use std::time::Duration;
 
@@ -64,6 +65,31 @@ impl<T: Send + 'static> Promoter<T> {
     }
 }
 
+/// The last promotion outcome, so it is logged once rather than at every
+/// stream: a lost device is reopened every few seconds, and the system
+/// refuses each time.
+pub(crate) struct LastOutcome(AtomicU8);
+
+impl LastOutcome {
+    const NONE: u8 = 0;
+    const DENIED: u8 = 1;
+    const PROMOTED: u8 = 2;
+
+    pub(crate) const fn new() -> Self {
+        Self(AtomicU8::new(Self::NONE))
+    }
+
+    /// Records an outcome; true when it differs from the last one.
+    pub(crate) fn changed(&self, promoted: bool) -> bool {
+        let now = if promoted {
+            Self::PROMOTED
+        } else {
+            Self::DENIED
+        };
+        self.0.swap(now, Ordering::AcqRel) != now
+    }
+}
+
 impl<T> Drop for Promoter<T> {
     fn drop(&mut self) {
         // Abandoned first, so the helper woken here ends at once.
@@ -103,6 +129,17 @@ mod tests {
         // `tx` lives in the helper's closure: dropped when the helper ends.
         assert!(rx.recv_timeout(Duration::from_secs(5)).is_err());
         assert!(start.elapsed() < Duration::from_millis(500));
+    }
+
+    #[test]
+    fn only_a_changed_outcome_is_reported() {
+        let last = LastOutcome::new();
+        assert!(last.changed(false), "the first refusal");
+        assert!(!last.changed(false), "a stream reopened, refused again");
+        assert!(!last.changed(false));
+        assert!(last.changed(true), "promoted after all");
+        assert!(!last.changed(true));
+        assert!(last.changed(false));
     }
 
     #[test]
