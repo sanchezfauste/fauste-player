@@ -5,7 +5,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )]
-//! Shared test helpers: WAV fixtures and synthetic sources.
+//! Shared test helpers: WAV fixtures, synthetic sources and captured logs.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -206,4 +206,41 @@ pub fn dsf_file_at(dir: &Path, name: &str, rate: u32, left: &[u8], right: &[u8])
     let path = dir.join(name);
     std::fs::write(&path, f).unwrap();
     path
+}
+
+/// Log lines captured by [`capture`].
+#[derive(Clone, Default)]
+pub struct Lines(Arc<std::sync::Mutex<Vec<u8>>>);
+
+impl std::io::Write for Lines {
+    fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(b);
+        Ok(b.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+impl Lines {
+    pub fn text(&self) -> String {
+        String::from_utf8_lossy(&self.0.lock().unwrap()).into_owned()
+    }
+
+    pub fn count(&self, needle: &str) -> usize {
+        self.text().lines().filter(|l| l.contains(needle)).count()
+    }
+}
+
+/// Runs `f` with this thread's log lines captured (the conductor ticks on
+/// the test thread).
+pub fn capture<T>(f: impl FnOnce() -> T) -> (T, Lines) {
+    let lines = Lines::default();
+    let writer = lines.clone();
+    let subscriber = tracing_subscriber::fmt()
+        .with_writer(move || writer.clone())
+        .with_ansi(false)
+        .finish();
+    let out = tracing::subscriber::with_default(subscriber, f);
+    (out, lines)
 }

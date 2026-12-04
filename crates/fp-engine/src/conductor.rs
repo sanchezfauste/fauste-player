@@ -333,9 +333,10 @@ impl Conductor {
         self.unfitted_logged = unfitted;
     }
 
-    /// AU25: a warning when the automation's fade of the filler, about to
+    /// AU25: a line when the automation's fade of the filler, about to
     /// run, cuts the song beyond `automation.max_fade_cut_secs`, measured
-    /// from where the engine really is in it (the music may have run late
+    /// from where the engine really is in it: information when the song
+    /// was taken because none fitted, else a warning (the music ran late
     /// after the queue was fitted).
     fn log_hand_over_cut(&self, action: &EngineAction) {
         let EngineAction::FadeOutAndStop { player, fade_ms } = action else {
@@ -353,10 +354,21 @@ impl Conductor {
         let Some(position) = self.engine.telemetry(*player).position_secs else {
             return;
         };
-        if let Some(cut) = fp_model::filler::hand_over_cut(&self.state, position, *fade_ms) {
+        let Some(cut) = fp_model::filler::hand_over_cut(&self.state, position, *fade_ms) else {
+            return;
+        };
+        let max_secs = self.state.config.automation.max_fade_cut_secs;
+        let cut_secs = format_args!("{:.0}", cut.secs);
+        if cut.planned {
+            tracing::info!(
+                %cut_secs,
+                max_secs,
+                "filler: the hand-over cuts the song on air beyond the maximum, as planned: no song fitted"
+            );
+        } else {
             tracing::warn!(
-                cut_secs = format_args!("{cut:.0}"),
-                max_secs = self.state.config.automation.max_fade_cut_secs,
+                %cut_secs,
+                max_secs,
                 "filler: the hand-over cuts the song on air beyond the maximum; the music ran late (a stalling output, a seek, a wrong length)"
             );
         }

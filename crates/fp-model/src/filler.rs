@@ -31,6 +31,9 @@ pub struct FillerState {
     /// How many picks before a block found no track that fits and took
     /// the one that cuts least (AU25); runtime only.
     pub unfitted: u64,
+    /// The generated rows taken that way, so a hand-over cut of one is
+    /// known to be planned (AU25); runtime only.
+    pub unfitted_rows: HashSet<EntryId>,
     /// The row on air the queue was last fitted for (AU25); runtime only.
     pub fitted_for: Option<EntryId>,
     /// When the song on air was paused (runtime only): a pause moves
@@ -72,6 +75,7 @@ pub fn ensure(state: &mut AppState, playlist_name: &str) -> Vec<EngineAction> {
         starved: false,
         current_since: None,
         unfitted: 0,
+        unfitted_rows: HashSet::new(),
         fitted_for: None,
         paused_since: None,
         rewind: HashMap::new(),
@@ -165,6 +169,7 @@ pub(crate) fn settle(state: &mut AppState, out: &mut Vec<EngineAction>) {
     if let Some(filler) = state.filler.as_mut() {
         let generated = &filler.generated;
         filler.rewind.retain(|e, _| generated.contains(e));
+        filler.unfitted_rows.retain(|e| generated.contains(e));
     }
     trim(state, &f, out);
     drop_beyond(state, &f, out);
@@ -272,9 +277,10 @@ fn covers(state: &AppState, entry: EntryId, start: NaiveDateTime, block: NaiveDa
 /// AU25: the cut of a hand-over fade of `fade_ms` that starts with the
 /// filler's song at `position_secs` (the engine's position, in track
 /// seconds): what is left of the song after the fade, when that is more
-/// than `automation.max_fade_cut_secs` (the music ran late after the
-/// queue was fitted: a stalling output, a seek, a wrong length).
-pub fn hand_over_cut(state: &AppState, position_secs: f64, fade_ms: u32) -> Option<f64> {
+/// than `automation.max_fade_cut_secs`. It is planned when the song was
+/// taken because none fitted; otherwise the music ran late after the
+/// queue was fitted (a stalling output, a seek, a wrong length).
+pub fn hand_over_cut(state: &AppState, position_secs: f64, fade_ms: u32) -> Option<HandOverCut> {
     let f = state.filler.as_ref()?;
     let entry = state
         .players
@@ -287,8 +293,21 @@ pub fn hand_over_cut(state: &AppState, position_secs: f64, fade_ms: u32) -> Opti
         .play_range(state.config.players.use_cue_markers)
         .known_end()
         .filter(|e| e.is_finite())?;
-    let cut = end - position_secs - f64::from(fade_ms) / 1000.0;
-    (cut > f64::from(state.config.automation.max_fade_cut_secs)).then_some(cut)
+    let secs = end - position_secs - f64::from(fade_ms) / 1000.0;
+    (secs > f64::from(state.config.automation.max_fade_cut_secs)).then(|| HandOverCut {
+        secs,
+        planned: f.unfitted_rows.contains(&entry),
+    })
+}
+
+/// AU25: a cut beyond the maximum at the filler's hand-over.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct HandOverCut {
+    /// What is left of the song after the fade, in seconds.
+    pub secs: f64,
+    /// The song was taken because no song fitted (the one that cuts
+    /// least): the cut was known when it was chosen.
+    pub planned: bool,
 }
 
 /// AU24, AU25: what the filler's last song must reach, the coming
@@ -576,6 +595,7 @@ fn top_up(state: &mut AppState) {
     let mut added = Vec::new();
     let mut starved = false;
     let mut unfitted = 0;
+    let mut unfitted_rows = Vec::new();
     while added.len() < MAX_ADDED_PER_SETTLE
         && match horizon {
             Some(h) => end < h && !covered,
@@ -608,6 +628,9 @@ fn top_up(state: &mut AppState) {
         };
         unfitted += u64::from(picked.unfitted);
         let entry = state.ids.entry();
+        if picked.unfitted {
+            unfitted_rows.push(entry);
+        }
         if let Some(list) = state.playlists.get_mut(f.playlist) {
             list.entries
                 .push(crate::playlist::PlaylistEntry::new(entry, picked.track));
@@ -634,6 +657,7 @@ fn top_up(state: &mut AppState) {
         filler.rewind.extend(added.iter().cloned());
         filler.starved = starved && ahead.is_empty() && added.is_empty();
         filler.unfitted += unfitted;
+        filler.unfitted_rows.extend(unfitted_rows);
     }
     if player_next_empty
         && let Some(first) = added.first().map(|(e, _)| *e)

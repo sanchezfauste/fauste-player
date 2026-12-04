@@ -9,6 +9,7 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use crate::support::capture;
 use fp_backends::{OfflineBackend, OfflineDevice, StreamConfig};
 use fp_engine::atomic::AtomicF32;
 use fp_engine::bus::{Bus, BusHealth, BusKey, BusTiming};
@@ -435,40 +436,6 @@ fn a_rate_the_device_refuses_is_still_remembered() {
     assert_eq!(bus.sample_rate(), 48_000);
     assert!(!bus.reopen_at(44_100, t0, &mut bus.busy_budget(true)));
     assert_eq!(device.open_attempts() - before, tried);
-}
-
-#[derive(Clone, Default)]
-struct Lines(Arc<std::sync::Mutex<Vec<u8>>>);
-
-impl std::io::Write for Lines {
-    fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
-        self.0.lock().unwrap().extend_from_slice(b);
-        Ok(b.len())
-    }
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
-}
-
-impl Lines {
-    fn count(&self, needle: &str) -> usize {
-        String::from_utf8_lossy(&self.0.lock().unwrap())
-            .lines()
-            .filter(|l| l.contains(needle))
-            .count()
-    }
-}
-
-/// Runs `f` with this thread's log lines captured.
-fn capture<T>(f: impl FnOnce() -> T) -> (T, Lines) {
-    let lines = Lines::default();
-    let writer = lines.clone();
-    let subscriber = tracing_subscriber::fmt()
-        .with_writer(move || writer.clone())
-        .with_ansi(false)
-        .finish();
-    let out = tracing::subscriber::with_default(subscriber, f);
-    (out, lines)
 }
 
 /// A bus whose device was lost at `t0` and is plugged in again.

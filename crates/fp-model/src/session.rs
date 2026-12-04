@@ -336,6 +336,7 @@ fn restore_filler(state: &mut AppState, saved: Option<crate::filler::FillerSessi
         starved: false,
         current_since: None,
         unfitted: 0,
+        unfitted_rows: std::collections::HashSet::new(),
         fitted_for: None,
         paused_since: None,
         rewind: std::collections::HashMap::new(),

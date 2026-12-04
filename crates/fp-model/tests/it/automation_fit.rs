@@ -430,6 +430,37 @@ mod before_a_block {
         );
     }
 
+    /// AU25: a hand-over that cuts the song the filler took because no
+    /// song fitted was planned; the music did not run late.
+    #[test]
+    fn a_cut_of_the_song_that_cuts_least_is_planned() {
+        let mut r = Rig::new(vec![(11, 0, vec![song(1)])]);
+        r.s.config.players.auto_segue = false;
+        for n in 1..=40u64 {
+            r.s.library.get_mut(TrackId(n)).unwrap().duration_secs = 700.0;
+        }
+        r.at_hms(10, 0, 0);
+        r.apply(Command::StartAutomation);
+        run(&mut r, hms(10, 0, 0), hms(10, 59, 50), 0.0);
+        assert!(r.s.filler.as_ref().unwrap().unfitted >= 1);
+        let cut = fp_model::filler::hand_over_cut(&r.s, 0.0, 2_000).expect("a cut");
+        assert!(cut.planned, "{cut:?}");
+    }
+
+    /// A queue that fitted and still cuts beyond the maximum ran late.
+    #[test]
+    fn a_cut_of_a_song_that_fitted_is_not_planned() {
+        let mut r = Rig::new(vec![(11, 0, vec![song(1)])]);
+        r.s.config.players.auto_segue = false;
+        varied(&mut r);
+        r.at_hms(10, 40, 0);
+        r.apply(Command::StartAutomation);
+        run(&mut r, hms(10, 40, 0), hms(10, 59, 50), 0.0);
+        assert_eq!(r.s.filler.as_ref().unwrap().unfitted, 0);
+        let cut = fp_model::filler::hand_over_cut(&r.s, 0.0, 2_000).expect("a cut");
+        assert!(!cut.planned, "{cut:?}");
+    }
+
     #[test]
     fn nothing_fits_counts_once_per_pick() {
         // Every song is 700 s: the row before the block starts 98 s before
@@ -466,7 +497,7 @@ fn the_hand_over_cut_is_measured_from_the_real_position() {
     let fade_ms = 2_000;
     let at = |left_after_fade: f64| end - 2.0 - left_after_fade;
     let cut = fp_model::filler::hand_over_cut(&r.s, at(52.0), fade_ms).expect("a cut");
-    assert!((cut - 52.0).abs() < 1e-6, "{cut}");
+    assert!((cut.secs - 52.0).abs() < 1e-6, "{cut:?}");
     assert_eq!(
         fp_model::filler::hand_over_cut(&r.s, at(29.0), fade_ms),
         None

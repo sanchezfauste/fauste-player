@@ -1236,3 +1236,90 @@ fn the_conductor_ticks_automation() {
         track
     );
 }
+
+/// AU25: a hand-over that cuts the music fill's song beyond the maximum is
+/// information when the song was taken because none fitted, and a warning
+/// when the music ran late.
+#[test]
+fn a_hand_over_cut_is_planned_only_when_no_song_fitted() {
+    let planned = "as planned: no song fitted";
+    let late = "the music ran late";
+    // Songs of 600 s: a block 60 s away fits none of them.
+    let lines = hand_over_after(60);
+    assert_eq!(
+        (lines.count(planned), lines.count(late)),
+        (1, 0),
+        "{}",
+        lines.text()
+    );
+    // A block 600 s away fits the first one exactly.
+    let lines = hand_over_after(600);
+    assert_eq!(
+        (lines.count(planned), lines.count(late)),
+        (0, 1),
+        "{}",
+        lines.text()
+    );
+}
+
+/// Automation starts at 10:00 with songs of 600 s and a block `secs`
+/// later; the clock then jumps to the block while the engine is still at
+/// the start of the song, so the hand-over cuts most of it.
+fn hand_over_after(secs: u32) -> support::Lines {
+    use fp_model::local_time::TimeOfDay;
+    use fp_model::schedule::{Block, Item};
+    let ((), lines) = support::capture(|| {
+        let mut state = model(1, 3);
+        for t in state.library.ids() {
+            state.library.get_mut(t).unwrap().duration_secs = 600.0;
+        }
+        fp_model::rotation::ensure_default(&mut state, "Music");
+        let filler_player = {
+            fp_model::filler::ensure(&mut state, "Music filler");
+            state.filler.as_ref().unwrap().player
+        };
+        fp_model::automation::ensure(&mut state, "Schedule");
+        fp_model::schedule::ensure_default(&mut state, "Base");
+        let base = state.schedule.templates()[0].id;
+        let track = state.library.ids()[0];
+        // A day ahead: the conductor's first look is at the real clock.
+        let local = (chrono::Local::now().date_naive() + chrono::Days::new(2))
+            .and_hms_opt(10, 0, 0)
+            .unwrap();
+        let wall = fp_model::WallTime(local.and_utc().timestamp_millis());
+        let (mut c, handle, _device, now) = offline_conductor(state);
+        c.tick_at(now, wall, local);
+        let start = TimeOfDay::hms(10, secs / 60, secs % 60).unwrap();
+        assert!(handle.send(Command::AddBlock {
+            template: base,
+            start
+        }));
+        c.tick_at(now, wall, local);
+        let id = c.state().schedule.template(base).unwrap().blocks[0].id;
+        let items = vec![Item::Track {
+            track,
+            time_critical: false,
+        }];
+        assert!(handle.send(Command::UpdateBlock {
+            template: base,
+            block: Block { id, start, items }
+        }));
+        assert!(handle.send(Command::StartAutomation));
+        c.tick_at(now, wall, local);
+        keep_up(&mut c, now);
+        c.tick_at(now, wall, local);
+        let filler = c.state().player(filler_player).unwrap();
+        assert_eq!(filler.transport, Transport::Playing);
+        // The clock runs to the block in ticks of 100 ms; the engine, never
+        // rendered, stays at the start of the song.
+        for tenth in 1..=secs * 10 {
+            let ms = i64::from(tenth) * 100;
+            c.tick_at(
+                now,
+                fp_model::WallTime(wall.0 + ms),
+                local + chrono::Duration::milliseconds(ms),
+            );
+        }
+    });
+    lines
+}

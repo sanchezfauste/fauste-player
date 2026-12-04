@@ -520,7 +520,10 @@ known lengths, a classic method.
   longer): as the conductor runs the automation's fade of the filler, it
   passes the engine's real position in the song to
   `filler::hand_over_cut`, which returns what is left after the fade when
-  that is beyond `max_fade_cut_secs`, and logs a warning with it. Far
+  that is beyond `max_fade_cut_secs` (a `HandOverCut`), and logs it: a
+  warning, or an information line when the row on air was taken because
+  none fitted (`FillerState::unfitted_rows`, runtime only, kept to the
+  generated rows), since that cut was planned. Far
   from the block (a gap of at least twice the pool's longest track plus
   the minimum) every known track leaves room, and the
   choice is the ordinary `pick`, so tracks of unknown length still play
