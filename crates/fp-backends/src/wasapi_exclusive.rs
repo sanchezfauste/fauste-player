@@ -85,6 +85,10 @@ struct Opened {
 }
 
 fn open_on_thread(endpoint: &str, config: StreamConfig) -> Result<Opened, BackendError> {
+    // COM is not closed when the thread ends: `wasapi::deinitialize` is
+    // unsafe (the crate forbids `unsafe`), and the multithreaded
+    // apartment the thread joined lives for the process anyway (cpal's
+    // threads join it too).
     let _ = wasapi::initialize_mta();
     let enumerator = DeviceEnumerator::new().map_err(unsupported)?;
     let device = enumerator
@@ -239,11 +243,9 @@ pub(crate) fn open(
                     );
                 }
                 drop(opened);
-                wasapi::deinitialize();
             }
             Err(e) => {
                 let _ = tx.send(Err(e));
-                wasapi::deinitialize();
             }
         })
         .map_err(|e| BackendError::Backend(e.to_string()))?;
