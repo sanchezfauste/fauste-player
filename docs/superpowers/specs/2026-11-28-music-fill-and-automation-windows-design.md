@@ -135,7 +135,12 @@ The maintainer chose 1 (2026-11-28).
     the search hides stays selected and its editor stays shown.
   - Right: the selected rotation's **Name** and its steps, exactly as in
     Settings today (source, At least, At most, Up, Down, Remove, Add
-    step, the deleted-category note).
+    step, the deleted-category note). The name, the source list and the
+    count sliders share one width, the column's up to 380 points, and
+    the count sliders' rails run to 10 (a larger count is typed) *(found
+    on air, 2026-12-04: a 260-point list and 100-point rails over 0–99
+    left the counts at the rail's left end)*. The Rules tab's sliders take
+    the same width.
   - With no rotation selected (first open), the default one is selected.
 - **MW3. Duplicate.** New: a copy of the selected rotation, named
   "<name> (copy)" (localised; a number is added when that name exists),

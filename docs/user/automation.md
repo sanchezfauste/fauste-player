@@ -232,7 +232,8 @@ the rotations stay).
 - **The chosen rotation:** its **Name**, then one row per **step**: where
   its tracks come from (a category with its subcategories, or *All* of a
   kind), how many it plays each time (**At least** 0–99, **At most**
-  1–99; at least 0 lets the step sit out some turns), **Up**, **Down** and
+  1–99; at least 0 lets the step sit out some turns; the sliders run to
+  10, and a larger count is typed into the box beside them), **Up**, **Down** and
   **Remove**. **Add step** adds one at the end. A step whose category was
   deleted says so. **New rotation** adds one that plays all music; the
   last rotation cannot be deleted.

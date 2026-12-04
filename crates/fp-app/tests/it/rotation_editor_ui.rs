@@ -167,3 +167,42 @@ fn restore_defaults_resets_the_automation_rules() {
         30
     );
 }
+
+/// The step's controls use their column: the source list as wide as the
+/// name box, and count sliders long enough to move a few steps visibly
+/// (a 0–99 rail of egui's 100 px left 1–3 at its left end).
+#[test]
+fn a_step_fills_its_column() {
+    let (h, _fake) = open(with_rotation());
+    let name = h
+        .query(
+            egui_kittest::kittest::by()
+                .role(Role::TextInput)
+                .value("Music"),
+        )
+        .unwrap()
+        .rect();
+    let source = h.get_by_label("All: Music").rect();
+    assert!(name.width() >= 300.0, "name {name:?}");
+    assert!(
+        (source.width() - name.width()).abs() <= 2.0,
+        "source {source:?}, name {name:?}"
+    );
+    for label in ["Step 1, at least", "Step 1, at most"] {
+        let slider = h.get_by_role_and_label(Role::Slider, label).rect();
+        assert!(slider.width() >= 180.0, "{label}: {slider:?}");
+        assert!(slider.right() <= name.right() + 2.0, "{label}: {slider:?}");
+    }
+}
+
+/// The Rules tab's sliders are as long as the steps' too.
+#[test]
+fn the_rules_sliders_fill_their_column() {
+    let (mut h, _fake) = open(with_rotation());
+    h.get_by_label("Rules").click();
+    h.run_steps(3);
+    let slider = h
+        .get_by_role_and_label(Role::Slider, "Same artist again after")
+        .rect();
+    assert!(slider.width() >= 180.0, "{slider:?}");
+}
