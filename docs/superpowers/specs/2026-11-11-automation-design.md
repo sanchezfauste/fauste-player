@@ -256,7 +256,10 @@ hand plays in full.
   music ran late after the queue was fitted: a stalling output, a seek, a
   wrong length), measured from where the song really is, logs a warning
   with the cut *(found on a long automation run,
-  2026-12-01: a 52 s cut left no trace)*. The fit
+  2026-12-01: a 52 s cut left no trace)*; the cut of a song taken because
+  none fitted was planned, and logs an information line that says so
+  instead *(found on air, 2026-12-04: four warnings a day blamed late
+  music for planned cuts)*. The fit
   and the separation rules (AU31–AU32) are both kept whenever possible
   *(maintainer, 2026-11-19)*: a song that fits while keeping them comes
   before one that fits better but breaks them. *(My call, plan 5: a greedy fit of known
