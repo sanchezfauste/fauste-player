@@ -88,6 +88,25 @@ impl LastOutcome {
         };
         self.0.swap(now, Ordering::AcqRel) != now
     }
+
+    /// Logs a promotion outcome when it changed; true when it was
+    /// refused, which the caller reports every time.
+    pub(crate) fn record<E: std::fmt::Display>(&self, outcome: Result<(), E>) -> bool {
+        match outcome {
+            Ok(()) => {
+                if self.changed(true) {
+                    tracing::info!("the PulseAudio client thread runs in real time");
+                }
+                false
+            }
+            Err(error) => {
+                if self.changed(false) {
+                    tracing::warn!(%error, "the PulseAudio client thread stays at normal priority");
+                }
+                true
+            }
+        }
+    }
 }
 
 impl<T> Drop for Promoter<T> {
@@ -140,6 +159,14 @@ mod tests {
         assert!(last.changed(true), "promoted after all");
         assert!(!last.changed(true));
         assert!(last.changed(false));
+    }
+
+    #[test]
+    fn every_refusal_is_reported_but_logged_once() {
+        let last = LastOutcome::new();
+        assert!(last.record(Err("denied")), "a refusal is reported");
+        assert!(last.record(Err("denied")), "and again at the next stream");
+        assert!(!last.record(Ok::<(), &str>(())), "a promotion is not");
     }
 
     #[test]
