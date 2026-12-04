@@ -586,12 +586,11 @@ impl CpalBackend {
         }
         let errors = Arc::clone(errors);
         let promoted = crate::rt_promote::Promoter::spawn(move |thread| {
-            match audio_thread_priority::promote_thread_to_real_time(thread, frames, rate) {
-                Ok(_) => tracing::info!("the PulseAudio client thread runs in real time"),
-                Err(error) => {
-                    tracing::warn!(%error, "the PulseAudio client thread stays at normal priority");
-                    errors.report(StreamErrorKind::RealtimeDenied);
-                }
+            // Each stream asks again; only a change is logged.
+            static LAST: crate::rt_promote::LastOutcome = crate::rt_promote::LastOutcome::new();
+            let outcome = audio_thread_priority::promote_thread_to_real_time(thread, frames, rate);
+            if LAST.record(outcome.map(|_| ())) {
+                errors.report(StreamErrorKind::RealtimeDenied);
             }
         });
         promoted

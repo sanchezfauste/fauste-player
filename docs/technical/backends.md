@@ -244,7 +244,10 @@ Nothing connects to a system until it is first used.
   (`rt_promote::Promoter`, thread `fp-rt-promote`): the first callback
   names its thread (`get_current_thread_info`, plain system calls) and
   wakes the helper, which asks rtkit (`promote_thread_to_real_time`) and
-  logs the outcome; a refusal is reported as `RealtimeDenied`. polkit
+  logs the outcome when it differs from the last stream's
+  (`rt_promote::LastOutcome`: a lost device reopened every few seconds
+  would repeat the refusal); a refusal is reported as `RealtimeDenied`
+  every time. polkit
   often refuses desktop applications (a process started from a systemd
   user unit belongs to no login session), so the shared buffer, not the
   priority, is what keeps such an output whole. `promote_thread_to_real_time`
