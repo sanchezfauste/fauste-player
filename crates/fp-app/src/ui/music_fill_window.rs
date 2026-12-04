@@ -14,7 +14,7 @@ use fp_model::{
 
 use super::app::{Scene, ViewState};
 use super::library::category_dialog::{KINDS, kind_key};
-use super::settings::{button, fitted_combo, labelled_row, note, row, slider, update};
+use super::settings::{button, fitted_combo, labelled_row, note, row, update};
 use super::theme;
 use super::widgets::{self, TileStyle, font};
 use super::window_frame::{self, FrameKeys, FrameSpec, FrameState};
@@ -27,6 +27,13 @@ const MIN_SIZE: egui::Vec2 = vec2(640.0, 420.0);
 /// The width of the list column (MW2).
 const LIST_WIDTH: f32 = 280.0;
 const TABS_HEIGHT: f32 = 36.0;
+/// The widest the editor's controls get: the name, a step's source and
+/// its counts, the rules' sliders, all one width.
+const CONTROL_WIDTH: f32 = 380.0;
+/// The end of a count slider's rail: counts are mostly small, and a rail
+/// over the whole range left them at its left end. A larger count
+/// (up to `STEP_MAX_RANGE`) is typed into its box.
+const COUNT_RAIL_END: u8 = 10;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub(crate) enum MusicFillTab {
@@ -219,41 +226,44 @@ fn rotations(ui: &mut Ui, scene: &Scene<'_>, st: &mut MusicFillUi) {
         .auto_shrink([false, false])
         .show(&mut list, |ui| {
             ui.set_width(LIST_WIDTH);
-            for r in rotations.iter() {
-                if !wanted.is_empty() && !fold(&r.name).contains(&wanted) {
-                    continue;
+            // Each row as wide as the list, its name at the left.
+            ui.with_layout(Layout::top_down_justified(Align::Min), |ui| {
+                for r in rotations.iter() {
+                    if !wanted.is_empty() && !fold(&r.name).contains(&wanted) {
+                        continue;
+                    }
+                    let mut text = r.name.clone();
+                    if Some(r.id) == default {
+                        text = format!("{text}  {}", icon::STAR);
+                    }
+                    if Some(r.id) == playing {
+                        text = format!("{text}  {}", icon::SPEAKER_HIGH);
+                    }
+                    let response = ui.selectable_label(
+                        st.selected == Some(r.id),
+                        RichText::new(text).font(font(13.0)),
+                    );
+                    // The name alone for assistive technology, with what the
+                    // glyphs say.
+                    let mut said = r.name.clone();
+                    if Some(r.id) == default {
+                        said = t.tr_args("music-fill-default", &[("name", said.into())]);
+                    }
+                    if Some(r.id) == playing {
+                        said = t.tr_args("music-fill-playing", &[("name", said.into())]);
+                    }
+                    let name = r.name.clone();
+                    let on = st.selected == Some(r.id);
+                    response.widget_info(|| {
+                        egui::WidgetInfo::selected(egui::Role::Button, true, on, name.clone())
+                    });
+                    response.clone().on_hover_text(said);
+                    if response.clicked() {
+                        st.selected = Some(r.id);
+                        st.name = None;
+                    }
                 }
-                let mut text = r.name.clone();
-                if Some(r.id) == default {
-                    text = format!("{text}  {}", icon::STAR);
-                }
-                if Some(r.id) == playing {
-                    text = format!("{text}  {}", icon::SPEAKER_HIGH);
-                }
-                let response = ui.selectable_label(
-                    st.selected == Some(r.id),
-                    RichText::new(text).font(font(13.0)),
-                );
-                // The name alone for assistive technology, with what the
-                // glyphs say.
-                let mut said = r.name.clone();
-                if Some(r.id) == default {
-                    said = t.tr_args("music-fill-default", &[("name", said.into())]);
-                }
-                if Some(r.id) == playing {
-                    said = t.tr_args("music-fill-playing", &[("name", said.into())]);
-                }
-                let name = r.name.clone();
-                let on = st.selected == Some(r.id);
-                response.widget_info(|| {
-                    egui::WidgetInfo::selected(egui::Role::Button, true, on, name.clone())
-                });
-                response.clone().on_hover_text(said);
-                if response.clicked() {
-                    st.selected = Some(r.id);
-                    st.name = None;
-                }
-            }
+            });
         });
     list.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
@@ -434,6 +444,79 @@ fn rules(ui: &mut Ui, scene: &Scene<'_>) {
     });
 }
 
+/// The longest value a rule shows (the track separation's maximum).
+const RULE_VALUE_WIDEST: &str = "10080 min";
+
+/// A rule's slider, as wide as the editor's other controls.
+fn slider<T: egui::emath::Numeric>(
+    ui: &mut Ui,
+    value: &mut T,
+    range: std::ops::RangeInclusive<T>,
+    step: f64,
+    suffix: &str,
+    label: &str,
+) -> bool {
+    let width = control_width(ui);
+    // One value width for every rule, so their rails line up.
+    sized_slider(ui, width, RULE_VALUE_WIDEST, |ui| {
+        super::settings::slider(ui, value, range, step, suffix, label)
+    })
+}
+
+/// How wide the editor's controls are in the column `ui` has.
+fn control_width(ui: &Ui) -> f32 {
+    ui.available_width().min(CONTROL_WIDTH)
+}
+
+/// Runs `add` (one slider) with its rail long enough that the slider and
+/// its value box (as wide as `widest`, its longest text) take `width`.
+fn sized_slider<R>(ui: &mut Ui, width: f32, widest: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let text = ui
+        .painter()
+        .layout_no_wrap(
+            widest.to_owned(),
+            egui::TextStyle::Body.resolve(ui.style()),
+            theme::TEXT,
+        )
+        .size()
+        .x;
+    let spacing = ui.spacing();
+    let value_box = (text + 2.0 * spacing.button_padding.x).max(spacing.interact_size.x);
+    let rail = (width - value_box - spacing.item_spacing.x).max(60.0);
+    ui.scope(|ui| {
+        ui.spacing_mut().slider_width = rail;
+        add(ui)
+    })
+    .inner
+}
+
+/// A step's count: the slider's rail ends at `COUNT_RAIL_END`, its box
+/// takes any count of `range`. Returns whether it changed.
+fn count_slider(
+    ui: &mut Ui,
+    value: &mut u8,
+    range: std::ops::RangeInclusive<u8>,
+    width: f32,
+    label: &str,
+) -> bool {
+    let (low, high) = (*range.start(), *range.end());
+    let rail = low..=COUNT_RAIL_END.clamp(low, high);
+    let widest = high.to_string();
+    let response = sized_slider(ui, width, &widest, |ui| {
+        ui.add(
+            egui::Slider::new(value, rail)
+                .step_by(1.0)
+                .clamping(egui::SliderClamping::Never)
+                .trailing_fill(true),
+        )
+    });
+    *value = (*value).clamp(low, high);
+    let owned = label.to_owned();
+    let v = f64::from(*value);
+    response.widget_info(|| egui::WidgetInfo::slider(true, v, owned.clone()));
+    response.changed()
+}
+
 fn music_step() -> RotationStep {
     RotationStep {
         source: StepSource::Kind(TrackKind::Music),
@@ -464,7 +547,7 @@ fn name_row(
             }
         };
         let response = ui
-            .add(egui::TextEdit::singleline(draft).desired_width(220.0))
+            .add(egui::TextEdit::singleline(draft).desired_width(control_width(ui)))
             .labelled_by(label);
         if response.lost_focus() && draft.trim() != rotation.name {
             scene.ctl.send(Command::UpdateRotation(Rotation {
@@ -489,15 +572,18 @@ fn steps(ui: &mut Ui, scene: &Scene<'_>, rotation: &Rotation) {
         let n = i + 1;
         let title = t.tr_args("settings-rotation-step", &[("n", n.into())]);
         row(ui, &title, None, |ui| {
+            let width = control_width(ui);
             ui.vertical(|ui| {
-                ui.spacing_mut().item_spacing = vec2(6.0, 4.0);
+                ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
+                // The source list as tall as the name box above it.
+                ui.spacing_mut().interact_size.y = 24.0;
                 let shown = source_name(scene, &step.source);
                 let mut chosen = None;
                 fitted_combo(
                     ui,
                     ("rotation-step-source", rotation.id.0, i),
                     shown,
-                    Some(260.0),
+                    Some(width),
                     |ui| {
                         for (source, name) in sources(scene) {
                             if ui.selectable_label(source == step.source, name).clicked() {
@@ -549,7 +635,8 @@ fn steps(ui: &mut Ui, scene: &Scene<'_>, rotation: &Rotation) {
                                     .color(theme::NEUTRAL_400),
                             ),
                         );
-                        slider(ui, value, range, 1.0, "", label)
+                        let rail = width - name_width - ui.spacing().item_spacing.x;
+                        count_slider(ui, value, range, rail, label)
                     })
                     .inner
                 };
