@@ -263,6 +263,14 @@ pub(crate) fn log_table(
         None => from_model,
     };
     let area = egui::Rect::from_min_max(ui.cursor().min, ui.max_rect().max);
+    // Near the body's top or bottom edge a drag scrolls it, as a playlist
+    // (operator feedback 4).
+    let drag_offset = super::table::drag_scroll_offset(
+        ui,
+        view_state.log_scroll.get(&playing).copied(),
+        view_state.files_pointed,
+        log_rows_dragged(ui.ctx()),
+    );
     let column = |i: usize| Column::exact(px.get(i).copied().unwrap_or(0.0).max(0.0)).clip(true);
     let mut builder = TableBuilder::new(ui)
         .id_salt(("schedule-list", template, playing))
@@ -307,7 +315,10 @@ pub(crate) fn log_table(
     {
         builder = builder.scroll_to_row(index, Some(Align::Center));
     }
-    builder
+    if let Some(offset) = drag_offset {
+        builder = builder.vertical_scroll_offset(offset);
+    }
+    let output = builder
         .header(super::table::HEADER_HEIGHT, |mut header| {
             for (key, right) in [
                 ("schedule-time", false),
@@ -344,9 +355,6 @@ pub(crate) fn log_table(
                         };
                         block_actions(scene, view_state, &response, header, playing);
                         select_on_click(view_state, &response, playing, r, template);
-                        drop_tracks(
-                            scene, view_state, &response, edits, *block, 0, false, playing,
-                        );
                         if view_state
                             .log_selection
                             .is_some_and(|s| s.log == playing && s.is_row(r, template))
@@ -354,7 +362,7 @@ pub(crate) fn log_table(
                             outline(&response);
                         }
                     }
-                    ScheduleRow::Item { item, what, .. } => {
+                    ScheduleRow::Item { item, .. } => {
                         let edits = target_of(template, item.date);
                         item_row(&mut row, scene, r);
                         let response = row.response();
@@ -370,12 +378,6 @@ pub(crate) fn log_table(
                                 index: item.index,
                             });
                         }
-                        // Nothing goes after a Music fill row (AU6).
-                        let fill = matches!(what, Item::Rotation { .. });
-                        drop_tracks(
-                            scene, view_state, &response, edits, item.block, item.index, !fill,
-                            playing,
-                        );
                         if view_state
                             .log_selection
                             .is_some_and(|s| s.log == playing && s.is_row(r, template))
@@ -386,6 +388,23 @@ pub(crate) fn log_table(
                 }
             });
         });
+    view_state.log_scroll.insert(
+        playing,
+        super::table::TableScroll::of(&output, ui.ctx().cumulative_pass_nr()),
+    );
+    drop_on_rows(
+        ui,
+        scene,
+        view_state,
+        Rows {
+            rows,
+            template,
+            log: playing,
+        },
+        &output,
+        &px,
+        area,
+    );
     // The row on air is scrolled to on a frame without a reveal.
     if scroll_now && reveal.is_none() {
         ui.data_mut(|d| d.insert_temp(memory, target));
@@ -705,83 +724,131 @@ fn block_actions(
     response.context_menu(|ui| menu(ui, view_state));
 }
 
-/// Library tracks dropped on a row go before it, into its block (AR17,
-/// AR19b), or after it on its lower half (as on a playlist), so a block's
-/// end takes them too; a header takes them at the block's start, and its
-/// insertion line is under it.
-#[allow(clippy::too_many_arguments)]
-fn drop_tracks(
+/// Whether something the Log's rows take is being dragged: library
+/// tracks, or one of its own rows.
+fn log_rows_dragged(ctx: &egui::Context) -> bool {
+    egui::DragAndDrop::has_payload_of_type::<DragTracks>(ctx)
+        || egui::DragAndDrop::has_payload_of_type::<DragLogItem>(ctx)
+}
+
+/// The rows of a table and what they edit.
+#[derive(Clone, Copy)]
+struct Rows<'a> {
+    rows: &'a [ScheduleRow],
+    template: Option<TemplateId>,
+    log: bool,
+}
+
+/// Where a drop at boundary `i` of `rows` (the top edge of row `i`;
+/// `rows.len()` is under the last row) lands: before an item, or at the
+/// end of the block above (so the space under the last row is the last
+/// block's end, as on a playlist). Nothing goes after a Music fill row
+/// (AU6), before the first header or into a locked place.
+fn drop_place(scene: &Scene<'_>, rows: Rows<'_>, i: usize) -> Option<Place> {
+    let place = match rows.rows.get(i) {
+        Some(ScheduleRow::Item { item, .. }) => {
+            (target_of(rows.template, item.date), item.block, item.index)
+        }
+        _ => match rows.rows.get(i.checked_sub(1)?)? {
+            ScheduleRow::Block { date, block, .. } => (target_of(rows.template, *date), *block, 0),
+            ScheduleRow::Item {
+                what: Item::Rotation { .. },
+                ..
+            } => return None,
+            ScheduleRow::Item { item, .. } => (
+                target_of(rows.template, item.date),
+                item.block,
+                item.index + 1,
+            ),
+        },
+    };
+    (!locked(scene, place.0, place.1, place.2)).then_some(place)
+}
+
+/// Drops on a Log, template or date table (AR17, AR19b), as on a playlist
+/// (Q4): the place comes from the pointer and the body's geometry, never
+/// from the row under it, so the boundary between two rows, and the space
+/// under the last one, take a drop. Library tracks and files from the
+/// system are inserted there; a row moves there within its own date or
+/// template. A read-only plan (today's or a past date's in the Automation
+/// window, drawn disabled; windows spec AW3) takes nothing.
+fn drop_on_rows(
+    ui: &Ui,
     scene: &Scene<'_>,
     view_state: &mut ViewState,
-    response: &egui::Response,
-    target: EditTarget,
-    block: fp_model::BlockId,
-    index: usize,
-    item: bool,
-    log: bool,
+    rows: Rows<'_>,
+    output: &egui::scroll_area::ScrollAreaOutput<()>,
+    px: &[f32],
+    area: egui::Rect,
 ) {
-    let r = response.rect;
-    let ctx = &response.ctx;
-    let pointer = ctx
-        .pointer_hover_pos()
-        .or_else(|| ctx.pointer_interact_pos());
-    let after = item && pointer.is_some_and(|p| p.y > r.center().y);
-    let index = index + usize::from(after);
-    // Files from the system go where the pointer is, on this row's own
-    // layer (not under a window over it), as on a playlist (Q4.6).
-    let files_here =
-        pointer.is_some_and(|p| r.contains(p) && ctx.layer_id_at(p) == Some(response.layer_id));
-    // A read-only plan (today's or a past date's in the Automation window,
-    // drawn disabled; windows spec AW3) takes nothing, as a locked row.
-    if locked(scene, target, block, index) || !response.enabled() {
-        if files_here {
-            view_state.file_drop_refused = true;
-        }
-        return;
+    let ctx = ui.ctx();
+    let body = output.inner_rect;
+    // While a trackpad overscrolls the rows are drawn at the unclamped
+    // offset: the drop geometry follows what is on screen.
+    let drawn_y = output.state.unclamped_offset().y;
+    // A window over the table hides the rows under it.
+    let layer = ui.layer_id();
+    let pointer = super::table::drop_pointer(ctx).filter(|p| {
+        ctx.layer_id_at(*p)
+            .unwrap_or_else(egui::LayerId::background)
+            == layer
+    });
+    let grab = ui.style().interaction.resize_grab_radius_side;
+    let row_height = super::table::ROW_HEIGHT;
+    let boundary = pointer
+        .filter(|p| !table_layout::on_column_edge(px, area.left(), grab, p.x))
+        .and_then(|p| table_layout::drop_index(body, drawn_y, row_height, rows.rows.len(), p));
+    let place = boundary
+        .filter(|_| ui.is_enabled())
+        .and_then(|i| drop_place(scene, rows, i));
+    // Files from the system go where the pointer is (Q4.6).
+    match place {
+        Some(place) => view_state.log_file_drop = Some(place),
+        None if pointer.is_some_and(|p| area.contains(p)) => view_state.file_drop_refused = true,
+        None => {}
     }
-    if files_here {
-        view_state.log_file_drop = Some((target, block, index));
-    }
-    let files_hovering = ctx.input(|i| !i.raw.hovered_files.is_empty());
+    let row = egui::DragAndDrop::payload::<DragLogItem>(ctx);
+    let tracks = egui::DragAndDrop::payload::<DragTracks>(ctx);
+    let files = ctx.input(|i| !i.raw.hovered_files.is_empty());
     // A row only moves within its own date or template: elsewhere no
     // insertion line promises a drop.
-    if (files_here && files_hovering)
-        || response.dnd_hover_payload::<DragTracks>().is_some()
-        || response
-            .dnd_hover_payload::<DragLogItem>()
-            .is_some_and(|from| from.target == target)
-    {
-        // A header takes them at its block's start: the line goes under
-        // it, never on the previous block's end.
-        let y = if after || !item {
-            r.bottom() - 1.0
-        } else {
-            r.top()
-        };
-        response
-            .ctx
-            .layer_painter(egui::LayerId::new(egui::Order::Foreground, response.id))
-            .hline(r.x_range(), y, egui::Stroke::new(2.0, theme::ACCENT));
+    let place = place.filter(|p| row.as_ref().is_none_or(|r| r.target == p.0));
+    let (Some(i), Some(place)) = (boundary, place) else {
+        return;
+    };
+    if row.is_none() && tracks.is_none() && !files {
+        return;
     }
-    // A row dragged here moves before this row (same date or template).
-    // `dnd_release_payload` takes the payload whatever its type: ask for
-    // the type being dragged only.
-    let row_dragged = egui::DragAndDrop::has_payload_of_type::<DragLogItem>(&response.ctx);
-    if row_dragged
-        && let Some(from) = response.dnd_release_payload::<DragLogItem>()
-        && from.target == target
-        && (from.block, from.index) != (block, index)
-    {
-        send_edit(
-            scene,
-            target,
-            LogEdit::Move {
-                from: (from.block, from.index),
-                to: (block, index),
-            },
+    if let Some(y) = table_layout::boundary_y(body, drawn_y, row_height, i) {
+        // The last boundary's line sits inside the body.
+        let top = if i > 0 && i == rows.rows.len() {
+            y - 2.0
+        } else {
+            y
+        };
+        ui.painter().with_clip_rect(body).rect_filled(
+            egui::Rect::from_min_size(egui::pos2(body.left(), top), vec2(body.width(), 2.0)),
+            0.0,
+            theme::ACCENT,
         );
     }
-    if !row_dragged && let Some(payload) = response.dnd_release_payload::<DragTracks>() {
+    if !ui.input(|i| i.pointer.any_released()) {
+        return;
+    }
+    let (target, block, index) = place;
+    if let Some(from) = row {
+        // Back where it was: nothing moves.
+        if from.block != block || (index != from.index && index != from.index + 1) {
+            send_edit(
+                scene,
+                target,
+                LogEdit::Move {
+                    from: (from.block, from.index),
+                    to: (block, index),
+                },
+            );
+        }
+    } else if let Some(payload) = tracks {
         let items = payload
             .tracks
             .iter()
@@ -790,7 +857,7 @@ fn drop_tracks(
                 time_critical: false,
             })
             .collect();
-        insert_at(scene, view_state, log, (target, block, index), items);
+        insert_at(scene, view_state, rows.log, place, items);
     }
 }
 

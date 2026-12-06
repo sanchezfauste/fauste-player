@@ -50,9 +50,10 @@ day only: the template stays as it is.
   free one already filled in. When the column is too narrow for all of them, the ones
   that do not fit are behind **⋯**.
 - Drag tracks from the library, or audio files from your file manager,
-  onto a row to put them before it (or
-  after it, on the row's lower half, as on a playlist: that is how they
-  go at a block's end), and drag rows within the same day to move them.
+  onto the list, and drag rows within the same day to move them. As on a
+  playlist, they go where the line shows: between two rows, and under
+  the last row for the end of the last block. Near the list's top or
+  bottom edge the list scrolls by itself while you drag.
   The row you add is selected and scrolled into view, so the next one
   you add goes below it.
 - Right-click a row for **Hard start** and **Remove from today's log**.
@@ -60,9 +61,8 @@ day only: the template stays as it is.
   **Category track…** or a **Music fill (rotation)…** at the end of that
   block, or for **Change time…**, **Remove block** and, on a changed
   block, **Back to the template**.
-- While you drag over a block header, the line under it shows that the
-  drop goes at the start of that block; to put rows at the end of the
-  block above, drop them on the lower half of its last row.
+- Over a block header, the upper half puts the rows at the end of the
+  block above and the lower half at the start of that block.
 - What already played, the item on air and past days cannot be changed.
   A change to the block on air takes effect after the item on air.
 
@@ -134,7 +134,7 @@ A template's or a date's list is the same list as the Log column, and
 you change it the same way:
 the buttons at its bottom (Track…, Category track…, Music fill
 (rotation)…, Block…, which add below the row you select), tracks dragged from the library (or files from your file
-manager) onto a row, rows dragged to
+manager) onto the list, rows dragged to
 move them, the right-click menu of rows and the block headers' menu. It never
 plays, and the window can stay open beside the library.
 

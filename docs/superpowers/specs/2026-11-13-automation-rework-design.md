@@ -290,12 +290,14 @@ and the Edit button.
   A Music fill item stays the last item of its block (the automation
   spec's model rule); adding one where another exists replaces it.
 - **AR19b. Where a drop or an added row goes** *(my calls; plan 4
-  ruling)*. Before the row it lands on, in that row's block, or after it
-  when it lands on the row's lower half (as on a playlist), so a block's
-  end takes a drop too; on a block header: at the block's start, with the
-  insertion line drawn under the header (not on its top edge, which reads
-  as the end of the block above); never
-  after a Music fill row. A row dragged onto another date's rows does not
+  ruling; amended 2026-12-06)*. As on a playlist (operator feedback 4
+  Q4): the place is the boundary between two rows nearest the pointer,
+  from the list's geometry, never from the row under it. Before an item,
+  in its block; on the boundary above a block header, at the end of the
+  block above; under the header, at its block's start; under the last
+  row, at the end of the last block; never after a Music fill row, nor
+  above the first header. While a row or tracks are dragged the list
+  scrolls by itself near its top and bottom edges, as a playlist. A row dragged onto another date's rows does not
   move (no insertion line is shown there). With nothing selected (AR19c), Add puts its item at the end
   of next's block (before its Music fill row), never in a block that
   already played. A refused edit changes nothing. Editing the
