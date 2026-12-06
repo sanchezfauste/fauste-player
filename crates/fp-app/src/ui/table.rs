@@ -65,10 +65,20 @@ impl TableScroll {
     pub(crate) fn current(self, pass: u64) -> Option<Self> {
         (pass.saturating_sub(self.pass) <= 1).then_some(self)
     }
+
+    /// The body a table's scroll area left this pass.
+    pub(crate) fn of<R>(output: &egui::scroll_area::ScrollAreaOutput<R>, pass: u64) -> Self {
+        Self {
+            body: output.inner_rect,
+            offset: output.state.clamped_offset().y,
+            max: (output.content_size.y - output.inner_rect.height()).max(0.0),
+            pass,
+        }
+    }
 }
 
 /// The scroll offset of a table body this frame while something it accepts
-/// (an entry, or files from the system) is dragged over it, or `None` to
+/// (`rows`: rows it takes, or files from the system) is dragged over it, or `None` to
 /// leave the offset alone. Near the top or bottom edge the body scrolls by
 /// itself, faster the closer the pointer is to the edge; the wheel, which
 /// egui ignores while a widget is dragged, scrolls it too. A column header
@@ -76,10 +86,15 @@ impl TableScroll {
 /// has moved since files from the system began hovering the window: until
 /// then its position is stale (no pointer events come with the files on
 /// some platforms) and the files do not scroll the table.
-fn drag_scroll_offset(ui: &mut Ui, last: Option<TableScroll>, files_pointed: bool) -> Option<f32> {
+pub(crate) fn drag_scroll_offset(
+    ui: &mut Ui,
+    last: Option<TableScroll>,
+    files_pointed: bool,
+    rows: bool,
+) -> Option<f32> {
     let ctx = ui.ctx().clone();
     let last = last?.current(ctx.cumulative_pass_nr())?;
-    let entry_drag = rows_dragged(&ctx);
+    let entry_drag = rows;
     let file_drag = files_pointed && ui.input(|i| !i.raw.hovered_files.is_empty());
     if !entry_drag && !file_drag {
         return None;
@@ -304,6 +319,7 @@ pub(crate) fn track_table(
         ui,
         view_state.table_scroll.get(&player).copied(),
         view_state.files_pointed,
+        rows_dragged(ui.ctx()),
     );
     let mut builder = TableBuilder::new(ui)
         .id_salt(("tracks", player.0))
@@ -629,18 +645,12 @@ pub(crate) fn track_table(
     // never from the widget under it, and belongs to this table alone: it is
     // keyed by player and playlist.
     let body_rect = output.inner_rect;
-    let scroll_y = output.state.clamped_offset().y;
     // While a trackpad overscrolls (rubber-banding) the rows are drawn at the
     // unclamped offset: the drop geometry follows what is on screen.
     let drawn_y = output.state.unclamped_offset().y;
     view_state.table_scroll.insert(
         player,
-        TableScroll {
-            body: body_rect,
-            offset: scroll_y,
-            max: (output.content_size.y - body_rect.height()).max(0.0),
-            pass: ui.ctx().cumulative_pass_nr(),
-        },
+        TableScroll::of(&output, ui.ctx().cumulative_pass_nr()),
     );
     let grab = ui.style().interaction.resize_grab_radius_side;
     // A floating window over the table (the CUE window) hides the rows
@@ -1119,7 +1129,7 @@ pub(crate) fn rows_dragged(ctx: &egui::Context) -> bool {
 /// touch in the frame it is released (egui-winit sends `PointerGone` with
 /// it), which clears the hover position; the interaction position outlives
 /// it for that frame, so the entry lands where the line showed.
-fn drop_pointer(ctx: &egui::Context) -> Option<egui::Pos2> {
+pub(crate) fn drop_pointer(ctx: &egui::Context) -> Option<egui::Pos2> {
     ctx.input(|i| i.pointer.hover_pos().or_else(|| i.pointer.interact_pos()))
 }
 

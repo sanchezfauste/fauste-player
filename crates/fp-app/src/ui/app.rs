@@ -227,6 +227,9 @@ pub(crate) struct ViewState {
     /// frame, by player (as egui keys the table's scroll state): a drag over
     /// it scrolls it from there.
     pub(crate) table_scroll: HashMap<PlayerId, super::table::TableScroll>,
+    /// The same for the Log (`true`) and the Automation window's plan
+    /// (`false`).
+    pub(crate) log_scroll: HashMap<bool, super::table::TableScroll>,
     /// Whether the pointer has moved since files from the system began
     /// hovering the window: until then its position is stale (no pointer
     /// events come with the files on some platforms).

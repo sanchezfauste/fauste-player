@@ -856,3 +856,209 @@ fn the_shortcut_does_nothing_while_the_plans_dialog_is_open() {
     assert!(fake.state.load().windows.automation.open);
     assert!(h.query_by_label("OK").is_some(), "the dialog stays");
 }
+
+/// "Base" with a second block at 11:00 holding "Station ID", after the
+/// 10:00 one: (state, base, 10:00 block, 11:00 block).
+fn with_two_blocks() -> (AppState, TemplateId, fp_model::BlockId, fp_model::BlockId) {
+    let (mut s, base, _) = with_templates();
+    let mut t = fp_model::Track::new(fp_model::TrackId(9001), "/m/id.wav".into());
+    t.title = "Station ID".into();
+    t.duration_secs = 5.0;
+    s.library.insert(t);
+    let start = fp_model::local_time::TimeOfDay::hms(11, 0, 0).unwrap();
+    apply(
+        &mut s,
+        Command::AddBlock {
+            template: base,
+            start,
+        },
+    )
+    .unwrap();
+    let blocks = s.schedule.template(base).unwrap().blocks.clone();
+    let first = blocks[0].id;
+    let last = blocks[1].id;
+    apply(
+        &mut s,
+        Command::UpdateBlock {
+            template: base,
+            block: Block {
+                id: last,
+                start,
+                items: vec![Item::Track {
+                    track: fp_model::TrackId(9001),
+                    time_critical: false,
+                }],
+            },
+        },
+    )
+    .unwrap();
+    (s, base, first, last)
+}
+
+fn press(h: &mut egui_kittest::Harness<'_, fp_app::ui::app::AppUi>, pos: egui::Pos2, down: bool) {
+    h.event(egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed: down,
+        modifiers: egui::Modifiers::NONE,
+    });
+}
+
+/// Presses at `from`, moves to `to` in steps and releases there.
+fn drag(
+    h: &mut egui_kittest::Harness<'_, fp_app::ui::app::AppUi>,
+    from: egui::Pos2,
+    to: egui::Pos2,
+) {
+    h.event(egui::Event::PointerMoved(from));
+    h.run_steps(1);
+    press(h, from, true);
+    h.run_steps(1);
+    for step in 1..=10 {
+        let t = step as f32 / 10.0;
+        h.event(egui::Event::PointerMoved(from + (to - from) * t));
+        h.run_steps(1);
+    }
+    press(h, to, false);
+    h.run_steps(3);
+}
+
+/// As on a player: the empty space under the last row is the end of the
+/// list, so the last block's end takes a drop.
+#[test]
+fn tracks_dropped_below_the_last_row_go_to_the_last_blocks_end() {
+    let (s, base, _, last) = with_two_blocks();
+    let (mut h, fake) = open(s, EditTarget::Template(base));
+    fake.take_sent();
+    let at = h.get_by_label_contains("Station ID").rect().left_bottom() + egui::vec2(4.0, 40.0);
+    h.event(egui::Event::PointerMoved(at));
+    h.run();
+    fp_app::ui::app::AppUi::start_track_drag(&h.ctx, vec![fp_model::TrackId(1)]);
+    h.run();
+    press(&mut h, at, false);
+    h.run();
+    assert_eq!(
+        edits(&fake.take_sent()),
+        vec![(
+            EditTarget::Template(base),
+            LogEdit::Insert {
+                block: last,
+                index: 1,
+                items: vec![Item::Track {
+                    track: fp_model::TrackId(1),
+                    time_critical: false,
+                }],
+            }
+        )]
+    );
+}
+
+#[test]
+fn a_row_dragged_below_the_last_row_moves_to_the_last_blocks_end() {
+    let (s, base, first, last) = with_two_blocks();
+    let (mut h, fake) = open(s, EditTarget::Template(base));
+    fake.take_sent();
+    let from = h.get_by_label_contains("Top of the Hour").rect().center();
+    let to = h.get_by_label_contains("Station ID").rect().left_bottom() + egui::vec2(4.0, 40.0);
+    drag(&mut h, from, to);
+    assert_eq!(
+        edits(&fake.take_sent()),
+        vec![(
+            EditTarget::Template(base),
+            LogEdit::Move {
+                from: (first, 0),
+                to: (last, 1),
+            }
+        )]
+    );
+}
+
+/// The upper half of a block header is the end of the block above it.
+#[test]
+fn a_row_dropped_on_a_headers_upper_half_goes_to_the_block_above() {
+    let (s, base, first, last) = with_two_blocks();
+    let (mut h, fake) = open(s, EditTarget::Template(base));
+    fake.take_sent();
+    let from = h.get_by_label_contains("Station ID").rect().center();
+    // The header's time ("11:00"; its item's is "11:00:00").
+    let header = h.get_by_label("11:00").rect();
+    let to = egui::pos2(from.x, header.center().y - 4.0);
+    drag(&mut h, from, to);
+    assert_eq!(
+        edits(&fake.take_sent()),
+        vec![(
+            EditTarget::Template(base),
+            LogEdit::Move {
+                from: (last, 0),
+                to: (first, 1),
+            }
+        )]
+    );
+}
+
+/// As a playlist (operator feedback 4): a row held near the bottom edge of
+/// a long plan scrolls it, so a row can go where it does not show yet.
+#[test]
+fn holding_a_row_near_the_plans_bottom_edge_scrolls_it() {
+    let (mut s, base, _) = with_templates();
+    let block = s.schedule.template(base).unwrap().blocks[0].id;
+    let items = (0..60)
+        .map(|n| {
+            let id = fp_model::TrackId(9100 + n);
+            let mut t = fp_model::Track::new(id, format!("/m/{n}.wav").into());
+            t.title = format!("Item {n}");
+            t.duration_secs = 5.0;
+            s.library.insert(t);
+            Item::Track {
+                track: id,
+                time_critical: false,
+            }
+        })
+        .collect();
+    apply(
+        &mut s,
+        Command::UpdateBlock {
+            template: base,
+            block: Block {
+                id: block,
+                start: fp_model::local_time::TimeOfDay::hms(10, 0, 0).unwrap(),
+                items,
+            },
+        },
+    )
+    .unwrap();
+    let (mut h, _fake) = open(s, EditTarget::Template(base));
+    let last_built = |h: &egui_kittest::Harness<'_, fp_app::ui::app::AppUi>| {
+        (0..60)
+            .rev()
+            .find_map(|n| {
+                h.query_by_label(&format!("Item {n}"))
+                    .map(|r| (n, r.rect()))
+            })
+            .unwrap()
+    };
+    let (before, _) = last_built(&h);
+    assert!(before < 59, "the plan is longer than the window");
+    let from = h.get_by_label("Item 0").rect().center();
+    // The table builds a row or so under its body: two rows up is inside
+    // it, near its bottom edge.
+    let near = h.get_by_label(&format!("Item {}", before - 2)).rect();
+    let near_bottom = egui::pos2(from.x, near.center().y);
+    h.event(egui::Event::PointerMoved(from));
+    h.run_steps(1);
+    press(&mut h, from, true);
+    h.run_steps(1);
+    for step in 1..=10 {
+        let t = step as f32 / 10.0;
+        h.event(egui::Event::PointerMoved(from + (near_bottom - from) * t));
+        h.run_steps(1);
+    }
+    h.run_steps(50);
+    let (after, _) = last_built(&h);
+    assert!(
+        after > before,
+        "rows below came into view: {after} > {before}"
+    );
+    press(&mut h, near_bottom, false);
+    h.run_steps(3);
+}
