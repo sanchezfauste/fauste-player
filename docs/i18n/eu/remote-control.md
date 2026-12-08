@@ -91,6 +91,26 @@ Bezero batek hau egin dezake:
   begizta, esklusiboa); markatzaileak ezarri edo berrezarri; pista bat
   [ozentasun-normalizaziotik](loudness.md) kanpo utzi edo doitu.
 
+- [automatizazioa](automation.md) exekutatu: **Programazioa** eta
+  **Musika-betegarria** zutabeak beste batzuk bezalako erreproduzitzaileak
+  dira (`role` `log` eta `music_fill`, zenbakirik gabe). Programazioko
+  Erreproduzitu aukerak automatizazioa abiarazten du; bertako Pausatu,
+  Gelditu, Itzaltzearekin gelditu edo Gelditu amaieran aukerek gelditu
+  egiten dute, pantailan bezala. `GET /api/v1/automation` aukerak dio
+  martxan dagoen, zer datorren eta noiz hasten den hurrengo blokea;
+  `GET /api/v1/automation/log` aukerak Programazioaren errenkadak
+  zerrendatzen ditu beren ordu eta egoerekin;
+  `PUT /api/v1/automation/next` aukerak Programazioaren hurrengo elementua
+  aukeratzen du eta `DELETE` aukerak erlojuari itzultzen dio;
+  `PUT /api/v1/automation/rotation` aukerak musika-betegarriak jotzen duen
+  errotazioa aldatzen du; eta `GET /api/v1/automation/as-run` aukerak gaur
+  eta atzo airera atera dena eta galdu dena ematen du;
+- gaurko edo geroagoko data baten Programazioa editatu, pantailan bezala:
+  pistak, kategoriak edo musika-betegarri bat gehitu, elementuak kendu edo
+  mugitu, ordu finkoa markatu, bloke bat mugitu, gehitu, kendu edo
+  leheneratu (`POST /api/v1/automation/log/<date>/edits`). Pantailan
+  bezala, airean dagoen errenkada eta aurrekoak ezin dira aldatu.
+
 Airean dagoena kentzea baztertu egiten da, pantailan bezala. Oraindik
 kargatu ez diren fitxategiak ezin dira urrunetik gehitu: ordenagailu honetan
 daude, beraz gehitu hemen lehenik.
@@ -132,6 +152,11 @@ Probatu terminal batetik:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Urrunetik ezerk ezin du ezer airera atera bere kabuz abiarazi ondoren:
+automatizazioak norbaitek Erreproduzitu sakatu arte itxaroten du, pantailan
+edo APIaren bidez.
 
 ## Zuzeneko eguneratzeak {#live-updates}
 
@@ -139,7 +164,10 @@ Bezero batek aldaketak gertatu ahala jarraitu ditzake, behin eta berriro
 galdetu beharrean. `GET /api/v1/events` gertaera-fluxu bat da: lehenik egoera
 osoa, ondoren erreproduzitzaile, zerrenda, pista edo kartutxo-panelaren
 aldaketa bakoitza, eta jotzen ari denaren denborak segundoko hainbat
-aldiz.
+aldiz. Automatizazioak hiru gehitzen ditu: `automation` (bere egoera aldatu
+da), `log` (Programazioaren errenkadak aldatu dira, baita erlojuagatik
+soilik ere: irakurri berriro Programazioa) eta `as_run` (elementu bat
+gehiago atera da airera edo galdu da).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -158,9 +186,13 @@ aukeran (adibidez `"192.168.1.0/24"`). OSCk ez du pasahitzik; beraz,
 mantendu estudioko sare fidagarri batean.
 
 Erreproduzitzaileak 1, 2, 3… zenbakitzen dira, pantailan agertzen diren
-bezala. **Musika-betegarria** zutabeak (musika-betegarria, ikus
-[Automatizazioa](automation.md)) ez du zenbakirik eta ez da urruneko kontrolaren
-parte. Kartutxoak erakutsitako orrian zenbakitzen dira.
+bezala. **Programazioa** eta **Musika-betegarria** zutabeek (ikus
+[Automatizazioa](automation.md)) ez dute zenbakirik: `/fauste/log/…` eta
+`/fauste/music/…` dira, ekintza berberekin (`/fauste/log/play` aukerak
+automatizazioa abiarazten du) eta `stop-after-current` (1 aktibatuta, 0
+desaktibatuta). Harpidedunek `/fauste/log/running` ere jasotzen dute, baita
+hurrengo elementuaren eta hurrengo blokearen hasiera-orduak ere. Kartutxoak
+erakutsitako orrian zenbakitzen dira.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

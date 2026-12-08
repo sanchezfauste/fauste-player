@@ -6,13 +6,15 @@ automatiquement.
 
 La fenêtre a une seule taille (900 × 640, plus petite sur un petit écran)
 quelle que soit la section, et la section défile à l'intérieur. Chaque
-section aligne ses libellés sur une seule colonne.
+section aligne ses libellés sur une seule colonne. Elle s'ouvre au milieu de
+l'écran ; faites glisser son en-tête pour la déplacer (elle reste sur l'écran
+et garde sa place jusqu'à la fermeture de l'application).
 
-Les sections Lecteurs, Vumètres, Analyse, Loudness, Automatisation et Raccourcis clavier ont un bouton
+Les sections Lecteurs, Vumètres, Analyse, Loudness et Raccourcis clavier ont un bouton
 **Rétablir les valeurs par défaut** dans leur en-tête. Il demande une
 confirmation puis réinitialise uniquement cette section (Lecteurs conserve le
-nombre de lecteurs et la langue ; Raccourcis n'a pas d'autre bouton de
-réinitialisation). Sorties audio, Playlists, Cartouches, Bibliothèque, MIDI et
+nombre de lecteurs ; Raccourcis n'a pas d'autre bouton de réinitialisation).
+Général, Sorties audio, Playlists, Cartouches, Bibliothèque, MIDI et
 À distance n'en ont pas.
 
 ## Réglages en attente {#settings-pending}
@@ -64,6 +66,34 @@ arrêté ne démarre. **Annuler** (ou `Esc`) continue d'attendre.
 Les limites et les réglages du moteur se modifient dans le fichier de
 configuration, application fermée (voir
 [Données et sauvegardes](data-and-backups.md)).
+
+## Général {#general}
+
+![Paramètres, Général : la langue de l'interface et l'éditeur externe](../../images/guide/settings-general.png)
+
+Ce qui n'appartient à aucune partie précise de l'application.
+
+**Langue :** une liste déroulante : **Système** (suivre le système
+d'exploitation), puis chaque langue dans laquelle l'interface est disponible,
+chacune sous son propre nom (l'anglais d'abord, puis par ordre alphabétique :
+par exemple Español). L'interface change aussitôt. Une langue du système sans
+traduction propre utilise la plus proche (le français canadien utilise le
+français, le portugais brésilien utilise le portugais), et l'anglais sinon.
+Une langue présente dans le fichier de paramètres que l'interface n'a pas
+s'affiche comme **Système** et suit le système d'exploitation.
+
+L'interface, dans toutes les langues, anglais et espagnol compris, a été
+produite par IA et peut contenir des erreurs. **À propos** porte un
+avertissement général qui les couvre toutes. Les corrections sont les
+bienvenues sous forme d'issues ou de pull requests.
+
+**Éditeur externe** est l'éditeur audio que *Ouvrir dans l'éditeur externe*
+lance avec le fichier d'une piste : le chemin du programme (ou *Aucun*),
+**Choisir…** pour le sélectionner et **Effacer** pour le retirer. Sur macOS,
+on peut choisir un paquet d'application (`.app`). Si le programme ne peut pas
+être lancé, un avis le dit. La ligne n'est pas affichée sur Android, ni dans
+les versions Flatpak et snap. Voir [Quand un fichier
+change](library.md#when-a-file-changes).
 
 ## Sorties audio {#audio-outputs}
 
@@ -118,11 +148,10 @@ lignes de temps, et le périphérique est rouvert à son retour (voir
 
 ## Lecteurs {#players}
 
-![Paramètres, Lecteurs : nombre de lecteurs, mode par défaut, durée du fondu enchaîné, durée du Stop en fondu, enchaînement automatique, cue-in et cue-out, alerte de fin de piste et langue](../../images/guide/settings-players.png)
+![Paramètres, Lecteurs : nombre de lecteurs, mode par défaut, durée du fondu enchaîné, durée du Stop en fondu, enchaînement automatique, cue-in et cue-out, et alerte de fin de piste](../../images/guide/settings-players.png)
 
 | Réglage | Défaut | Signification |
 |---|---|---|
-| Langue | Système | Langue de l'interface |
 | Nombre de lecteurs | 4 | Colonnes de l'écran principal (un lecteur à l'antenne ne peut pas être retiré). Le nombre s'applique quand vous relâchez le curseur ; un nombre saisi dans la case s'applique quand vous appuyez sur Entrée ou quittez la case, et Échap l'annule |
 | Mode par défaut | CONT | Le mode dans lequel démarrent les lecteurs |
 | Durée du fondu enchaîné | 1000 ms | Temps que met la piste à l'antenne à s'estomper quand vous appuyez sur PLAY (suivante) pendant qu'elle joue, et pour Précédente. Ne s'applique pas à un lecteur dont la sortie Main est bit-perfect |
@@ -263,20 +292,6 @@ actuel (toute configuration enregistrée stocke déjà la valeur).
   pour celles qui sont affichées, et **Colonnes par défaut**. Voir
   [Playlists](playlists.md).
 
-**Langue :** une liste déroulante : **Système** (suivre le système
-d'exploitation), puis chaque langue dans laquelle l'interface est disponible,
-chacune sous son propre nom (l'anglais d'abord, puis par ordre alphabétique :
-par exemple Español). L'interface change aussitôt. Une langue du système sans
-traduction propre utilise la plus proche (le français canadien utilise le
-français, le portugais brésilien utilise le portugais), et l'anglais sinon.
-Une langue présente dans le fichier de paramètres que l'interface n'a pas
-s'affiche comme **Système** et suit le système d'exploitation.
-
-L'interface, dans toutes les langues, anglais et espagnol compris, a été
-produite par IA et peut contenir des erreurs. **À propos** porte un
-avertissement général qui les couvre toutes. Les corrections sont les
-bienvenues sous forme d'issues ou de pull requests.
-
 ## Cartouches {#cartwall}
 
 ![Paramètres, Cartouches : les pages, la grille et l'éditeur de la cartouche sélectionnée](../../images/guide/settings-cartwall.png)
@@ -292,48 +307,9 @@ dossier par une catégorie et retirer ses pistes manquantes, sans ouvrir la
 fenêtre de la bibliothèque. Voir [Bibliothèque](library.md#categories) et
 [Dossiers surveillés](library.md#watched-folders).
 
-**Éditeur externe** est l'éditeur audio que *Ouvrir dans l'éditeur externe*
-lance avec le fichier d'une piste : le chemin du programme (ou *Aucun*),
-**Choisir…** pour le sélectionner et **Effacer** pour le retirer. Sur macOS,
-on peut choisir un paquet d'application (`.app`). Si le programme ne peut pas
-être lancé, un avis le dit. La ligne n'est pas affichée sur Android, ni dans
-les versions Flatpak et snap. Voir [Quand un fichier
-change](library.md#when-a-file-changes).
-
-## Automatisation {#automation}
-
-Les rotations du [remplissage musical](automation.md), les modèles et jours de
-la Grille, et les règles du remplissage musical (pas sur Android).
-
-![Paramètres, Automatisation : les rotations Music (par défaut) et Hits, Music sélectionnée avec son unique étape sur toute la musique, et le début de Modèles et jours](../../images/guide/music-fill-rotations.png)
-
-- **Rotations :** la liste, avec celle par défaut marquée. **Nouvelle
-  rotation** en ajoute une qui joue toute la musique, **Définir par défaut**
-  fait de la rotation sélectionnée la rotation par défaut, **Supprimer la
-  rotation** la retire (la dernière ne peut pas être supprimée).
-- **La rotation sélectionnée :** son **Nom**, puis une ligne par **étape** :
-  d'où viennent ses pistes (une catégorie avec ses sous-catégories, ou *Tout*
-  d'un type), combien elle en joue à chaque fois (**Au moins** 0–99, **Au
-  plus** 1–99 ; au moins 0 permet à l'étape de sauter certains tours),
-  **Monter**, **Descendre** et **Retirer**. **Ajouter une étape** en ajoute une
-  à la fin. Une étape dont la catégorie a été supprimée le dit ; à son tour,
-  le remplissage musical joue à la place un morceau de la rotation par défaut
-  (n'importe quelle musique, si l'étape appartient à la rotation par défaut
-  elle-même).
-- **Modèles et jours :** les modèles, avec **Modifier…** (ouvre le modèle sous
-  forme de liste et ferme les Paramètres), **Nouveau modèle**, **Dupliquer**,
-  **Supprimer** et le nom ; la **semaine type**, un modèle par jour de la
-  semaine ; et un mois de dates (en ambre : modifiées), avec le modèle de la
-  date choisie et **Modifier le jour…**. Voir [Modèles et
-  jours](automation.md#templates-and-days).
-- **Remplissage musical :** le délai avant qu'une même piste puisse rejouer
-  (3 heures, ou dès que la moitié des autres pistes de son étape sont passées
-  à l'antenne, selon ce qui arrive en premier ; 0 désactive l'un ou l'autre),
-  le même artiste (30 minutes), l'**avance** (30 minutes de musique en file)
-  et les **pistes jouées conservées** dans sa liste (50).
-
-**Rétablir les valeurs par défaut** réinitialise les règles ; les rotations
-restent.
+Les rotations et les règles du remplissage musical et les modèles et jours de
+la Grille sont dans leurs propres fenêtres, ouvertes depuis leurs colonnes :
+voir [Automatisation](automation.md).
 
 ## Raccourcis clavier {#keyboard-shortcuts}
 

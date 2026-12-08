@@ -288,6 +288,6 @@ sonar alhora depèn del mòbil.
 
 Les superfícies de control MIDI, el control remot, l'edició d'etiquetes i
 caràtules, els fitxers de llistes i de pàgines de cartutxos, i l'automatització
-(el musicalitzador i Configuració → Automatització) són, de moment, funcions
+(el musicalitzador, la Graella i les seves finestres) són, de moment, funcions
 de l'escriptori. Un teclat connectat a una tauleta funciona com a
 l'escriptori (vegeu [Teclat](keyboard.md)).

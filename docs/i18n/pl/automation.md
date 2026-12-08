@@ -4,7 +4,7 @@ Automatyzacja utrzymuje stację na antenie, gdy nikogo nie ma w studiu. Ta
 wersja ma **wypełniacz muzyczny**, odtwarzacz, który sam wybiera muzykę
 według ustawionych przez Ciebie reguł i nigdy nie staje z braku listy, oraz
 kolumnę **Ramówka**, która odtwarza bloki dnia o ustalonych godzinach,
-zbudowane z szablonów w Ustawieniach.
+zbudowane z szablonów w oknie **Automatyzacja**.
 Odtwarzacze, których już używasz (P1 … Pn), pozostają nietknięte: nadal są
 Twoje, do audycji, które przygotowujesz i grasz na żywo.
 
@@ -52,19 +52,19 @@ zostaje bez zmian.
   **+ Blok…** pyta o godzinę, z wpisaną już pierwszą wolną. Gdy kolumna jest
   za wąska na wszystkie, te, które się nie mieszczą, są pod **⋯**.
 - Przeciągnij utwory z biblioteki albo pliki audio z menedżera plików na
-  wiersz, aby wstawić je przed nim (albo za nim, na dolnej połowie wiersza,
-  jak na playliście: tak trafiają na koniec bloku), i przeciągaj wiersze w
-  obrębie tego samego dnia, aby je przenieść. Dodany wiersz zostaje
-  zaznaczony i przewinięty do widoku, więc następny, który dodasz, trafi pod
-  nim.
+  listę, i przeciągaj wiersze w obrębie tego samego dnia, aby je przenieść.
+  Jak na playliście, trafiają tam, gdzie pokazuje linia: między dwa wiersze,
+  a pod ostatnim wierszem na koniec ostatniego bloku. Blisko górnej lub
+  dolnej krawędzi listy lista sama się przewija podczas przeciągania. Dodany
+  wiersz zostaje zaznaczony i przewinięty do widoku, więc następny, który
+  dodasz, trafi pod nim.
 - Kliknij wiersz prawym przyciskiem, aby wybrać **Stała godzina** i **Usuń z
   dzisiejszej ramówki**. Kliknij (lub kliknij prawym przyciskiem) nagłówek
   bloku, aby dodać na końcu tego bloku **Utwór…**, **Utwór z kategorii…** lub
   **Wypełniacz muzyczny (rotacja)…**, albo wybrać **Zmień godzinę…**, **Usuń
   blok** i, w zmienionym bloku, **Wróć do szablonu**.
-- Gdy przeciągasz nad nagłówkiem bloku, linia pod nim pokazuje, że upuszczenie
-  trafi na początek tego bloku; aby wstawić wiersze na koniec bloku powyżej,
-  upuść je na dolnej połowie jego ostatniego wiersza.
+- Na nagłówku bloku górna połowa wstawia wiersze na koniec bloku powyżej,
+  a dolna połowa na początek tego bloku.
 - Tego, co już zagrało, elementu na antenie i minionych dni nie można
   zmienić. Zmiana bloku na antenie zaczyna działać po elemencie na antenie.
 
@@ -109,32 +109,39 @@ następny to, co wynika z godziny.
 
 Ramówka gra każdy dzień według **szablonu**: dnia złożonego z bloków. Nowa
 instalacja ma jeden, „Podstawowy”, na każdy dzień. Szablony tworzy się w
-Ustawienia → **Automatyzacja**, w sekcji **Szablony i dni** (nie w
-Androidzie); kolumna Ramówka zmienia tylko dzisiejszy dzień, jak opisano
-wyżej.
+oknie **Automatyzacja** (nie w Androidzie); kolumna Ramówka zmienia tylko
+dzisiejszy dzień, jak opisano wyżej. Otwórz okno zębatką (**Ustawienia
+automatyzacji…**) w nagłówku kolumny Ramówka, z menu prawego przycisku tego
+nagłówka, klikając prawym przyciskiem kafelek **Ramówka** na górnym pasku
+(także gdy kolumna jest ukryta) albo jego skrótem klawiszowym (zob.
+[Klawiatura](keyboard.md)). Unosi się nad oknem głównym jak biblioteka:
+przesuwaj je za pasek tytułu, zmieniaj rozmiar krawędziami, minimalizuj,
+maksymalizuj lub zamknij; otwiera się tam, gdzie je zostawiono.
 
-![Ustawienia, Automatyzacja, Szablony i dni: szablony Podstawowy i Weekend z Edytuj…, Nowy szablon, Duplikuj, Usuń i nazwą; tydzień wzorcowy, Podstawowy od poniedziałku do piątku i Weekend w sobotę i niedzielę; miesiąc z wybranym dniem dzisiejszym, daty ze zmianami na bursztynowo, szablon daty i Edytuj dzień…](../../images/guide/automation-week.png)
+![Okno Automatyzacja, Szablony: wyszukiwanie, szablony Podstawowy i Weekend z Nowy szablon, Duplikuj, Usuń i nazwą, a obok bloki szablonu Podstawowy](../../images/guide/automation-templates.png)
 
-- **Szablony.** Wybierz jeden i naciśnij **Edytuj…** (albo kliknij go
-  dwukrotnie), aby go otworzyć; **Nowy szablon**, **Duplikuj** i **Usuń** są
-  obok, a jego nazwa poniżej.
-- **Tydzień wzorcowy.** Którego szablonu używa każdy dzień tygodnia.
-- **Dni.** Wybierz datę w kalendarzu (daty ze zmianami są bursztynowe). Data
-  może używać innego szablonu niż jej dzień tygodnia (święto w czwartek może
-  używać weekendowego). **Edytuj dzień…** otwiera tę datę, aby zmienić jej
-  bloki tylko na tę datę; minionych dat nie można zmieniać.
+- **Szablony.** Lista po lewej, z polem **Szukaj**, gdy jest ich wiele;
+  **Nowy szablon**, **Duplikuj** i **Usuń** pod nią oraz nazwa wybranego
+  szablonu. Bloki wybranego szablonu są po prawej, tam je zmieniasz.
+- **Tydzień i dni.** Po lewej, którego szablonu używa każdy dzień tygodnia
+  (**tydzień wzorcowy**), i miesiąc (daty ze zmianami są bursztynowe). Po
+  prawej wybrana data: może używać innego szablonu niż jej dzień tygodnia
+  (święto w czwartek może używać weekendowego), i jej bloki, które zmieniasz
+  tylko na tę datę. Dzisiejszy dzień edytuje się w kolumnie Ramówka;
+  dzisiejsza i minione daty są tu tylko do odczytu.
 
-Szablon lub data otwiera się we własnym oknie, które zamyka Ustawienia. To ta
-sama lista co kolumna Ramówka i zmienia się ją tak samo: przyciski na dole
-(Utwór…, Utwór z kategorii…, Wypełniacz muzyczny (rotacja)…, Blok…, które
-dodają pod zaznaczonym wierszem), utwory przeciągnięte z biblioteki (lub pliki
-z menedżera plików) na wiersz, wiersze przeciągane, aby je przenieść, menu
-prawego przycisku wierszy i menu nagłówków bloków. Nigdy nie gra i może
-zostać otwarte obok biblioteki. Okno dzisiejszego dnia pokazuje, co zagrało i
-co gra, jak Ramówka; okno dnia zamyka się o północy, gdy tego dnia nie można
-już zmienić.
+![Okno Automatyzacja, Tydzień i dni: tydzień wzorcowy, miesiąc z wybranym dniem dzisiejszym i dzisiejsze bloki tylko do odczytu z uwagą, że dzisiejszy dzień edytuje się w Ramówce](../../images/guide/automation-week.png)
 
-![Szablon otwarty w swoim oknie: bloki szablonu Podstawowy według godziny rozpoczęcia, każdy z sygnałem stacji, spotami i po nich wypełniaczem muzycznym, oraz Dodaj na dole](../../images/guide/automation-templates.png)
+**Edytuj szablon…** w menu nagłówka bloku w kolumnie Ramówka otwiera
+szablon, z którego pochodzi blok, aby zmienić go na kolejne dni.
+
+Lista szablonu lub daty to ta sama lista co kolumna Ramówka i zmienia się ją
+tak samo: przyciski na dole (Utwór…, Utwór z kategorii…, Wypełniacz muzyczny
+(rotacja)…, Blok…, które dodają pod zaznaczonym wierszem), utwory
+przeciągnięte z biblioteki (lub pliki z menedżera plików) na listę, wiersze
+przeciągane, aby je przenieść, menu prawego przycisku wierszy i menu
+nagłówków bloków. Nigdy nie gra, a okno może zostać otwarte obok
+biblioteki.
 
 **Utwór z kategorii** w szablonie gra jeden utwór z tej kategorii, za każdym
 razem inny. Element **Wypełniacz muzyczny** wybiera rotację, którą wypełniacz
@@ -159,7 +166,7 @@ Wygląda i działa jak odtwarzacz: duży zegar, przebieg, przyciski transportu,
 suwak i lista utworów. Różnica to lista:
 
 - **wypełnia się sama** z **rotacji** (poniżej), zawsze około pół godziny do
-  przodu (*wyprzedzenie*, w Ustawienia → Automatyzacja);
+  przodu (*wyprzedzenie*, w Regułach okna Wypełniacz muzyczny);
 - **sama się przycina**: zachowuje ostatnie 50 zagranych utworów i usuwa
   starsze, więc może działać tygodniami;
 - przed blokiem ramówki może **zamienić utwory, które sama wybrała**, na
@@ -172,16 +179,20 @@ suwak i lista utworów. Różnica to lista:
 
 Jej wyjścia ustawia się w Ustawienia → Wyjścia audio, w wierszu **Wypełniacz
 muzyczny**, jak dla każdego odtwarzacza. Nie ma numeru, skrótów klawiszowych
-ani przypisań MIDI, a zdalne sterowanie jej nie widzi.
+ani przypisań MIDI. [Zdalne sterowanie](remote-control.md) sięga do niej, i
+do Ramówki, po nazwie (`/fauste/music/…`, `/fauste/log/…` oraz odtwarzacze
+API z ich rolą).
 
 Naciśnij **Odtwarzaj**, aby go uruchomić, i **Stop po**, aby utwór na antenie
 się skończył i kolumna się zatrzymała. Jak każdy odtwarzacz, nigdy nie
-startuje sam, nawet po ponownym uruchomieniu. Gdy gra dla Ramówki między
-blokami, zatrzymanie go lub pauza zatrzymuje też automatyzację, a jego Stop po
-zatrzymuje automatyzację, gdy utwór się skończy; jeśli wcześniej nadejdzie
-godzina bloku, blok gra, a oznaczenie znika. Po zapauzowaniu Ramówki w czasie
-muzyki Odtwarzaj w kolumnie Wypełniacz muzyczny gra utwór samodzielnie:
-Odtwarzaj Ramówki już go nie wznawia, a jej Stop już go nie zatrzymuje.
+startuje sam, nawet po ponownym uruchomieniu: utwór, który miał na antenie,
+wraca zapauzowany, a Odtwarzaj w Ramówce gra go dalej od tego miejsca. Gdy
+gra dla Ramówki między blokami, zatrzymanie go lub pauza zatrzymuje też
+automatyzację, a jego Stop po zatrzymuje automatyzację, gdy utwór się
+skończy; jeśli wcześniej nadejdzie godzina bloku, blok gra, a oznaczenie
+znika. Po zapauzowaniu Ramówki w czasie muzyki Odtwarzaj w kolumnie
+Wypełniacz muzyczny gra utwór samodzielnie: Odtwarzaj Ramówki już go nie
+wznawia, a jej Stop już go nie zatrzymuje.
 
 Nad jego listą, tam gdzie odtwarzacz ma karty playlist, kolumna Wypełniacz
 muzyczny pokazuje **rotację**, którą gra. Wybierz tam inną: utwory, które
@@ -214,9 +225,32 @@ rotacji (dowolną muzykę, jeśli krok należy do samej domyślnej rotacji), wi�
 pozostałe kroki zachowują swoje miejsce: sygnał stacji nadal pojawia się
 między piosenkami.
 
-Rotacje tworzy się w Ustawienia → Automatyzacja:
+Rotacje tworzy się w oknie **Wypełniacz muzyczny**: otwórz je zębatką
+(**Ustawienia wypełniacza muzycznego…**) w nagłówku kolumny Wypełniacz
+muzyczny, z menu prawego przycisku tego nagłówka, klikając prawym
+przyciskiem kafelek **Wypełniacz muzyczny** na górnym pasku albo jego
+skrótem klawiszowym. Jego karta **Rotacje** wymienia je po lewej, z polem
+**Szukaj**, domyślną oznaczoną gwiazdką i tą, która gra teraz, głośnikiem;
+**Nowa rotacja**, **Duplikuj**, **Ustaw jako domyślną** i **Usuń rotację**
+są pod nią. Nazwa i kroki wybranej rotacji są po prawej. Jego karta
+**Reguły** zawiera poniższe reguły, z przyciskiem **Przywróć domyślne**
+(resetuje reguły; rotacje zostają).
 
-![Ustawienia, Automatyzacja: rotacje Music (domyślna) i Hits, zaznaczona Music z jednym krokiem obejmującym całą muzykę, jej liczby Co najmniej i Co najwyżej oraz początek sekcji Szablony i dni](../../images/guide/music-fill-rotations.png)
+- **Wybrana rotacja:** jej **Nazwa**, potem po jednym wierszu na każdy
+  **krok**: skąd pochodzą jego utwory (kategoria z podkategoriami albo
+  *Wszystko* danego rodzaju), ile gra za każdym razem (**Co najmniej** 0–99,
+  **Co najwyżej** 1–99; co najmniej 0 pozwala krokowi opuszczać niektóre
+  tury; suwaki sięgają do 10, a większą liczbę wpisuje się w polu obok),
+  **W górę**, **W dół** i **Usuń**. **Dodaj krok** dodaje jeden na końcu.
+  Krok, którego kategoria została usunięta, mówi o tym. **Nowa rotacja**
+  dodaje taką, która gra całą muzykę; ostatniej rotacji nie można usunąć.
+- **Reguły:** ile czasu musi minąć, zanim ten sam utwór może zagrać
+  ponownie (3 godziny albo gdy połowa pozostałych utworów jego kroku już
+  zagrała, co nastąpi wcześniej; 0 wyłącza jedno lub drugie), ten sam
+  wykonawca (30 minut), **wyprzedzenie** (30 minut muzyki w kolejce) i
+  **zachowane odtworzone utwory** na jej liście (50).
+
+![Okno Wypełniacz muzyczny, Rotacje: rotacje Muzyka (domyślna) i Hity oraz wybrana Muzyka z jej jedynym krokiem obejmującym całą muzykę i jej wartościami Co najmniej i Co najwyżej](../../images/guide/music-fill-rotations.png)
 
 ## Jak wybiera {#how-it-chooses}
 
@@ -232,9 +266,8 @@ stała się stałym cyklem. Pilnuje też odstępu:
 Liczy się wszystko, co poszło na antenę: z wypełniacza muzycznego,
 odtwarzacza lub cartwalla; odsłuch wstępny się nie liczy. Gdy mała kategoria
 nie może dotrzymać reguł, wypełniacz muzyczny ustępuje, zamiast zamilknąć:
-najpierw co do wykonawcy, potem co do utworu. Ustawienia → Automatyzacja
-zawiera każdą wartość i tam tworzy się, zmienia nazwy i zmienia rotacje (zob.
-[Ustawienia](settings.md#automation)).
+najpierw co do wykonawcy, potem co do utworu. Karta **Reguły** okna
+Wypełniacz muzyczny zawiera każdą wartość.
 
 Przed blokiem ramówki wypełniacz muzyczny wybiera też swoje ostatnie utwory
 według długości, aby muzyka kończyła się czysto: utwór wyciszany na początku

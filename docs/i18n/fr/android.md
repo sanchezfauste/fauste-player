@@ -307,6 +307,6 @@ que deux sorties sonnent en même temps dépend du téléphone.
 
 Les surfaces de contrôle MIDI, le contrôle à distance, la modification des tags
 et des pochettes, les fichiers de playlist et de pages de cartouches, et
-l'automatisation (le remplissage musical et Paramètres → Automatisation) sont
+l'automatisation (le remplissage musical, la Grille et leurs fenêtres) sont
 pour l'instant des fonctions de l'ordinateur. Un clavier branché sur une
 tablette fonctionne comme sur l'ordinateur (voir [Clavier](keyboard.md)).

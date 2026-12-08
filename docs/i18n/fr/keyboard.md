@@ -40,6 +40,10 @@ n'a pas de raccourcis) et chaque cartouche :
 - lancer une cartouche de la page affichée ;
 - arrêter toutes les cartouches (le **Tout arrêter** du mur de cartouches) ;
 - afficher ou masquer le mur de cartouches ;
-- page de cartouches suivante ou précédente.
+- page de cartouches suivante ou précédente;
+- ouvrir ou fermer la **Fenêtre du remplissage musical** et la **Fenêtre
+  d'automatisation** (pas de touche par défaut ; pas sur Android) : un appui
+  ferme la fenêtre quand elle est ouverte et au premier plan, et sinon
+  l'ouvre au premier plan.
 
 `Delete`, `Backspace` et `Esc` ne peuvent pas être modifiées. `Up`, `Down` et `Enter` sur la playlist ne fonctionnent que si aucun raccourci ne les utilise et si aucun bouton ni curseur n'a le focus du clavier.

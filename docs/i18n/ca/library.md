@@ -49,10 +49,14 @@ seves subcategories. Una pista pertany com a màxim a una categoria.
   Es desa quines són obertes.
 - **Nova categoria** (＋ sobre l'arbre) demana un nom, un color i un *tipus*.
   Una categoria nova pren el color i el tipus de la categoria on es crea; el
-  tipus és el que una pista pren quan s'uneix a la categoria, i canviar-lo
-  després deixa com estan les pistes que ja hi són. Un nom no pot estar buit
-  ni repetir el d'una germana; les categories només es poden niar fins a un
-  límit.
+  tipus és el que una pista pren quan s'uneix a la categoria. Quan canvies el
+  tipus d'una categoria i algunes de les seves pistes tenen un altre tipus,
+  una pregunta: **Canvia també les pistes** els dona el tipus nou, **Només la
+  categoria** les deixa com estan (només el prenen les pistes que hi entrin
+  després) i **Cancel·la** no canvia res. Les pistes de les seves
+  subcategories conserven el seu tipus en tots dos casos. Un nom no pot estar
+  buit ni repetir el d'una germana; les categories només es poden niar fins a
+  un límit.
 - **Clic dret** en una categoria (o pulsació llarga en una pantalla tàctil)
   per a **Nova subcategoria…**, **Canvia el nom…**, **Color**, **Tipus** i
   **Elimina…**. A l'escriptori el menú també té **Vigila una carpeta…**
@@ -212,7 +216,7 @@ d'àudio. Fauste Player ajuda amb les dues meitats.
 
 **Obrir a l'editor extern** (al menú de fila de la biblioteca i de les files
 de les llistes) inicia el programa que has triat a [Configuració →
-Biblioteca](settings.md#library) amb el fitxer de la pista. Actua sobre una
+General](settings.md#general) amb el fitxer de la pista. Actua sobre una
 sola pista. L'entrada apareix atenuada, amb el motiu com a informació
 emergent, quan no hi ha cap editor definit, quan el fitxer falta o no es pot
 llegir, o quan la pista està *sonant*: la pista actual d'un reproductor (en

@@ -38,6 +38,9 @@ obige Tabelle wieder her. Verfügbare Aktionen, für jeden Player (P1 … Pn; di
 - ein Cart der angezeigten Seite starten;
 - jedes Cart stoppen (**Alle stoppen** der Cartwall);
 - die Cartwall ein- oder ausblenden;
-- nächste oder vorherige Cart-Seite.
+- nächste oder vorherige Cart-Seite;
+- das **Fenster Musikfüller** und das **Fenster Automatisierung** öffnen oder
+  schließen (keine Standardtaste; nicht unter Android): Ein Druck schließt
+  das Fenster, wenn es offen und vorne ist, und öffnet es sonst vorne.
 
 `Delete`, `Backspace` und `Esc` lassen sich nicht ändern. `Up`, `Down` und `Enter` in der Playlist wirken nur, wenn kein Kürzel sie verwendet und kein Button und kein Schieberegler den Tastaturfokus hat.

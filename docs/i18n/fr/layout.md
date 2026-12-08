@@ -114,6 +114,13 @@ clic droit sur le fond de l'en-tête (pas sur l'un de ses boutons) :
 - **Masquer** masque le panneau, comme le fait sa tuile dans la barre
   supérieure.
 
+Les en-têtes **Grille** et **Remplissage musical** ont un troisième bouton,
+un engrenage (**Réglages de l'automatisation…** et **Réglages du remplissage
+musical…**), à gauche des deux autres : il ouvre la [fenêtre Automatisation
+ou Remplissage musical](automation.md#templates-and-days). La même entrée
+ouvre le menu de leur en-tête, et le menu d'un clic droit sur leur tuile
+dans la barre du haut, qui fonctionne même quand la colonne est masquée.
+
 ## Le menu de disposition {#the-layout-menu}
 
 Le bouton de disposition, à droite des tuiles, ouvre un menu avec :

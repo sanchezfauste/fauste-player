@@ -6,12 +6,14 @@ automaticamente.
 
 La finestra ha un'unica dimensione (900 × 640, più piccola su uno schermo
 piccolo) qualunque sia la sezione, e la sezione scorre al suo interno. Ogni
-sezione allinea le sue etichette in un'unica colonna.
+sezione allinea le sue etichette in un'unica colonna. Si apre al centro dello
+schermo; trascina la sua intestazione per spostarla (resta sullo schermo e
+mantiene il suo posto finché l'applicazione non si chiude).
 
-Le sezioni Lettori, Meter, Analisi, Loudness, Automazione e Scorciatoie da tastiera hanno nella
+Le sezioni Lettori, Meter, Analisi, Loudness e Scorciatoie da tastiera hanno nella
 loro intestazione un pulsante **Ripristina i valori predefiniti**. Chiede
 conferma e poi reimposta soltanto quella sezione (Lettori mantiene il numero
-di lettori e la lingua; Scorciatoie non ha altri pulsanti di ripristino).
+di lettori; Scorciatoie non ha altri pulsanti di ripristino). Generale,
 Uscite audio, Playlist, Cartwall, Libreria, MIDI e Remoto non lo hanno.
 
 ## Impostazioni in sospeso {#settings-pending}
@@ -65,6 +67,33 @@ I limiti e le regolazioni del motore si modificano nel file di
 configurazione con l'applicazione chiusa (vedi
 [Dati e backup](data-and-backups.md)).
 
+## Generale {#general}
+
+![Impostazioni, Generale: la lingua dell'interfaccia e l'editor esterno](../../images/guide/settings-general.png)
+
+Ciò che non appartiene a nessuna parte precisa dell'applicazione.
+
+**Lingua:** un elenco a discesa: **Sistema** (segue il sistema operativo),
+poi ogni lingua in cui è disponibile l'interfaccia, ciascuna con il proprio
+nome (prima l'inglese, poi in ordine alfabetico: per esempio Español).
+L'interfaccia cambia subito. Una lingua di sistema senza una traduzione
+propria usa quella più vicina (il francese canadese usa il francese, il
+portoghese brasiliano usa il portoghese), e altrimenti l'inglese. Una lingua
+nel file delle impostazioni che l'interfaccia non ha viene mostrata come
+**Sistema** e segue il sistema operativo.
+
+L'interfaccia in tutte le lingue, inglese e spagnolo compresi, è stata
+prodotta con l'IA e può contenere errori. **Informazioni su Fauste Player**
+riporta una dichiarazione generale che le copre tutte. Le correzioni sono
+benvenute come issue o pull request.
+
+**Editor esterno** è l'editor audio che *Apri nell'editor esterno* avvia con il
+file di un brano: il percorso del programma (o *Nessuno*), **Scegli…** per
+sceglierlo e **Svuota** per rimuoverlo. Su macOS si può scegliere un bundle di
+applicazione (`.app`). Se il programma non può essere avviato, un avviso lo
+dice. La riga non è mostrata su Android, né nelle build Flatpak e snap. Vedi
+[Quando un file cambia](library.md#when-a-file-changes).
+
 ## Uscite audio {#audio-outputs}
 
 Le modifiche in questa sezione si applicano mentre l'applicazione è in
@@ -117,11 +146,10 @@ loro linee temporali, e il dispositivo viene riaperto quando torna (vedi
 
 ## Lettori {#players}
 
-![Impostazioni, Lettori: numero di lettori, modalità predefinita, durata della dissolvenza incrociata, durata dello Stop in dissolvenza, mix automatico, cue-in e cue-out, avviso di fine brano e lingua](../../images/guide/settings-players.png)
+![Impostazioni, Lettori: numero di lettori, modalità predefinita, durata della dissolvenza incrociata, durata dello Stop in dissolvenza, mix automatico, cue-in e cue-out, e avviso di fine brano](../../images/guide/settings-players.png)
 
 | Impostazione | Predefinito | Significato |
 |---|---|---|
-| Lingua | Sistema | Lingua dell'interfaccia |
 | Numero di lettori | 4 | Colonne nella schermata principale (un lettore in onda non si può rimuovere). Il numero si applica quando rilasci il cursore; un numero digitato nella casella si applica quando premi Invio o esci dalla casella, ed Esc lo annulla |
 | Modalità predefinita | CONT | La modalità con cui partono i lettori |
 | Durata della dissolvenza incrociata | 1000 ms | Per quanto tempo il brano in onda sfuma quando premi Play (successivo) mentre suona, e per Brano precedente. Non vale per un lettore la cui uscita Main è bit-perfect |
@@ -258,20 +286,6 @@ valore).
   non si possono disattivare), frecce su e giù per quelle visibili, e
   **Colonne predefinite**. Vedi [Playlist](playlists.md).
 
-**Lingua:** un elenco a discesa: **Sistema** (segue il sistema operativo),
-poi ogni lingua in cui è disponibile l'interfaccia, ciascuna con il proprio
-nome (prima l'inglese, poi in ordine alfabetico: per esempio Español).
-L'interfaccia cambia subito. Una lingua di sistema senza una traduzione
-propria usa quella più vicina (il francese canadese usa il francese, il
-portoghese brasiliano usa il portoghese), e altrimenti l'inglese. Una lingua
-nel file delle impostazioni che l'interfaccia non ha viene mostrata come
-**Sistema** e segue il sistema operativo.
-
-L'interfaccia in tutte le lingue, inglese e spagnolo compresi, è stata
-prodotta con l'IA e può contenere errori. **Informazioni su Fauste Player**
-riporta una dichiarazione generale che le copre tutte. Le correzioni sono
-benvenute come issue o pull request.
-
 ## Cartwall {#cartwall}
 
 ![Impostazioni, Cartwall: le pagine, la griglia e l'editor del cart selezionato](../../images/guide/settings-cartwall.png)
@@ -287,47 +301,9 @@ categoria e rimuovi i suoi brani mancanti, senza aprire la finestra della
 libreria. Vedi [Libreria](library.md#categories) e
 [Cartelle sorvegliate](library.md#watched-folders).
 
-**Editor esterno** è l'editor audio che *Apri nell'editor esterno* avvia con il
-file di un brano: il percorso del programma (o *Nessuno*), **Scegli…** per
-sceglierlo e **Svuota** per rimuoverlo. Su macOS si può scegliere un bundle di
-applicazione (`.app`). Se il programma non può essere avviato, un avviso lo
-dice. La riga non è mostrata su Android, né nelle build Flatpak e snap. Vedi
-[Quando un file cambia](library.md#when-a-file-changes).
-
-## Automazione {#automation}
-
-Le rotazioni del [riempitivo musicale](automation.md), i modelli e giorni del
-Palinsesto e le regole del riempitivo musicale (non su Android).
-
-![Impostazioni, Automazione: le rotazioni Music (la predefinita) e Hits, la Music selezionata con il suo unico passo su tutta la musica, e l'inizio di Modelli e giorni](../../images/guide/music-fill-rotations.png)
-
-- **Rotazioni:** l'elenco, con la predefinita contrassegnata. **Nuova
-  rotazione** ne aggiunge una che riproduce tutta la musica, **Rendi
-  predefinita** rende predefinita quella selezionata, **Elimina rotazione** la
-  rimuove (l'ultima non si può eliminare).
-- **La rotazione selezionata:** il suo **Nome**, poi una riga per ogni
-  **passo**: da dove vengono i suoi brani (una categoria con le sue
-  sottocategorie, oppure *Tutti* di un tipo), quanti ne riproduce ogni volta
-  (**Almeno** 0–99, **Al massimo** 1–99; un minimo di 0 permette al passo di
-  saltare alcuni turni), **Su**, **Giù** e **Rimuovi**. **Aggiungi passo** ne
-  aggiunge uno in fondo. Un passo la cui categoria è stata eliminata lo dice;
-  al suo turno il riempitivo musicale riproduce al suo posto un brano della
-  rotazione predefinita (musica qualsiasi, se il passo è della rotazione
-  predefinita stessa).
-- **Modelli e giorni:** i modelli, con **Modifica…** (apre il modello come
-  elenco e chiude le Impostazioni), **Nuovo modello**, **Duplica**,
-  **Elimina** e il nome; la **settimana tipo**, un modello per ogni giorno
-  della settimana; e un mese di date (in ambra: modificate), con il modello
-  della data scelta e **Modifica giorno…**. Vedi [Modelli e
-  giorni](automation.md#templates-and-days).
-- **Riempitivo musicale:** quanto tempo deve passare prima che lo stesso brano
-  possa suonare di nuovo (3 ore, o quando è andata in onda la metà degli
-  altri brani del suo passo, a seconda di quale accade prima; 0 disattiva
-  l'uno o l'altro), lo stesso artista (30 minuti), l'**anticipo** (30 minuti
-  di musica in coda) e i **brani riprodotti conservati** nel suo elenco (50).
-
-**Ripristina i valori predefiniti** reimposta le regole; le rotazioni
-restano.
+Le rotazioni e le regole del riempitivo musicale e i modelli e giorni del
+Palinsesto sono nelle loro finestre, che si aprono dalle loro colonne: vedi
+[Automazione](automation.md).
 
 ## Scorciatoie da tastiera {#keyboard-shortcuts}
 

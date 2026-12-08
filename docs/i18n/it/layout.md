@@ -110,6 +110,14 @@ dell'intestazione (non su uno dei suoi pulsanti):
 - **Nascondi** nasconde il pannello, come fa la sua tessera nella barra
   superiore.
 
+Le intestazioni di **Palinsesto** e **Riempitivo musicale** hanno un terzo
+pulsante, un ingranaggio (**Impostazioni dell'automazione…** e
+**Impostazioni del riempitivo musicale…**), a sinistra degli altri due: apre
+la [finestra Automazione o Riempitivo musicale](automation.md#templates-and-days).
+La stessa voce apre il menu della loro intestazione, e il menu di un clic
+destro sul loro riquadro nella barra superiore, che funziona anche mentre la
+colonna è nascosta.
+
 ## Il menu del layout {#the-layout-menu}
 
 Il pulsante del layout, a destra delle tessere, apre un menu con:

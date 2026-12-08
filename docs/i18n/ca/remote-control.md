@@ -90,6 +90,24 @@ Un client pot:
   restablir marcadors; excloure una pista de la [normalització de la
   sonoritat](loudness.md) o ajustar-la.
 
+- executar l'[automatització](automation.md): les columnes **Graella** i
+  **Musicalitzador** són reproductors com els altres (`role` `log` i
+  `music_fill`, sense número). Reproduir a la Graella posa en marxa
+  l'automatització; Pausa, Stop, Stop amb fos o Stop al final a la Graella
+  l'aturen, com a la pantalla. `GET /api/v1/automation` diu si està en
+  marxa, què ve a continuació i quan comença el bloc següent;
+  `GET /api/v1/automation/log` llista les files de la Graella amb les seves
+  hores i estats; `PUT /api/v1/automation/next` tria el següent element de
+  la Graella i `DELETE` el torna al rellotge;
+  `PUT /api/v1/automation/rotation` canvia la rotació que reprodueix el
+  musicalitzador; i `GET /api/v1/automation/as-run` dona el que ha sortit en
+  antena i el que s'ha perdut avui i ahir;
+- editar la Graella d'avui o d'una data posterior, com a la pantalla:
+  afegir pistes, categories o un musicalitzador, treure o moure elements,
+  marcar una hora fixa, moure, afegir, treure o restaurar un bloc
+  (`POST /api/v1/automation/log/<date>/edits`). Com a la pantalla, la fila
+  en antena i les anteriors no poden canviar.
+
 Treure el que és en antena es refusa, com a la pantalla. Els fitxers que
 encara no estan carregats no es poden afegir de manera remota: són en aquest
 ordinador, de manera que afegeix-los primer aquí.
@@ -128,13 +146,21 @@ Prova-ho des d'un terminal:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Res remot no pot posar res en antena per si sol després d'una arrencada:
+l'automatització espera que algú premi Reproduir, a la pantalla o a través de
+l'API.
 
 ## Actualitzacions en directe {#live-updates}
 
 Un client pot seguir els canvis a mesura que passen en lloc de preguntar una
 vegada i una altra. `GET /api/v1/events` és un flux d'esdeveniments: primer
 tot l'estat, després cada canvi de reproductor, llista, pista o cartutxera, i
-els temps del que sona diverses vegades per segon.
+els temps del que sona diverses vegades per segon. L'automatització n'afegeix
+tres: `automation` (el seu estat ha canviat), `log` (les files de la Graella
+han canviat, també només pel rellotge: torna a llegir la Graella) i `as_run`
+(un element més ha sortit en antena o s'ha perdut).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -152,10 +178,13 @@ llista-ne les adreces o subxarxes a `remote.osc.allowed_sources` (per exemple
 `"192.168.1.0/24"`). OSC no té contrasenya, de manera que mantén-lo en una
 xarxa d'estudi de confiança.
 
-Els reproductors es numeren 1, 2, 3… tal com apareixen a la pantalla. La
-columna **Musicalitzador** (el musicalitzador, vegeu [Automatització](automation.md))
-no té número i no forma part del control remot. Els cartutxos es numeren a la
-pàgina mostrada.
+Els reproductors es numeren 1, 2, 3… tal com apareixen a la pantalla. Les
+columnes **Graella** i **Musicalitzador** (vegeu [Automatització](automation.md))
+no tenen número: són `/fauste/log/…` i `/fauste/music/…`, amb les mateixes
+accions (`/fauste/log/play` posa en marxa l'automatització) i
+`stop-after-current` (1 activat, 0 desactivat). Els subscriptors també reben
+`/fauste/log/running` i les hores d'inici del següent element i del següent
+bloc. Els cartutxos es numeren a la pàgina mostrada.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

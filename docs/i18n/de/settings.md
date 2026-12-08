@@ -6,12 +6,14 @@ gespeichert.
 
 Das Fenster hat unabhängig vom Abschnitt eine feste Größe (900 × 640, auf einem
 kleinen Bildschirm kleiner), und der Abschnitt scrollt darin. In jedem Abschnitt
-sind die Beschriftungen in einer Spalte ausgerichtet.
+sind die Beschriftungen in einer Spalte ausgerichtet. Es öffnet sich in der
+Mitte des Bildschirms; ziehe an seiner Kopfzeile, um es zu verschieben (es
+bleibt auf dem Bildschirm und behält seinen Platz, bis die App schließt).
 
-Die Abschnitte Player, Pegelmesser, Analyse, Lautheit, Automatisierung und Tastenkürzel haben in ihrer
+Die Abschnitte Player, Pegelmesser, Analyse, Lautheit und Tastenkürzel haben in ihrer
 Kopfzeile einen Button **Standardwerte wiederherstellen**. Er fragt nach einer
 Bestätigung und setzt dann nur diesen Abschnitt zurück (Player behält die Anzahl
-der Player und die Sprache; Tastenkürzel hat keinen weiteren Zurücksetzen-Button).
+der Player; Tastenkürzel hat keinen weiteren Zurücksetzen-Button). Allgemein,
 Audioausgänge, Playlists, Cartwall, Bibliothek, MIDI und Fernsteuerung haben keinen.
 
 ## Einstellungen ausstehend {#settings-pending}
@@ -60,6 +62,34 @@ Pausiertes oder Gestopptes startet. **Abbrechen** (oder `Esc`) wartet weiter.
 Die Grenzwerte und die Engine-Feinabstimmung werden bei geschlossener Anwendung
 in der Konfigurationsdatei bearbeitet (siehe [Daten und
 Backups](data-and-backups.md)).
+
+## Allgemein {#general}
+
+![Einstellungen, Allgemein: die Sprache der Oberfläche und der externe Editor](../../images/guide/settings-general.png)
+
+Was zu keinem einzelnen Teil der App gehört.
+
+**Sprache:** eine Dropdown-Liste: **System** (dem Betriebssystem folgen), dann
+jede Sprache, in der die Oberfläche verfügbar ist, jeweils unter ihrem eigenen
+Namen (zuerst Englisch, dann alphabetisch: zum Beispiel Español). Die
+Oberfläche wechselt sofort. Eine Systemsprache ohne eigene Übersetzung verwendet
+die nächstliegende (kanadisches Französisch verwendet Französisch, brasilianisches
+Portugiesisch verwendet Portugiesisch), sonst Englisch. Eine Sprache in der
+Einstellungsdatei, die die Oberfläche nicht hat, wird als **System** angezeigt
+und folgt dem Betriebssystem.
+
+Die Oberfläche in allen Sprachen, auch Englisch und Spanisch, wurde mit KI
+erstellt und kann Fehler enthalten. Das Fenster „Über Fauste Player“ trägt einen
+allgemeinen Haftungsausschluss, der alle abdeckt. Korrekturen sind als Issues
+oder Pull Requests willkommen.
+
+**Externer Editor** ist der Audio-Editor, den *In externem Editor öffnen* mit
+der Datei eines Tracks startet: der Pfad des Programms (oder *Keiner*),
+**Auswählen…**, um es zu wählen, und **Entfernen**, um es zu entfernen. Unter
+macOS kann ein Anwendungspaket (`.app`) gewählt werden. Lässt sich das Programm
+nicht starten, sagt es ein Hinweis. Die Zeile wird unter Android nicht
+angezeigt, ebenso wenig in den Flatpak- und Snap-Builds. Siehe [Wenn sich eine
+Datei ändert](library.md#when-a-file-changes).
 
 ## Audioausgänge {#audio-outputs}
 
@@ -112,11 +142,10 @@ Zeitachsen, und das Gerät wird wieder geöffnet, wenn es zurückkommt (siehe
 
 ## Player {#players}
 
-![Einstellungen, Player: Anzahl der Player, Standardmodus, Überblendzeit, Ausblendzeit, automatischer Mix, Cue-in und Cue-out, Warnung vor Track-Ende und Sprache](../../images/guide/settings-players.png)
+![Einstellungen, Player: Anzahl der Player, Standardmodus, Überblendzeit, Ausblendzeit, automatischer Mix, Cue-in und Cue-out und Warnung vor Track-Ende](../../images/guide/settings-players.png)
 
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
-| Sprache | System | Sprache der Oberfläche |
 | Anzahl der Player | 4 | Spalten im Hauptfenster (ein Player on Air kann nicht entfernt werden). Die Zahl gilt, wenn du den Schieberegler loslässt; eine in das Feld getippte Zahl gilt, wenn du Enter drückst oder das Feld verlässt, und Esc bricht ab |
 | Standardmodus | CONT | Der Modus, mit dem die Player starten |
 | Überblendzeit | 1000 ms | Wie lange der Track on Air ausgeblendet wird, wenn du Play (Weiter) drückst, während er spielt, und bei Zurück. Gilt nicht für einen Player, dessen Main-Ausgang bit-perfect ist |
@@ -260,20 +289,6 @@ Konfiguration enthält den Wert bereits).
   lassen sich nicht ausschalten), Pfeile nach oben und unten für die angezeigten
   und **Standardspalten**. Siehe [Playlists](playlists.md).
 
-**Sprache:** eine Dropdown-Liste: **System** (dem Betriebssystem folgen), dann
-jede Sprache, in der die Oberfläche verfügbar ist, jeweils unter ihrem eigenen
-Namen (zuerst Englisch, dann alphabetisch: zum Beispiel Español). Die
-Oberfläche wechselt sofort. Eine Systemsprache ohne eigene Übersetzung verwendet
-die nächstliegende (kanadisches Französisch verwendet Französisch, brasilianisches
-Portugiesisch verwendet Portugiesisch), sonst Englisch. Eine Sprache in der
-Einstellungsdatei, die die Oberfläche nicht hat, wird als **System** angezeigt
-und folgt dem Betriebssystem.
-
-Die Oberfläche in allen Sprachen, auch Englisch und Spanisch, wurde mit KI
-erstellt und kann Fehler enthalten. Das Fenster „Über Fauste Player“ trägt einen
-allgemeinen Haftungsausschluss, der alle abdeckt. Korrekturen sind als Issues
-oder Pull Requests willkommen.
-
 ## Cartwall {#cartwall}
 
 ![Einstellungen, Cartwall: die Seiten, das Raster und der Editor des gewählten Carts](../../images/guide/settings-cartwall.png)
@@ -289,48 +304,9 @@ Ordner mit einer Kategorie und entferne ihre fehlenden Tracks, ohne das
 Bibliotheksfenster zu öffnen. Siehe [Bibliothek](library.md#categories) und
 [Überwachte Ordner](library.md#watched-folders).
 
-**Externer Editor** ist der Audio-Editor, den *In externem Editor öffnen* mit
-der Datei eines Tracks startet: der Pfad des Programms (oder *Keiner*),
-**Auswählen…**, um es zu wählen, und **Entfernen**, um es zu entfernen. Unter
-macOS kann ein Anwendungspaket (`.app`) gewählt werden. Lässt sich das Programm
-nicht starten, sagt es ein Hinweis. Die Zeile wird unter Android nicht
-angezeigt, ebenso wenig in den Flatpak- und Snap-Builds. Siehe [Wenn sich eine
-Datei ändert](library.md#when-a-file-changes).
-
-## Automatisierung {#automation}
-
-Die Rotationen des [Musikfüllers](automation.md), die Vorlagen und Tage des
-Sendeplans und die Regeln des Musikfüllers (nicht unter Android).
-
-![Einstellungen, Automatisierung: die Rotationen Music (der Standard) und Hits, die gewählte Music mit ihrem einen Schritt über die gesamte Musik, und der Anfang von Vorlagen und Tage](../../images/guide/music-fill-rotations.png)
-
-- **Rotationen:** die Liste, der Standard ist markiert. **Neue Rotation** fügt
-  eine hinzu, die die gesamte Musik spielt, **Zum Standard machen** macht die
-  gewählte zum Standard, **Rotation löschen** entfernt sie (die letzte kann
-  nicht gelöscht werden).
-- **Die gewählte Rotation:** ihr **Name**, dann eine Zeile pro **Schritt**:
-  woher seine Tracks kommen (eine Kategorie mit ihren Unterkategorien oder
-  *Alle* einer Art), wie viele er jedes Mal spielt (**Mindestens** 0–99,
-  **Höchstens** 1–99; bei Mindestens 0 setzt der Schritt manche Durchgänge
-  aus), **Nach oben**, **Nach unten** und **Entfernen**. **Schritt
-  hinzufügen** fügt am Ende einen hinzu. Ein Schritt, dessen Kategorie
-  gelöscht wurde, sagt es; an seiner Stelle spielt der Musikfüller einen Song
-  der Standardrotation (beliebige Musik, wenn der Schritt zur Standardrotation
-  selbst gehört).
-- **Vorlagen und Tage:** die Vorlagen, mit **Bearbeiten…** (öffnet die Vorlage
-  als Liste und schließt die Einstellungen), **Neue Vorlage**,
-  **Duplizieren**, **Löschen** und dem Namen; der **Wochenplan**, eine Vorlage
-  pro Wochentag; und ein Monat mit Daten (bernsteinfarben: geändert), mit der
-  Vorlage des gewählten Datums und **Tag bearbeiten…**. Siehe [Vorlagen und
-  Tage](automation.md#templates-and-days).
-- **Musikfüller:** wie lange es dauert, bis derselbe Track wieder spielen darf
-  (3 Stunden oder sobald die Hälfte der anderen Tracks seines Schritts gelaufen
-  ist, was zuerst eintritt; 0 schaltet jeweils eines ab), derselbe Interpret
-  (30 Minuten), der **Vorlauf** (30 Minuten Musik in der Warteschlange) und die
-  **behaltenen gespielten Titel** in seiner Liste (50).
-
-**Standardwerte wiederherstellen** setzt die Regeln zurück; die Rotationen
-bleiben.
+Die Rotationen und Regeln des Musikfüllers und die Vorlagen und Tage des
+Sendeplans sind in eigenen Fenstern, die sich von ihren Spalten aus öffnen:
+siehe [Automatisierung](automation.md).
 
 ## Tastenkürzel {#keyboard-shortcuts}
 

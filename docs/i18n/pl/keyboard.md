@@ -36,6 +36,10 @@ każdego odtwarzacza (P1 … Pn; kolumna **Wypełniacz muzyczny** nie ma skrót�
 - odpalenie carta pokazywanej strony;
 - zatrzymanie każdego carta (**Zatrzymaj wszystko** cartwalla);
 - pokazanie lub ukrycie cartwalla;
-- następna lub poprzednia strona cartów.
+- następna lub poprzednia strona cartów;
+- otwórz lub zamknij **Okno wypełniacza muzycznego** i **Okno
+  automatyzacji** (bez domyślnego klawisza; nie w Androidzie): naciśnięcie
+  zamyka okno, gdy jest otwarte i na wierzchu, a w przeciwnym razie otwiera
+  je na wierzchu.
 
 `Delete`, `Backspace` i `Esc` nie mogą być zmienione. `Up`, `Down` i `Enter` na playliście działają tylko wtedy, gdy żaden skrót ich nie używa i żaden przycisk ani suwak nie ma fokusu klawiatury.

@@ -4,7 +4,7 @@ Automatizazioak estudioan inor ez dagoenean ere emisora airean mantentzen du.
 Bertsio honek **musika-betegarria** dakar, musika bere kabuz aukeratzen duen
 erreproduzitzailea, zuk ezarritako arauen arabera, eta inoiz zerrenda faltagatik
 gelditzen ez dena, eta **Programazioa** zutabea, egunaren ordu-blokeak
-exekutatzen dituena, Ezarpenetako txantiloietatik eginak.
+exekutatzen dituena, **Automatizazioa** leihoko txantiloietatik eginak.
 Dagoeneko erabiltzen dituzun erreproduzitzaileak (P1 … Pn) ukitu gabe geratzen
 dira: zureak izaten jarraitzen dute, prestatzen dituzun eta zuzenean jotzen
 dituzun saioetarako.
@@ -57,20 +57,21 @@ horretarako bakarrik da: txantiloia dagoen bezala geratzen da.
   jarrita duela. Zutabea guztientzat estuegia denean, sartzen ez direnak
   **⋯**-ren atzean daude.
 - Arrastatu pistak liburutegitik, edo audio-fitxategiak zure
-  fitxategi-kudeatzailetik, errenkada batera haren aurretik jartzeko (edo
-  atzetik, errenkadaren beheko erdian, erreprodukzio-zerrenda batean bezala:
-  horrela joaten dira bloke baten amaierara), eta arrastatu errenkadak egun
-  beraren barruan haiek mugitzeko. Gehitzen duzun errenkada hautatuta eta
-  ikusgai geratzen da, beraz gehitzen duzun hurrengoa haren azpian doa.
+  fitxategi-kudeatzailetik, zerrendara, eta arrastatu errenkadak egun
+  beraren barruan haiek mugitzeko. Erreprodukzio-zerrenda batean bezala,
+  marrak erakusten duen tokira doaz: bi errenkadaren artera, eta azken
+  errenkadaren azpian azken blokearen amaierara. Zerrendaren goiko edo
+  beheko ertzetik gertu, zerrenda bere kabuz korritzen da arrastatzen duzun
+  bitartean. Gehitzen duzun errenkada hautatuta eta ikusgai geratzen da,
+  beraz gehitzen duzun hurrengoa haren azpian doa.
 - Egin eskuineko klik errenkada batean **Ordu finkoa** eta **Kendu gaurko
   programaziotik** aukeretarako. Egin klik (edo eskuineko klik) bloke-goiburu
   batean bloke horren amaieran **Pista…**, **Kategoriako pista…** edo
   **Musika-betegarria (errotazioa)…** gehitzeko, edo **Aldatu ordua…**,
   **Kendu blokea** eta, aldatutako bloke batean, **Itzuli txantiloira**
   aukeretarako.
-- Bloke-goiburu baten gainean arrastatzen duzun bitartean, azpiko marrak
-  adierazten du bloke horren hasieran askatuko duzula; goiko blokearen
-  amaieran errenkadak jartzeko, askatu haren azken errenkadaren beheko erdian.
+- Bloke-goiburu baten gainean, goiko erdiak errenkadak goiko blokearen
+  amaieran jartzen ditu, eta beheko erdiak bloke horren hasieran.
 - Jo dena, airean dagoen elementua eta iraganeko egunak ezin dira aldatu.
   Airean dagoen blokeko aldaketa airean dagoen elementuaren ondoren sartzen da
   indarrean.
@@ -119,34 +120,42 @@ menu berean, orduak dioena jartzen du hurrengo gisa.
 
 Programazioak egun bakoitza **txantiloi** batetik jotzen du: bloke-egun bat.
 Instalazio berri batek bat du, "Oinarria", egun guztietarako. Txantiloiak
-Ezarpenak → **Automatizazioa** atalean egiten dira, **Txantiloiak eta egunak**
-azpian (ez Androiden); Programazioa zutabeak gaurkoa bakarrik aldatzen du,
-goian bezala.
+**Automatizazioa** leihoan egiten dira (ez Androiden); Programazioa zutabeak
+gaurkoa bakarrik aldatzen du, goian bezala. Ireki leihoa Programazioa
+zutabearen goiburuko engranajearekin (**Automatizazioaren ezarpenak…**),
+goiburu horren eskuineko klikeko menutik, goiko barrako **Programazioa**
+lauzan eskuineko klik eginez (zutabea ezkutatuta dagoenean ere) edo bere
+laster-teklarekin (ikus [Teklatua](keyboard.md)). Leiho nagusiaren gainean
+flotatzen du liburutegiak bezala: mugitu izenburu-barratik, aldatu tamaina
+ertzetatik, minimizatu, maximizatu edo itxi; utzi zenuen tokian irekitzen
+da.
 
-![Ezarpenak, Automatizazioa, Txantiloiak eta egunak: Oinarria eta Weekend txantiloiak Editatu…, Txantiloi berria, Bikoiztu, Ezabatu eta izenarekin; aste mota, Oinarria astelehenetik ostiralera eta Weekend larunbatean eta igandean; hilabetea gaur aukeratuta, aldaketak dituzten datak anbarrez, dataren txantiloia eta Editatu eguna…](../../images/guide/automation-week.png)
+![Automatizazioa leihoa, Txantiloiak: bilaketa, Oinarria eta Weekend txantiloiak Txantiloi berria, Bikoiztu, Ezabatu eta izenarekin, eta Oinarriaren blokeak ondoan](../../images/guide/automation-templates.png)
 
-- **Txantiloiak.** Aukeratu bat eta sakatu **Editatu…** (edo egin klik
-  bikoitza haren gainean) irekitzeko; **Txantiloi berria**, **Bikoiztu** eta
-  **Ezabatu** ondoan daude, eta izena azpian.
-- **Aste mota.** Asteko egun bakoitzak zein txantiloi erabiltzen duen.
-- **Egunak.** Aukeratu data bat egutegian (aldaketak dituzten datak anbarrez
-  daude). Data batek bere asteko egunarena ez den beste txantiloi bat erabil
-  dezake (ostegun bateko jaiegunak asteburukoa erabil dezake). **Editatu
-  eguna…** aukerak data hori irekitzen du, bere blokeak data horretarako
-  bakarrik aldatzeko; iraganeko datak ezin dira aldatu.
+- **Txantiloiak.** Ezkerreko zerrenda, **Bilatu** koadro batekin asko
+  dituzunean; **Txantiloi berria**, **Bikoiztu** eta **Ezabatu** azpian, eta
+  aukeratutako txantiloiaren izena. Aukeratutako txantiloiaren blokeak
+  eskuinean daude, eta han aldatzen dituzu.
+- **Astea eta egunak.** Ezkerrean, asteko egun bakoitzak zein txantiloi
+  erabiltzen duen (**aste mota**) eta hilabetea (aldaketak dituzten datak
+  anbarrez daude). Eskuinean, aukeratutako data: bere asteko egunarena ez
+  den beste txantiloi bat erabil dezake (ostegun bateko jaiegunak
+  asteburukoa erabil dezake), eta bere blokeak, data horretarako bakarrik
+  aldatzen dituzunak. Gaurkoa Programazioa zutabean editatzen da; gaurkoa
+  eta iraganeko datak irakurtzeko soilik agertzen dira hemen.
 
-Txantiloi bat edo data bat bere leihoan irekitzen da, eta Ezarpenak ixten
-ditu. Programazioa zutabearen zerrenda bera da, eta berdin aldatzen da: bere
-beheko botoiak (Pista…, Kategoriako pista…, Musika-betegarria (errotazioa)…,
-Ordu-blokea…, hautatzen duzun errenkadaren azpian gehitzen dutenak),
-liburutegitik (edo fitxategi-kudeatzailetik fitxategiak) errenkada batera
-arrastatutako pistak, mugitzeko arrastatutako errenkadak, errenkaden eskuineko
-klikeko menua eta bloke-goiburuen menua. Ez du inoiz jotzen, eta irekita gera
-daiteke liburutegiaren ondoan. Gaurko leihoak jo dena eta jotzen ari dena
-erakusten du, Programazioak bezala; egun baten leihoa gauerdian ixten da, egun
-hori jada aldatu ezin denean.
+![Automatizazioa leihoa, Astea eta egunak: aste mota, hilabetea gaurkoa aukeratuta, eta gaurko blokeak irakurtzeko soilik, gaurkoa Programazioan editatzen dela dioen oharrarekin](../../images/guide/automation-week.png)
 
-![Txantiloi bat bere leihoan irekita: Oinarria txantiloiaren blokeak hasiera-orduaren arabera, bakoitza bere emisoraren identifikazioarekin, bere iragarkiekin eta ondoren musika-betegarriarekin, eta Gehitu behean](../../images/guide/automation-templates.png)
+**Editatu txantiloia…**, Programazioa zutabeko bloke-goiburu baten menuan,
+blokea datorren txantiloia irekitzen du, datozen egunetarako aldatzeko.
+
+Txantiloi baten edo data baten zerrenda Programazioa zutabearen zerrenda bera
+da, eta berdin aldatzen da: bere beheko botoiak (Pista…, Kategoriako pista…,
+Musika-betegarria (errotazioa)…, Ordu-blokea…, hautatzen duzun errenkadaren
+azpian gehitzen dutenak), liburutegitik (edo fitxategi-kudeatzailetik
+fitxategiak) zerrendara arrastatutako pistak, mugitzeko arrastatutako
+errenkadak, errenkaden eskuineko klikeko menua eta bloke-goiburuen menua. Ez
+du inoiz jotzen, eta leihoa irekita gera daiteke liburutegiaren ondoan.
 
 Txantiloi bateko **kategoriako pista** batek kategoria horretako pista bat
 jotzen du, aldi bakoitzean desberdina. **Musika-betegarria** elementuak
@@ -172,7 +181,7 @@ Erreproduzitzaile baten itxura eta funtzionamendua ditu: erloju handia,
 uhin-forma, garraio-botoiak, faderra eta pisten zerrenda. Aldea zerrenda da:
 
 - **bere kabuz betetzen da** **errotazio** batetik (jarraian), beti ordu erdi
-  inguru aurrera (*aurrerako tartea*, Ezarpenak → Automatizazioa atalean);
+  inguru aurrera (*aurrerako tartea*, Musika-betegarria leihoko Arauetan);
 - **bere kabuz mozten da**: jotako azken 50 pistak gordetzen ditu eta zaharragoak
   kentzen ditu, beraz asteetan zehar exekuta daiteke;
 - programazioko bloke baten aurretik, **berak aukeratutako abestiak** beste
@@ -185,19 +194,23 @@ uhin-forma, garraio-botoiak, faderra eta pisten zerrenda. Aldea zerrenda da:
 
 Bere irteerak Ezarpenak → Audio-irteerak atalean ezartzen dira,
 **Musika-betegarria** errenkadan, edozein erreproduzitzaile bezala. Ez du
-zenbakirik, laster-teklarik edo MIDI loturarik, eta urruneko kontrolak ez du
-ikusten.
+zenbakirik, laster-teklarik edo MIDI loturarik. [Urruneko
+kontrolak](remote-control.md) bere izenaz iristen da hara, eta Programaziora
+(`/fauste/music/…`, `/fauste/log/…`, eta APIko erreproduzitzaileak beren
+rolarekin).
 
 Sakatu **Erreproduzitu** hasteko eta **Gelditu amaieran** airean dagoen abestia
 amaitu eta gelditzeko. Erreproduzitzaile guztiak bezala, ez da inoiz bere kabuz
-hasten, ezta berrabiarazi ondoren ere. Blokeen artean Programazioarentzat
-jotzen ari den bitartean, gelditzeak edo pausatzeak automatizazioa ere
-gelditzen du, eta bere Gelditu amaieran aukerak automatizazioa gelditzen du
-abestia amaitzean; lehenago bloke baten ordua iristen bada, blokeak jotzen du
-eta marka kentzen da. Musikaren bitartean Programazioa pausatu ondoren,
-Musika-betegarria zutabeko Erreproduzitu botoiak abestia bere kabuz jotzen du:
-Programazioaren Erreproduzitu botoiak ez du jada berrekiten, eta bere Gelditu
-botoiak ez du jada gelditzen.
+hasten, ezta berrabiarazi ondoren ere: airean zuen abesti bat pausatuta
+itzultzen da, eta Programazioko Erreproduzitu botoiak handik aurrera jotzen
+du. Blokeen artean Programazioarentzat jotzen ari den bitartean, gelditzeak
+edo pausatzeak automatizazioa ere gelditzen du, eta bere Gelditu amaieran
+aukerak automatizazioa gelditzen du abestia amaitzean; lehenago bloke baten
+ordua iristen bada, blokeak jotzen du eta marka kentzen da. Musikaren
+bitartean Programazioa pausatu ondoren, Musika-betegarria zutabeko
+Erreproduzitu botoiak abestia bere kabuz jotzen du: Programazioaren
+Erreproduzitu botoiak ez du jada berrekiten, eta bere Gelditu botoiak ez du
+jada gelditzen.
 
 Bere zerrendaren gainean, erreproduzitzaile batek bere zerrenda-fitxak dituen
 tokian, Musika-betegarria zutabeak jotzen duen **errotazioa** erakusten du.
@@ -232,9 +245,34 @@ txandan (edozein musika, urratsa errotazio lehenetsiarena bera bada), beste
 urratsek beren tokia mantentzeko: emisoraren identifikazio bat abestien
 artean etortzen da oraindik.
 
-Errotazioak Ezarpenak → Automatizazioa atalean egiten dira:
+Errotazioak **Musika-betegarria** leihoan egiten dira: ireki
+Musika-betegarria zutabearen goiburuko engranajearekin
+(**Musika-betegarriaren ezarpenak…**), goiburu horren eskuineko klikeko
+menutik, goiko barrako **Musika-betegarria** lauzan eskuineko klik eginez edo
+bere laster-teklarekin. Bere **Txandakatzeak** fitxak ezkerrean zerrendatzen
+ditu, **Bilatu** koadro batekin, lehenetsia izar batez markatuta eta orain
+jotzen ari dena bozgorailu batez; **Errotazio berria**, **Bikoiztu**, **Egin
+lehenetsi** eta **Ezabatu errotazioa** azpian daude. Aukeratutako
+errotazioaren izena eta urratsak eskuinean daude. Bere **Arauak** fitxak
+beheko arauak ditu, **Leheneratu balio lehenetsiak** botoiarekin (arauak
+berrezartzen ditu; errotazioak geratu egiten dira).
 
-![Ezarpenak, Automatizazioa: Music (lehenetsia) eta Hits errotazioak, hautatutako Music bere urrats bakarrarekin musika guztiaren gainean, bere Gutxienez eta Gehienez kontagailuekin, eta Txantiloiak eta egunak ataleko hasiera](../../images/guide/music-fill-rotations.png)
+- **Aukeratutako errotazioa:** bere **Izena**, eta ondoren errenkada bat
+  **urrats** bakoitzeko: nondik datozen bere pistak (kategoria bat bere
+  azpikategoriekin, edo mota bateko *Guztiak*), zenbat jotzen dituen aldi
+  bakoitzean (**Gutxienez** 0–99, **Gehienez** 1–99; gutxienez 0 jarriz
+  urratsak txanda batzuk salta ditzake; graduatzaileak 10eraino iristen dira,
+  eta kopuru handiagoa ondoko koadroan idazten da), **Gora**, **Behera** eta
+  **Kendu**. **Gehitu urratsa** aukerak bat gehitzen du amaieran. Kategoria
+  ezabatuta duen urrats batek hala dio. **Errotazio berria** aukerak musika
+  guztia jotzen duen bat gehitzen du; azken errotazioa ezin da ezabatu.
+- **Arauak:** zenbat denbora igaro behar den pista bera berriro jo aurretik
+  (3 ordu, edo bere urratseko beste pisten erdiak jo dutenean, lehenago
+  gertatzen dena; 0k bietako edozein desaktibatzen du), artista bera (30
+  minutu), **aurrerako tartea** (30 minutuko musika ilaran) eta bere
+  zerrendan **gordetzen diren jotako pistak** (50).
+
+![Musika-betegarria leihoa, Txandakatzeak: Musika (lehenetsia) eta Hits errotazioak, eta hautatutako Musika musika guztiaren gaineko urrats bakarrarekin, bere Gutxienez eta Gehienez kopuruekin](../../images/guide/music-fill-rotations.png)
 
 ## Nola aukeratzen duen {#how-it-chooses}
 
@@ -249,9 +287,8 @@ ziklo finko bihur. Hauek ere bereizita mantentzen ditu:
 Airera atera den guztiak balio du, musika-betegarriak, erreproduzitzaile batek
 edo kartutxo-panelak jota; aurrez entzuteak ez. Kategoria txiki batek arauak
 bete ezin dituenean, musika-betegarriak amore ematen du isilik geratu baino
-lehen: lehenik artistaren arauan, gero pistarenean. Ezarpenak →
-Automatizazioa atalak balio guztiak ditu, eta errotazioak egin, izena aldatu
-eta aldatzen diren tokia da (ikus [Ezarpenak](settings.md#automation)).
+lehen: lehenik artistaren arauan, gero pistarenean. Musika-betegarria leihoko
+**Arauak** fitxak balio guztiak ditu.
 
 Programazioko bloke baten aurretik, musika-betegarriak azken abestiak ere haien
 luzeraren arabera aukeratzen ditu, musika garbi amaitzeko: blokea hastean

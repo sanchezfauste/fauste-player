@@ -89,6 +89,25 @@ Ein Client kann:
   Track einrichten; Marker setzen oder zurücksetzen; einen Track von der
   [Lautheitsnormalisierung](loudness.md) ausnehmen oder seinen Trim setzen.
 
+- die [Automatisierung](automation.md) steuern: Die Spalten **Sendeplan** und
+  **Musikfüller** sind Player wie die anderen (`role` `log` und
+  `music_fill`, ohne Nummer). Abspielen im Sendeplan startet die
+  Automatisierung; Pause, Stopp, Ausblenden oder Stopp danach darauf stoppen
+  sie, wie auf dem Bildschirm. `GET /api/v1/automation` sagt, ob sie läuft,
+  was als Nächstes kommt und wann der nächste Block beginnt;
+  `GET /api/v1/automation/log` listet die Zeilen des Sendeplans mit ihren
+  Zeiten und Zuständen; `PUT /api/v1/automation/next` wählt das nächste
+  Element des Sendeplans, und `DELETE` gibt es an die Uhr zurück;
+  `PUT /api/v1/automation/rotation` ändert die Rotation, die der Musikfüller
+  spielt; und `GET /api/v1/automation/as-run` liefert, was heute und gestern
+  gesendet wurde und was ausgefallen ist;
+- den Sendeplan von heute oder einem späteren Datum bearbeiten, wie auf dem
+  Bildschirm: Tracks, Kategorien oder einen Musikfüller hinzufügen,
+  Elemente entfernen oder verschieben, eine feste Startzeit setzen, einen
+  Block verschieben, hinzufügen, entfernen oder wiederherstellen
+  (`POST /api/v1/automation/log/<date>/edits`). Wie auf dem Bildschirm
+  lassen sich die Zeile on Air und die Zeilen davor nicht ändern.
+
 Das Entfernen dessen, was on Air ist, wird abgelehnt, wie auf dem Bildschirm.
 Dateien, die noch nicht geladen sind, lassen sich nicht per Fernsteuerung
 hinzufügen: Sie liegen auf diesem Computer, füge sie also zuerst hier hinzu.
@@ -129,13 +148,22 @@ Probiere es in einem Terminal aus:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Nichts aus der Ferne kann nach einem Start von selbst etwas auf Sendung
+bringen: Die Automatisierung wartet, bis jemand Abspielen drückt, auf dem
+Bildschirm oder über die API.
 
 ## Live-Updates {#live-updates}
 
 Ein Client kann Änderungen verfolgen, während sie geschehen, statt immer wieder
 nachzufragen. `GET /api/v1/events` ist ein Strom von Ereignissen: zuerst der
 ganze Zustand, dann jede Änderung eines Players, einer Playlist, eines Tracks
-oder der Cartwall und mehrmals pro Sekunde die Zeiten dessen, was spielt.
+oder der Cartwall und mehrmals pro Sekunde die Zeiten dessen, was spielt. Die
+Automatisierung fügt drei hinzu: `automation` (ihr Zustand hat sich
+geändert), `log` (die Zeilen des Sendeplans haben sich geändert, auch durch
+die Uhr allein: lies den Sendeplan neu) und `as_run` (ein weiteres Element
+wurde gesendet oder ist ausgefallen).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -152,9 +180,14 @@ UDP-Port 7381 dieses Computers. Um Pakete anderer Computer anzunehmen, setze
 `remote.osc.allowed_sources` auf (zum Beispiel `"192.168.1.0/24"`). OSC hat kein
 Passwort, betreibe es also in einem vertrauenswürdigen Studionetzwerk.
 
-Die Player sind so nummeriert, wie sie auf dem Bildschirm erscheinen: 1, 2, 3… Die Spalte **Musikfüller**
-(der Musik-Filler, siehe [Automatisierung](automation.md)) hat keine Nummer und
-gehört nicht zur Fernsteuerung. Carts sind in der angezeigten Seite nummeriert.
+Die Player sind so nummeriert, wie sie auf dem Bildschirm erscheinen: 1, 2,
+3… Die Spalten **Sendeplan** und **Musikfüller** (siehe
+[Automatisierung](automation.md)) haben keine Nummer: Sie sind
+`/fauste/log/…` und `/fauste/music/…`, mit denselben Aktionen
+(`/fauste/log/play` startet die Automatisierung) und `stop-after-current`
+(1 an, 0 aus). Abonnenten erhalten außerdem `/fauste/log/running` und die
+Startzeiten des nächsten Elements und des nächsten Blocks. Carts sind in der
+angezeigten Seite nummeriert.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

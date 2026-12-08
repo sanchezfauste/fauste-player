@@ -6,12 +6,14 @@ automáticamente.
 
 La ventana tiene un único tamaño (900 × 640, más pequeña en una pantalla
 pequeña) sea cual sea la sección, y la sección se desplaza dentro de ella.
-Cada sección alinea sus etiquetas en una columna.
+Cada sección alinea sus etiquetas en una columna. Se abre en el centro de la
+pantalla; arrastra su cabecera para moverla (se queda dentro de la pantalla
+y conserva su sitio hasta que se cierra la aplicación).
 
-Las secciones Players, Vúmetros, Análisis, Sonoridad, Automatización y Atajos de teclado tienen un
+Las secciones Players, Vúmetros, Análisis, Sonoridad y Atajos de teclado tienen un
 botón **Restaurar valores por defecto** en su cabecera. Pide confirmación y
-luego restablece solo esa sección (Players conserva el número de players y
-el idioma; Atajos de teclado no tiene ningún otro botón para restablecer).
+luego restablece solo esa sección (Players conserva el número de players;
+Atajos de teclado no tiene ningún otro botón para restablecer). General,
 Salidas de audio, Playlists, Cartuchera, Biblioteca, MIDI y Remoto no lo tienen.
 
 ## Ajustes pendientes {#settings-pending}
@@ -60,6 +62,34 @@ hueco breve, y no empieza nada de lo que estaba en pausa o detenido.
 
 Los límites y los ajustes del motor se editan en el archivo de configuración
 con la aplicación cerrada (consulta [Datos y copias de seguridad](data-and-backups.md)).
+
+## General {#general}
+
+![Configuración, General: el idioma de la interfaz y el editor externo](../../images/guide/settings-general.png)
+
+Lo que no pertenece a ninguna parte concreta de la aplicación.
+
+**Idioma** es una lista desplegable: **Sistema** (sigue al sistema operativo)
+y luego cada idioma en que está disponible la interfaz, cada uno con su
+propio nombre (primero English y después por orden alfabético: por ejemplo,
+Español). La interfaz cambia al momento. Un idioma del sistema sin
+traducción propia usa el más cercano (el francés de Canadá usa el francés;
+el portugués de Brasil, el portugués), y si no, el inglés. Un idioma del
+archivo de configuración que la interfaz no tiene aparece como **Sistema** y
+sigue al sistema operativo.
+
+La interfaz en todos los idiomas, incluidos el inglés y el español, se ha
+generado con IA y puede contener errores. **Acerca de** lleva un aviso legal
+general que los cubre a todos. Las correcciones son bienvenidas como issues
+o pull requests.
+
+**Editor externo** es el editor de audio que *Abrir en el editor externo*
+abre con el archivo de una pista: la ruta del programa (o *Ninguno*),
+**Elegir…** para escogerlo y **Quitar** para borrarlo. En macOS se puede
+elegir un paquete de aplicación (`.app`). Si el programa no se puede
+iniciar, un aviso lo dice. La fila no se muestra en Android, ni en las
+versiones Flatpak y snap. Véase [Cuando un archivo
+cambia](library.md#when-a-file-changes).
 
 ## Salidas de audio {#audio-outputs}
 
@@ -112,11 +142,10 @@ líneas de tiempo, y el dispositivo se vuelve a abrir cuando regresa
 
 ## Players {#players}
 
-![Configuración, Players: número de players, modo por defecto, duración del fundido entre pistas, duración del Stop con fundido, mezcla automática, cue-in y cue-out, aviso de fin de pista e idioma](../../images/guide/settings-players.png)
+![Configuración, Players: número de players, modo por defecto, duración del fundido entre pistas, duración del Stop con fundido, mezcla automática, cue-in y cue-out, y aviso de fin de pista](../../images/guide/settings-players.png)
 
 | Ajuste | Por defecto | Significado |
 |---|---|---|
-| Idioma | Sistema | Idioma de la interfaz |
 | Número de players | 4 | Columnas de la pantalla principal (no se puede quitar un player que está sonando). El número se aplica al soltar el deslizador; un número escrito en la casilla se aplica al pulsar `Enter` o al salir de la casilla, y `Esc` lo cancela |
 | Modo por defecto | CONT | El modo con el que arrancan los players |
 | Duración del fundido entre pistas | 1000 ms | Cuánto tarda en bajar la pista que suena cuando pulsas Play (siguiente) mientras suena, y con Pista anterior. No se aplica a un player cuya salida Main es bit-perfect |
@@ -253,20 +282,6 @@ instalaciones nuevas; una configuración existente conserva su ajuste actual
   no se pueden desactivar), flechas arriba y abajo para las visibles, y
   **Columnas por defecto**. Consulta [Playlists](playlists.md).
 
-**Idioma:** una lista desplegable: **Sistema** (sigue al sistema operativo)
-y luego cada idioma en que está disponible la interfaz, cada uno con su
-propio nombre (primero English y después por orden alfabético: por ejemplo,
-Español). La interfaz cambia al momento. Un idioma del sistema sin
-traducción propia usa el más cercano (el francés de Canadá usa el francés;
-el portugués de Brasil, el portugués), y si no, el inglés. Un idioma del
-archivo de configuración que la interfaz no tiene aparece como **Sistema** y
-sigue al sistema operativo.
-
-La interfaz en todos los idiomas, incluidos el inglés y el español, se ha
-generado con IA y puede contener errores. **Acerca de** lleva un aviso legal
-general que los cubre a todos. Las correcciones son bienvenidas como issues
-o pull requests.
-
 ## Cartuchera {#cartwall}
 
 ![Configuración, Cartuchera: las páginas, la rejilla y el editor del cartucho seleccionado](../../images/guide/settings-cartwall.png)
@@ -282,49 +297,9 @@ quita sus pistas que faltan, sin abrir la ventana de la biblioteca. Consulta
 [Biblioteca](library.md#categories) y
 [Carpetas vigiladas](library.md#watched-folders).
 
-**Editor externo** es el editor de audio que *Abrir en el editor externo*
-abre con el archivo de una pista: la ruta del programa (o *Ninguno*),
-**Elegir…** para escogerlo y **Quitar** para borrarlo. En macOS se puede
-elegir un paquete de aplicación (`.app`). Si el programa no se puede
-iniciar, un aviso lo dice. La fila no se muestra en Android, ni en las
-versiones Flatpak y snap. Véase [Cuando un archivo
-cambia](library.md#when-a-file-changes).
-
-## Automatización {#automation}
-
-Las rotaciones del [musicalizador](automation.md), las plantillas y días
-de la Parrilla, y las reglas del musicalizador (no en Android).
-
-![Configuración, Automatización: las rotaciones Música (la por defecto) y Hits, la Música seleccionada con su único paso sobre toda la música, y el principio de Plantillas y días](../../images/guide/music-fill-rotations.png)
-
-- **Rotaciones:** la lista, con la por defecto marcada. **Nueva rotación**
-  añade una que reproduce toda la música, **Hacer por defecto** convierte la
-  seleccionada en la por defecto y **Borrar rotación** la elimina (la última
-  no se puede borrar).
-- **La rotación seleccionada:** su **Nombre**, y luego una fila por cada
-  **paso**: de dónde salen sus pistas (una categoría con sus subcategorías,
-  o *Todo* de un tipo), cuántas reproduce cada vez (**Como mínimo** 0–99,
-  **Como máximo** 1–99; un mínimo de 0 permite que el paso se salte algunos
-  turnos), **Subir**, **Bajar** y **Quitar**. **Añadir paso** añade uno al
-  final. Un paso cuya categoría se borró lo dice; en su turno el
-  musicalizador reproduce en su lugar una canción de la rotación por
-  defecto (cualquier música, si el paso es de la propia rotación por
-  defecto).
-- **Plantillas y días:** las plantillas, con **Editar…** (abre la plantilla
-  como una lista y cierra Configuración), **Nueva plantilla**,
-  **Duplicar**, **Eliminar** y el nombre; la **semana tipo**, una plantilla
-  por día de la semana; y un mes de fechas (en ámbar: cambiadas), con la
-  plantilla de la fecha elegida y **Editar día…**. Véase
-  [Plantillas y días](automation.md#templates-and-days).
-- **Musicalizador:** cuánto tiempo debe pasar antes de que la misma pista
-  pueda volver a sonar (3 horas, o cuando haya sonado la mitad de las demás
-  pistas de su paso, lo que ocurra primero; 0 desactiva cualquiera de las
-  dos), el mismo artista (30 minutos), el **margen por delante** (30 minutos
-  de música en cola) y las **pistas sonadas que se conservan** en su lista
-  (50).
-
-**Restaurar valores por defecto** restablece las reglas; las rotaciones se
-quedan.
+Las rotaciones y las reglas del musicalizador y las plantillas y días de la
+Parrilla están en sus propias ventanas, que se abren desde sus columnas:
+véase [Automatización](automation.md).
 
 ## Atajos de teclado {#keyboard-shortcuts}
 

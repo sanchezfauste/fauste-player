@@ -48,9 +48,13 @@ subcategorías. Unha pista pertence como máximo a unha categoría.
   Gárdase cales están abertas.
 - **Nova categoría** (＋ sobre a árbore) pide un nome, unha cor e un *tipo*. Unha
   categoría nova toma a cor e o tipo da categoría na que se crea; o tipo é o
-  que toma unha pista cando entra na categoría, e cambialo despois deixa as
-  pistas que xa están nela como están. Un nome non pode estar baleiro nin
-  repetir o nome dunha irmá; as categorías aniñan só ata un límite.
+  que toma unha pista cando entra na categoría. Cando cambias o tipo dunha
+  categoría e algunhas das súas pistas teñen outro tipo, unha pregunta:
+  **Cambiar tamén as pistas** dálles o tipo novo, **Só a categoría** déixaas
+  como están (só o toman as pistas que entren despois) e **Cancelar** non
+  cambia nada. As pistas das súas subcategorías conservan o seu tipo en
+  ambos os casos. Un nome non pode estar baleiro nin repetir o nome dunha
+  irmá; as categorías aniñan só ata un límite.
 - **Fai clic dereito** nunha categoría (ou pulsación longa nunha pantalla
   táctil) para **Nova subcategoría…**, **Cambiar o nome…**, **Cor**, **Tipo** e
   **Eliminar…**. No escritorio o menú tamén ten **Vixiar cartafol…**
@@ -208,7 +212,7 @@ editor de audio. Fauste Player axuda coas dúas metades.
 
 **Abrir no editor externo** (o menú da fila da biblioteca e das filas das
 listas) abre o programa que escolliches en [Configuración →
-Biblioteca](settings.md#library) co ficheiro da pista. Actúa sobre unha
+Xeral](settings.md#general) co ficheiro da pista. Actúa sobre unha
 pista. A entrada aparece atenuada, co motivo na súa axuda emerxente, cando
 non hai ningún editor configurado, cando o ficheiro falta ou non se pode ler,
 ou cando a pista está *soando*: a pista actual dun reprodutor (soando ou en

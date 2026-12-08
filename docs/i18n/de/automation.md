@@ -4,7 +4,7 @@ Die Automatisierung hält den Sender auf Sendung, wenn niemand im Studio ist.
 Diese Version hat den **Musikfüller**, einen Player, der die Musik nach
 Regeln, die du festlegst, selbst auswählt und nie aus Mangel an einer Liste
 stehen bleibt, und die Spalte **Sendeplan**, die die zeitgesteuerten Blöcke
-des Tages ausführt, gebaut aus Vorlagen in den Einstellungen.
+des Tages ausführt, gebaut aus Vorlagen im Fenster **Automatisierung**.
 Die Player, die du schon benutzt (P1 … Pn), bleiben unberührt: Sie gehören
 weiterhin dir für Sendungen, die du vorbereitest und live spielst.
 
@@ -56,19 +56,19 @@ diesen Tag: Die Vorlage bleibt, wie sie ist.
   schon eingetragen. Ist die Spalte für alle zu schmal, liegen die, die nicht
   passen, hinter **⋯**.
 - Ziehe Tracks aus der Bibliothek oder Audiodateien aus deinem Dateimanager
-  auf eine Zeile, um sie davor einzufügen (oder dahinter, auf der unteren
-  Hälfte der Zeile, wie bei einer Playlist: So kommen sie ans Ende eines
-  Blocks), und ziehe Zeilen innerhalb desselben Tages, um sie zu verschieben.
-  Die Zeile, die du hinzufügst, ist gewählt und in den sichtbaren Bereich
-  gerollt, sodass die nächste darunter kommt.
+  auf die Liste, und ziehe Zeilen innerhalb desselben Tages, um sie zu
+  verschieben. Wie bei einer Playlist landen sie dort, wo die Linie es
+  zeigt: zwischen zwei Zeilen, und unter der letzten Zeile am Ende des
+  letzten Blocks. Nahe am oberen oder unteren Rand der Liste scrollt die
+  Liste beim Ziehen von selbst. Die Zeile, die du hinzufügst, ist gewählt
+  und in den sichtbaren Bereich gerollt, sodass die nächste darunter kommt.
 - Rechtsklicke eine Zeile für **Feste Startzeit** und **Aus dem heutigen
   Sendeplan entfernen**. Klicke (oder rechtsklicke) einen Blockkopf, um am
   Ende dieses Blocks einen **Titel…**, einen **Kategorie-Titel…** oder einen
   **Musikfüller (Rotation)…** hinzuzufügen, oder für **Zeit ändern…**,
   **Block entfernen** und, bei einem geänderten Block, **Zurück zur Vorlage**.
-- Während du über einen Blockkopf ziehst, zeigt die Linie darunter, dass das
-  Ablegen am Anfang dieses Blocks landet; um Zeilen ans Ende des Blocks
-  darüber zu legen, lege sie auf der unteren Hälfte seiner letzten Zeile ab.
+- Über einem Blockkopf legt die obere Hälfte die Zeilen ans Ende des Blocks
+  darüber und die untere Hälfte an den Anfang dieses Blocks.
 - Was schon gespielt hat, das Element on Air und vergangene Tage lassen sich
   nicht ändern. Eine Änderung am Block on Air wirkt nach dem Element on Air.
 
@@ -113,34 +113,43 @@ im selben Menü setzt als nächstes Element, was die Uhrzeit sagt.
 
 Der Sendeplan spielt jeden Tag nach einer **Vorlage**: einem Tag aus Blöcken.
 Eine neue Installation hat eine, „Basis“, für jeden Tag. Vorlagen entstehen
-in Einstellungen → **Automatisierung** unter **Vorlagen und Tage** (nicht
-unter Android); die Spalte Sendeplan ändert nur heute, wie oben.
+im Fenster **Automatisierung** (nicht unter Android); die Spalte Sendeplan
+ändert nur heute, wie oben. Öffne das Fenster mit dem Zahnrad
+(**Automatisierungs-Einstellungen…**) im Kopf der Spalte Sendeplan, über das
+Rechtsklickmenü dieses Kopfs, mit einem Rechtsklick auf die Kachel
+**Sendeplan** in der oberen Leiste (auch, während die Spalte ausgeblendet
+ist) oder mit seinem Tastenkürzel (siehe [Tastatur](keyboard.md)). Es
+schwebt wie die Bibliothek über dem Hauptfenster: Verschiebe es an seiner
+Titelleiste, ändere seine Größe an den Rändern, minimiere, maximiere oder
+schließe es; es öffnet sich dort, wo du es gelassen hast.
 
-![Einstellungen, Automatisierung, Vorlagen und Tage: die Vorlagen Basis und Weekend mit Bearbeiten…, Neue Vorlage, Duplizieren, Löschen und dem Namen; der Wochenplan, Basis von Montag bis Freitag und Weekend am Samstag und Sonntag; der Monat mit heute gewählt, die Daten mit Änderungen in Bernstein, die Vorlage des Datums und Tag bearbeiten…](../../images/guide/automation-week.png)
+![Das Fenster Automatisierung, Vorlagen: die Suche, die Vorlagen Basis und Weekend mit Neue Vorlage, Duplizieren, Löschen und dem Namen, daneben die Blöcke von Basis](../../images/guide/automation-templates.png)
 
-- **Vorlagen.** Wähle eine und drücke **Bearbeiten…** (oder doppelklicke
-  sie), um sie zu öffnen; **Neue Vorlage**, **Duplizieren** und **Löschen**
-  stehen daneben, ihr Name darunter.
-- **Wochenplan.** Welche Vorlage jeder Wochentag verwendet.
-- **Tage.** Wähle ein Datum im Kalender (Daten mit Änderungen sind
-  bernsteinfarben). Ein Datum kann eine andere Vorlage als die seines
-  Wochentags verwenden (ein Feiertag an einem Donnerstag kann die des
-  Wochenendes nehmen). **Tag bearbeiten…** öffnet dieses Datum, um seine
-  Blöcke nur für dieses Datum zu ändern; vergangene Daten lassen sich nicht
-  ändern.
+- **Vorlagen.** Die Liste links, mit einem Feld **Suchen**, wenn du viele
+  hast; **Neue Vorlage**, **Duplizieren** und **Löschen** darunter, und der
+  Name der gewählten Vorlage. Die Blöcke der gewählten Vorlage stehen rechts,
+  wo du sie änderst.
+- **Woche und Tage.** Links, welche Vorlage jeder Wochentag verwendet (der
+  **Wochenplan**), und der Monat (Daten mit Änderungen sind
+  bernsteinfarben). Rechts das gewählte Datum: Es kann eine andere Vorlage
+  als die seines Wochentags verwenden (ein Feiertag an einem Donnerstag kann
+  die des Wochenendes nehmen), und seine Blöcke, die du nur für dieses Datum
+  änderst. Heute wird in der Spalte Sendeplan bearbeitet; heute und
+  vergangene Daten erscheinen hier schreibgeschützt.
 
-Eine Vorlage oder ein Datum öffnet sich in einem eigenen Fenster, das die
-Einstellungen schließt. Es ist dieselbe Liste wie die Spalte Sendeplan, und
-du änderst sie genauso: die Buttons unten (Titel…, Kategorie-Titel…,
-Musikfüller (Rotation)…, Block…, die unter der gewählten Zeile einfügen),
-Tracks, die du aus der Bibliothek (oder Dateien, die du aus deinem
-Dateimanager) auf eine Zeile ziehst, Zeilen, die du zum Verschieben ziehst,
-das Rechtsklickmenü der Zeilen und das Menü der Blockköpfe. Es spielt nie
-und kann neben der Bibliothek offen bleiben. Das Fenster von heute zeigt, was
-gespielt hat und was spielt, wie der Sendeplan; das Fenster eines Tages
-schließt sich um Mitternacht, wenn sich dieser Tag nicht mehr ändern lässt.
+![Das Fenster Automatisierung, Woche und Tage: der Wochenplan, der Monat mit dem gewählten heutigen Tag und die Blöcke von heute schreibgeschützt mit dem Hinweis, dass heute im Sendeplan bearbeitet wird](../../images/guide/automation-week.png)
 
-![Eine Vorlage in ihrem Fenster: die Blöcke der Vorlage Basis nach Startzeit, jeder mit seiner Senderkennung, seinen Spots und danach dem Musikfüller, und Hinzufügen unten](../../images/guide/automation-templates.png)
+**Vorlage bearbeiten…** im Menü eines Blockkopfs der Spalte Sendeplan öffnet
+die Vorlage, aus der der Block stammt, um sie für die kommenden Tage zu
+ändern.
+
+Die Liste einer Vorlage oder eines Datums ist dieselbe Liste wie die Spalte
+Sendeplan, und du änderst sie genauso: die Buttons unten (Titel…,
+Kategorie-Titel…, Musikfüller (Rotation)…, Block…, die unter der gewählten
+Zeile einfügen), Tracks, die du aus der Bibliothek (oder Dateien, die du aus
+deinem Dateimanager) auf die Liste ziehst, Zeilen, die du zum Verschieben
+ziehst, das Rechtsklickmenü der Zeilen und das Menü der Blockköpfe. Sie
+spielt nie, und das Fenster kann neben der Bibliothek offen bleiben.
 
 Ein **Kategorie-Titel** in einer Vorlage spielt einen Track dieser Kategorie,
 jedes Mal einen anderen. Das Element **Musikfüller** wählt die Rotation, die
@@ -168,7 +177,8 @@ die Transport-Buttons, der Fader und die Track-Liste. Der Unterschied ist die
 Liste:
 
 - sie **füllt sich selbst** aus einer **Rotation** (unten), immer etwa eine
-  halbe Stunde im Voraus (*Vorlauf*, in Einstellungen → Automatisierung);
+  halbe Stunde im Voraus (*Vorlauf*, in den Regeln des Fensters
+  Musikfüller);
 - sie **kürzt sich selbst**: Sie behält die letzten 50 Tracks, die sie
   gespielt hat, und entfernt ältere, damit sie wochenlang laufen kann;
 - vor einem Block des Sendeplans kann sie **Titel, die sie selbst gewählt hat,
@@ -181,18 +191,21 @@ Liste:
 
 Ihre Ausgänge werden in Einstellungen → Audioausgänge in der Zeile
 **Musikfüller** festgelegt, wie bei jedem Player. Sie hat keine Nummer, keine
-Tastenkürzel und keine MIDI-Belegungen, und die Fernsteuerung sieht sie nicht.
+Tastenkürzel und keine MIDI-Belegungen. Die [Fernsteuerung](remote-control.md)
+erreicht sie, und den Sendeplan, über ihren Namen (`/fauste/music/…`,
+`/fauste/log/…` und die Player der API mit ihrer Rolle).
 
 Drücke **Abspielen**, um sie zu starten, und **Stopp danach**, um den Titel
 on Air zu Ende laufen zu lassen und zu stoppen. Wie jeder Player startet sie
-nie von selbst, auch nicht nach einem Neustart. Solange sie zwischen Blöcken
-für den Sendeplan spielt, stoppt ein Stoppen oder Pausieren auch die
-Automatisierung, und ihr Stopp danach stoppt die Automatisierung, wenn der
-Titel endet; kommt zuerst die Zeit eines Blocks, spielt der Block, und die
-Markierung wird entfernt. Wurde der Sendeplan während der Musik pausiert,
-spielt Abspielen in der Spalte Musikfüller den Titel für sich allein: Das
-Abspielen des Sendeplans setzt ihn nicht mehr fort, und sein Stopp stoppt ihn
-nicht mehr.
+nie von selbst, auch nicht nach einem Neustart: Ein Titel, den sie on Air
+hatte, kommt pausiert zurück, und Abspielen im Sendeplan spielt ihn von dort
+weiter. Solange sie zwischen Blöcken für den Sendeplan spielt, stoppt ein
+Stoppen oder Pausieren auch die Automatisierung, und ihr Stopp danach stoppt
+die Automatisierung, wenn der Titel endet; kommt zuerst die Zeit eines
+Blocks, spielt der Block, und die Markierung wird entfernt. Wurde der
+Sendeplan während der Musik pausiert, spielt Abspielen in der Spalte
+Musikfüller den Titel für sich allein: Das Abspielen des Sendeplans setzt
+ihn nicht mehr fort, und sein Stopp stoppt ihn nicht mehr.
 
 Über ihrer Liste, wo ein Player seine Playlist-Tabs hat, zeigt die Spalte
 Musikfüller die **Rotation**, die sie spielt. Wähle dort eine andere: Die
@@ -226,9 +239,35 @@ Standardrotation (beliebige Musik, wenn der Schritt zur Standardrotation
 selbst gehört), sodass die anderen Schritte ihren Platz behalten: Eine
 Senderkennung kommt weiterhin zwischen den Titeln.
 
-Rotationen werden in Einstellungen → Automatisierung erstellt:
+Rotationen werden im Fenster **Musikfüller** erstellt: Öffne es mit dem
+Zahnrad (**Musikfüller-Einstellungen…**) im Kopf der Spalte Musikfüller, über
+das Rechtsklickmenü dieses Kopfs, mit einem Rechtsklick auf die Kachel
+**Musikfüller** in der oberen Leiste oder mit seinem Tastenkürzel. Sein Tab
+**Rotationen** listet sie links auf, mit einem Feld **Suchen**, der Standard
+mit einem Stern markiert und die gerade spielende mit einem Lautsprecher;
+**Neue Rotation**, **Duplizieren**, **Zum Standard machen** und **Rotation
+löschen** stehen darunter. Name und Schritte der gewählten Rotation stehen
+rechts. Sein Tab **Regeln** enthält die Regeln unten, mit
+**Standardwerte wiederherstellen** (es setzt die Regeln zurück; die
+Rotationen bleiben).
 
-![Einstellungen, Automatisierung: die Rotationen Music (der Standard) und Hits, die gewählte Music mit ihrem einen Schritt über die gesamte Musik, ihren Zahlen Mindestens und Höchstens und dem Anfang von Vorlagen und Tage](../../images/guide/music-fill-rotations.png)
+- **Die gewählte Rotation:** ihr **Name**, dann eine Zeile pro **Schritt**:
+  woher seine Tracks kommen (eine Kategorie mit ihren Unterkategorien oder
+  *Alle* einer Art), wie viele er jedes Mal spielt (**Mindestens** 0–99,
+  **Höchstens** 1–99; mindestens 0 lässt den Schritt manche Runden
+  aussetzen; die Schieberegler reichen bis 10, eine größere Zahl tippst du
+  in das Feld daneben), **Nach oben**, **Nach unten** und **Entfernen**.
+  **Schritt hinzufügen** fügt am Ende einen hinzu. Ein Schritt, dessen
+  Kategorie gelöscht wurde, sagt es. **Neue Rotation** fügt eine hinzu, die
+  alle Musik spielt; die letzte Rotation lässt sich nicht löschen.
+- **Regeln:** wie lange es dauert, bis derselbe Track wieder spielen darf
+  (3 Stunden, oder sobald die Hälfte der anderen Tracks seines Schritts
+  gelaufen ist, was zuerst eintritt; 0 schaltet beides ab), derselbe
+  Interpret (30 Minuten), der **Vorlauf** (30 Minuten Musik in der
+  Warteschlange) und die **behaltenen gespielten Titel** in ihrer Liste
+  (50).
+
+![Das Fenster Musikfüller, Rotationen: die Rotationen Music (der Standard) und Hits, und die gewählte Music mit ihrem einen Schritt über alle Musik, ihren Werten Mindestens und Höchstens](../../images/guide/music-fill-rotations.png)
 
 ## Wie er auswählt {#how-it-chooses}
 
@@ -244,9 +283,8 @@ Reihenfolge nie zu einem festen Zyklus wird. Außerdem hält er auseinander:
 Alles, was auf Sendung ging, zählt, vom Musikfüller, einem Player oder der
 Cartwall; Vorhören nicht. Kann eine kleine Kategorie die Regeln nicht
 einhalten, gibt der Musikfüller lieber nach, als zu verstummen: zuerst beim
-Interpreten, dann beim Track. Einstellungen → Automatisierung enthält alle
-Werte, und dort erstellst, benennst und änderst du Rotationen (siehe
-[Einstellungen](settings.md#automation)).
+Interpreten, dann beim Track. Der Tab **Regeln** des Fensters Musikfüller
+enthält alle Werte.
 
 Vor einem Block des Sendeplans wählt der Musikfüller seine letzten Titel auch
 nach ihrer Länge, damit die Musik sauber endet: Der Titel, der beim Beginn des

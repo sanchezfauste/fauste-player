@@ -287,6 +287,6 @@ podem soar ao mesmo tempo depende do telemóvel.
 
 As superfícies de controlo MIDI, o controlo remoto, a edição de etiquetas e
 capas, os ficheiros de listas e de páginas de cartuchos e a automatização (o
-musicalizador e Definições → Automatização) são, por agora, funcionalidades
+musicalizador, a Grelha e as suas janelas) são, por agora, funcionalidades
 do computador. Um teclado ligado a um tablet funciona como no
 computador (ver [Teclado](keyboard.md)).

@@ -109,6 +109,14 @@ botons):
   plegar una cartutxera maximitzada hi posa fi.
 - **Amagar** amaga el panell, com fa el seu mosaic de la barra superior.
 
+Les capçaleres de **Graella** i **Musicalitzador** tenen un tercer botó, un
+engranatge (**Configuració de l'automatització…** i **Configuració del
+musicalitzador…**), a l'esquerra dels altres dos: obre la [finestra
+Automatització o Musicalitzador](automation.md#templates-and-days). La mateixa
+entrada encapçala el menú de la seva capçalera, i el menú d'un clic dret a la
+seva rajola de la barra superior, que funciona mentre la columna està
+amagada.
+
 ## El menú de disposició {#the-layout-menu}
 
 El botó de disposició, a la dreta dels mosaics, obre un menú amb:

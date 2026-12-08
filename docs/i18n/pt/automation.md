@@ -4,7 +4,7 @@ A automatização mantém a estação no ar quando não há ninguém no estúdio
 versão tem o **musicalizador**, um leitor que escolhe a música sozinho, a
 partir das regras que define, e nunca pára por falta de lista, e a coluna
 **Grelha**, que executa os blocos horários do dia, feitos a partir de modelos
-nas Definições.
+na janela **Automatização**.
 Os leitores que já usa (P1 … Pn) não são tocados: continuam a ser seus para
 os programas que prepara e emite em direto.
 
@@ -53,19 +53,19 @@ modelo fica como está.
   preenchida. Quando a coluna é demasiado estreita para todos, os que não
   cabem ficam atrás de **⋯**.
 - Arraste faixas da biblioteca, ou ficheiros de áudio do seu gestor de
-  ficheiros, para uma linha para os pôr antes dela (ou depois, na metade
-  inferior da linha, como numa playlist: é assim que vão para o fim de um
-  bloco), e arraste linhas dentro do mesmo dia para as mover. A linha que
-  adiciona fica selecionada e à vista, por isso a seguinte que adicionar vai
-  para baixo dela.
+  ficheiros, para a lista, e arraste linhas dentro do mesmo dia para as
+  mover. Como numa playlist, vão para onde a linha indica: entre duas
+  linhas, e por baixo da última linha para o fim do último bloco. Perto da
+  margem superior ou inferior da lista, a lista desloca-se sozinha enquanto
+  arrasta. A linha que adiciona fica selecionada e à vista, por isso a
+  seguinte que adicionar vai para baixo dela.
 - Clique com o botão direito numa linha para **Hora fixa** e **Remover da
   grelha de hoje**. Clique (ou clique com o botão direito) num cabeçalho de
   bloco para adicionar uma **Faixa…**, uma **Faixa de categoria…** ou um
   **Musicalizador (rotação)…** no fim desse bloco, ou para **Alterar hora…**,
   **Remover bloco** e, num bloco alterado, **Voltar ao modelo**.
-- Enquanto arrasta sobre um cabeçalho de bloco, a linha por baixo mostra que
-  larga no início desse bloco; para pôr linhas no fim do bloco de cima,
-  largue-as na metade inferior da sua última linha.
+- Sobre um cabeçalho de bloco, a metade superior põe as linhas no fim do
+  bloco de cima e a metade inferior no início desse bloco.
 - O que já tocou, o elemento no ar e os dias passados não podem ser
   alterados. Uma alteração ao bloco no ar tem efeito depois do elemento no
   ar.
@@ -109,33 +109,41 @@ mesmo menu, põe como seguinte o que diz a hora.
 ## Modelos e dias {#templates-and-days}
 
 A Grelha reproduz cada dia a partir de um **modelo**: um dia de blocos. Uma
-instalação nova tem um, "Base", para todos os dias. Os modelos fazem-se em
-Definições → **Automatização**, em **Modelos e dias** (não no Android); a
-coluna Grelha só altera o dia de hoje, como acima.
+instalação nova tem um, "Base", para todos os dias. Os modelos fazem-se na
+janela **Automatização** (não no Android); a coluna Grelha só altera o dia de
+hoje, como acima. Abra a janela com a roda dentada (**Definições da
+automatização…**) no cabeçalho da coluna Grelha, a partir do menu do botão
+direito desse cabeçalho, clicando com o botão direito no mosaico **Grelha**
+da barra superior (também enquanto a coluna está oculta) ou com o seu atalho
+de teclado (ver [Teclado](keyboard.md)). Flutua sobre a janela principal
+como a biblioteca: mova-a pela barra de título, redimensione-a pelas
+margens, minimize-a, maximize-a ou feche-a; abre-se onde a deixou.
 
-![Definições, Automatização, Modelos e dias: os modelos Base e Weekend com Editar…, Novo modelo, Duplicar, Eliminar e o nome; a semana tipo, Base de segunda a sexta e Weekend ao sábado e domingo; o mês com hoje escolhido, as datas com alterações a âmbar, o modelo da data e Editar dia…](../../images/guide/automation-week.png)
+![A janela Automatização, Modelos: a pesquisa, os modelos Base e Weekend com Novo modelo, Duplicar, Eliminar e o nome, e os blocos de Base ao lado](../../images/guide/automation-templates.png)
 
-- **Modelos.** Escolha um e prima **Editar…** (ou faça duplo clique nele)
-  para o abrir; **Novo modelo**, **Duplicar** e **Eliminar** estão ao lado, e
-  o seu nome por baixo.
-- **Semana tipo.** Que modelo usa cada dia da semana.
-- **Dias.** Escolha uma data no calendário (as datas com alterações estão a
-  âmbar). Uma data pode usar um modelo diferente do do seu dia da semana (um
-  feriado a uma quinta-feira pode usar o do fim de semana). **Editar dia…**
-  abre essa data, para alterar os seus blocos só para essa data; as datas
-  passadas não podem ser alteradas.
+- **Modelos.** A lista à esquerda, com uma caixa **Procurar** quando tem
+  muitos; **Novo modelo**, **Duplicar** e **Eliminar** por baixo, e o nome
+  do modelo escolhido. Os blocos do modelo escolhido estão à direita, onde
+  os altera.
+- **Semana e dias.** À esquerda, que modelo usa cada dia da semana (a
+  **semana tipo**) e o mês (as datas com alterações estão a âmbar). À
+  direita, a data escolhida: pode usar um modelo diferente do do seu dia da
+  semana (um feriado a uma quinta-feira pode usar o do fim de semana), e os
+  seus blocos, que altera só para essa data. O dia de hoje edita-se na
+  coluna Grelha; hoje e as datas passadas aparecem aqui só para leitura.
 
-Um modelo ou uma data abre-se na sua própria janela, que fecha as
-Definições. É a mesma lista que a coluna Grelha, e altera-se da mesma forma:
-os botões no fundo (Faixa…, Faixa de categoria…, Musicalizador (rotação)…,
-Bloco horário…, que adicionam abaixo da linha que seleciona), faixas
-arrastadas da biblioteca (ou ficheiros do seu gestor de ficheiros) para uma
-linha, linhas arrastadas para as mover, o menu do botão direito das linhas e
-o menu dos cabeçalhos de bloco. Nunca toca, e pode ficar aberta ao lado da
-biblioteca. A janela de hoje mostra o que tocou e o que toca, como a Grelha;
-a janela de um dia fecha-se à meia-noite, quando esse dia já não pode mudar.
+![A janela Automatização, Semana e dias: a semana tipo, o mês com hoje escolhido, e os blocos de hoje só para leitura com a nota de que hoje se edita na Grelha](../../images/guide/automation-week.png)
 
-![Um modelo aberto na sua janela: os blocos do modelo Base por hora de início, cada um com o seu indicativo da estação, os seus spots e o musicalizador depois, e Adicionar no fundo](../../images/guide/automation-templates.png)
+**Editar o modelo…**, no menu de um cabeçalho de bloco da coluna Grelha,
+abre o modelo de onde vem o bloco, para o alterar para os dias seguintes.
+
+A lista de um modelo ou de uma data é a mesma lista que a coluna Grelha, e
+altera-se da mesma forma: os botões no fundo (Faixa…, Faixa de categoria…,
+Musicalizador (rotação)…, Bloco horário…, que adicionam abaixo da linha que
+seleciona), faixas arrastadas da biblioteca (ou ficheiros do seu gestor de
+ficheiros) para a lista, linhas arrastadas para as mover, o menu do botão
+direito das linhas e o menu dos cabeçalhos de bloco. Nunca toca, e a janela
+pode ficar aberta ao lado da biblioteca.
 
 Uma **faixa de categoria** num modelo reproduz uma faixa dessa categoria, uma
 diferente de cada vez. O elemento **Musicalizador** escolhe a rotação que o
@@ -162,8 +170,8 @@ onda, os botões de transporte, o fader e a lista de faixas. A diferença está
 na lista:
 
 - **enche-se sozinha** a partir de uma **rotação** (abaixo), sempre com cerca
-  de meia hora de avanço (a *margem à frente*, em Definições →
-  Automatização);
+  de meia hora de avanço (a *margem à frente*, nas Regras da janela
+  Musicalizador);
 - **apara-se sozinha**: mantém as últimas 50 faixas que reproduziu e remove as
   mais antigas, para poder funcionar durante semanas;
 - antes de um bloco da grelha pode **trocar canções que escolheu ela própria**
@@ -176,17 +184,20 @@ na lista:
 
 As suas saídas definem-se em Definições → Saídas de áudio, na linha
 **Musicalizador**, como para qualquer leitor. Não tem número, nem atalhos de
-teclado nem associações MIDI, e o controlo remoto não a vê.
+teclado nem associações MIDI. O [controlo remoto](remote-control.md) chega a
+ela, e à Grelha, pelo nome (`/fauste/music/…`, `/fauste/log/…`, e os
+leitores da API com a sua função).
 
 Prima **Reproduzir** para a pôr a funcionar e **Stop no fim** para deixar
 acabar a canção que está no ar e parar. Como todos os leitores, nunca arranca
-sozinha, nem sequer depois de um reinício. Enquanto toca para a Grelha entre
-blocos, pará-la ou pô-la em pausa também pára a automatização, e o seu Stop
-no fim pára a automatização quando a canção acaba; se a hora de um bloco
-chegar primeiro, o bloco toca e a marca é retirada. Depois de a Grelha ter
-sido posta em pausa durante a música, Reproduzir na coluna Musicalizador
-reproduz a canção por conta própria: o Reproduzir da Grelha já não a retoma,
-e o seu Stop já não a pára.
+sozinha, nem sequer depois de um reinício: uma canção que tinha no ar volta
+em pausa, e Reproduzir na Grelha continua-a a partir daí. Enquanto toca para
+a Grelha entre blocos, pará-la ou pô-la em pausa também pára a
+automatização, e o seu Stop no fim pára a automatização quando a canção
+acaba; se a hora de um bloco chegar primeiro, o bloco toca e a marca é
+retirada. Depois de a Grelha ter sido posta em pausa durante a música,
+Reproduzir na coluna Musicalizador reproduz a canção por conta própria: o
+Reproduzir da Grelha já não a retoma, e o seu Stop já não a pára.
 
 Por cima da sua lista, onde um leitor tem os separadores das listas, a coluna
 Musicalizador mostra a **rotação** que reproduz. Escolha outra aí: as canções
@@ -220,9 +231,33 @@ predefinida (qualquer música, se o passo for da própria rotação
 predefinida), para que os outros passos mantenham o seu lugar: um indicativo
 da estação continua a vir entre canções.
 
-As rotações criam-se em Definições → Automatização:
+As rotações criam-se na janela **Musicalizador**: abra-a com a roda dentada
+(**Definições do musicalizador…**) no cabeçalho da coluna Musicalizador, a
+partir do menu do botão direito desse cabeçalho, clicando com o botão
+direito no mosaico **Musicalizador** da barra superior ou com o seu atalho
+de teclado. O separador **Rotações** lista-as à esquerda, com uma caixa
+**Procurar**, a predefinida marcada com uma estrela e a que toca agora com
+um altifalante; **Nova rotação**, **Duplicar**, **Tornar predefinida** e
+**Eliminar rotação** estão por baixo. O nome e os passos da rotação
+escolhida estão à direita. O separador **Regras** contém as regras abaixo,
+com **Repor predefinições** (repõe as regras; as rotações ficam).
 
-![Definições, Automatização: as rotações Music (a predefinida) e Hits, a Music selecionada com o seu único passo sobre toda a música, as suas contagens No mínimo e No máximo, e o início de Modelos e dias](../../images/guide/music-fill-rotations.png)
+- **A rotação escolhida:** o seu **Nome**, e depois uma linha por cada
+  **passo**: de onde vêm as suas faixas (uma categoria com as suas
+  subcategorias, ou *Tudo* de um tipo), quantas reproduz de cada vez (**No
+  mínimo** 0–99, **No máximo** 1–99; um mínimo de 0 permite que o passo
+  salte algumas vezes; os controlos deslizantes vão até 10, e um número
+  maior escreve-se na caixa ao lado), **Subir**, **Descer** e **Remover**.
+  **Adicionar passo** adiciona um no fim. Um passo cuja categoria foi
+  eliminada indica-o. **Nova rotação** adiciona uma que reproduz toda a
+  música; a última rotação não pode ser eliminada.
+- **Regras:** quanto tempo deve passar antes de a mesma faixa poder voltar a
+  tocar (3 horas, ou quando metade das outras faixas do seu passo tiverem
+  ido para o ar, o que acontecer primeiro; 0 desativa qualquer uma delas), o
+  mesmo artista (30 minutos), a **margem à frente** (30 minutos de música
+  em fila) e as **faixas tocadas que se mantêm** na sua lista (50).
+
+![A janela Musicalizador, Rotações: as rotações Música (a predefinida) e Hits, e a Música selecionada com o seu único passo sobre toda a música, as suas quantidades No mínimo e No máximo](../../images/guide/music-fill-rotations.png)
 
 ## Como escolhe {#how-it-chooses}
 
@@ -238,9 +273,8 @@ torne um ciclo fixo. Também mantém afastados:
 Conta tudo o que foi para o ar, do musicalizador, de um leitor ou da
 cartucheira; a pré-escuta não conta. Quando uma categoria pequena não
 consegue manter as regras, o musicalizador cede em vez de ficar em silêncio:
-primeiro no artista, depois na faixa. Definições → Automatização tem todos os
-valores, e é onde se criam, renomeiam e alteram as rotações (ver
-[Definições](settings.md#automation)).
+primeiro no artista, depois na faixa. O separador **Regras** da janela
+Musicalizador tem todos os valores.
 
 Antes de um bloco da grelha, o musicalizador também escolhe as suas últimas
 canções pela duração, para que a música acabe de forma limpa: a canção que

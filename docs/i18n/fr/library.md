@@ -50,11 +50,15 @@ au plus.
   qui sont ouvertes sont enregistrées.
 - **Nouvelle catégorie** (＋ au-dessus de l'arborescence) demande un nom, une
   couleur et un *type*. Une nouvelle catégorie prend sa couleur et son type de
-  la catégorie dans laquelle elle est créée ; le type est ce que prend une
-  piste quand elle rejoint la catégorie, et le changer ensuite ne modifie pas
-  les pistes qui s'y trouvent déjà. Un nom ne peut pas être vide ni répéter
-  le nom d'une catégorie sœur ; les catégories ne s'imbriquent que jusqu'à une
-  limite.
+  la catégorie dans laquelle elle est créée ; le type est ce que prend une
+  piste quand elle rejoint la catégorie. Quand vous changez le type d'une
+  catégorie et que certaines de ses pistes ont un autre type, une question
+  s'affiche : **Changer aussi les pistes** leur donne le nouveau type, **La
+  catégorie seulement** les laisse telles quelles (seules les pistes qui la
+  rejoignent ensuite le prennent) et **Annuler** ne change rien. Les pistes
+  de ses sous-catégories gardent leur type dans les deux cas. Un nom ne peut
+  pas être vide ni répéter le nom d'une catégorie sœur ; les catégories ne
+  s'imbriquent que jusqu'à une limite.
 - **Faites un clic droit** sur une catégorie (ou un appui long sur un écran
   tactile) pour **Nouvelle sous-catégorie…**, **Renommer…**, **Couleur**,
   **Type** et **Supprimer…**. Sur l'ordinateur, le menu a aussi **Surveiller un
@@ -224,7 +228,7 @@ Préparer le matériel revient souvent à couper ou corriger un fichier dans un
 
 **Ouvrir dans l'éditeur externe** (le menu d'une ligne de la bibliothèque et
 des lignes de playlist) lance le programme choisi dans [Paramètres →
-Bibliothèque](settings.md#library) avec le fichier de la piste. Il agit sur
+Général](settings.md#general) avec le fichier de la piste. Il agit sur
 une seule piste. L'entrée est grisée, avec la raison en infobulle, quand
 aucun éditeur n'est défini, que le fichier est manquant ou illisible, ou que
 la piste est *en cours de diffusion* : la piste en cours d'un lecteur (en

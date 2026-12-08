@@ -4,7 +4,8 @@ La automatización mantiene la emisora al aire cuando no hay nadie en el
 estudio. Esta versión tiene el **musicalizador**, un player que elige la
 música por sí solo, a partir de las reglas que fijas, y que nunca se detiene
 por falta de lista, y la columna **Parrilla**, que ejecuta los bloques
-horarios del día, hechos a partir de plantillas en Configuración.
+horarios del día, hechos a partir de plantillas en la ventana
+**Automatización**.
 Los players que ya usas (P1 … Pn) no se tocan: siguen siendo tuyos para los
 programas que preparas y emites en directo.
 
@@ -54,19 +55,19 @@ la plantilla se queda como está.
   primera libre ya puesta. Cuando la columna es demasiado estrecha para
   todos, los que no caben están detrás de **⋯**.
 - Arrastra pistas de la biblioteca, o archivos de audio de tu gestor de
-  archivos, a una fila para ponerlos delante de ella (o detrás, en la mitad
-  inferior de la fila, como en una playlist: así van al final de un bloque),
-  y arrastra filas dentro del mismo día para moverlas. La fila que añades
+  archivos, a la lista, y arrastra filas dentro del mismo día para moverlas.
+  Como en una playlist, van donde indica la línea: entre dos filas, y debajo
+  de la última fila para el final del último bloque. Cerca del borde
+  superior o inferior de la lista, la lista se desplaza sola mientras
+  arrastras. La fila que añades
   queda seleccionada y a la vista, así que la siguiente que añadas va debajo.
 - Haz clic derecho en una fila para **Hora fija** y **Quitar de la parrilla
   de hoy**. Haz clic (o clic derecho) en una cabecera de bloque para añadir
   una **Pista…**, una **Pista de categoría…** o un **Musicalizador
   (rotación)…** al final de ese bloque, o para **Cambiar hora…**, **Quitar
   bloque** y, en un bloque cambiado, **Volver a la plantilla**.
-- Mientras arrastras sobre una cabecera de bloque, la línea que aparece
-  debajo indica que lo sueltas al principio de ese bloque; para poner filas
-  al final del bloque de arriba, suéltalas en la mitad inferior de su última
-  fila.
+- Sobre una cabecera de bloque, la mitad superior pone las filas al final
+  del bloque de arriba y la mitad inferior al principio de ese bloque.
 - Lo que ya sonó, el elemento al aire y los días pasados no se pueden
   cambiar. Un cambio en el bloque al aire tiene efecto después del elemento
   al aire.
@@ -113,34 +114,44 @@ hora.
 
 La Parrilla reproduce cada día a partir de una **plantilla**: un día de
 bloques. Una instalación nueva tiene una, "Base", para todos los días. Las
-plantillas se hacen en Configuración → **Automatización**, en **Plantillas
-y días** (no en Android); la columna Parrilla solo cambia el día de hoy,
-como se ha visto arriba.
+plantillas se hacen en la ventana **Automatización** (no en Android); la
+columna Parrilla solo cambia el día de hoy, como se ha visto arriba. Abre
+la ventana con el engranaje (**Ajustes de automatización…**) de la cabecera
+de la columna Parrilla, desde el menú de clic derecho de esa cabecera,
+haciendo clic derecho en el mosaico **Parrilla** de la barra superior
+(también mientras la columna está oculta) o con su atajo de teclado (véase
+[Teclado](keyboard.md)). Flota sobre la ventana principal como la
+biblioteca: muévela por su barra de título, cambia su tamaño desde los
+bordes, minimízala, maximízala o ciérrala; se abre donde la dejaste.
 
-![Configuración, Automatización, Plantillas y días: las plantillas Base y Weekend con Editar…, Nueva plantilla, Duplicar, Eliminar y el nombre; la semana tipo, Base de lunes a viernes y Weekend el sábado y el domingo; el mes con hoy elegido, las fechas con cambios en ámbar, la plantilla de la fecha y Editar día…](../../images/guide/automation-week.png)
+![La ventana Automatización, Plantillas: la búsqueda, las plantillas Base y Weekend con Nueva plantilla, Duplicar, Eliminar y el nombre, y los bloques de Base al lado](../../images/guide/automation-templates.png)
 
-- **Plantillas.** Elige una y pulsa **Editar…** (o haz doble clic en ella)
-  para abrirla; **Nueva plantilla**, **Duplicar** y **Eliminar** están al
-  lado, y su nombre debajo.
-- **Semana tipo.** Qué plantilla usa cada día de la semana.
-- **Días.** Elige una fecha en el calendario (las fechas con cambios están
-  en ámbar). Una fecha puede usar otra plantilla distinta de la de su día de
-  la semana (un festivo en jueves puede usar la del fin de semana).
-  **Editar día…** abre esa fecha, para cambiar sus bloques solo para esa
-  fecha; las fechas pasadas no se pueden cambiar.
+- **Plantillas.** La lista de la izquierda, con una casilla **Buscar**
+  cuando tienes muchas; **Nueva plantilla**, **Duplicar** y **Eliminar**
+  debajo, y el nombre de la plantilla elegida. Los bloques de la plantilla
+  elegida están a la derecha, donde los cambias.
+- **Semana y días.** A la izquierda, qué plantilla usa cada día de la
+  semana (la **semana tipo**) y el mes (las fechas con cambios están en
+  ámbar). A la derecha, la fecha elegida: puede usar otra plantilla
+  distinta de la de su día de la semana (un festivo en jueves puede usar la
+  del fin de semana), y sus bloques, que cambias solo para esa fecha. El día
+  de hoy se edita en la columna Parrilla; hoy y las fechas pasadas se
+  muestran aquí en solo lectura.
 
-Una plantilla o una fecha se abre en su propia ventana, que cierra
-Configuración. Es la misma lista que la columna Parrilla, y se cambia igual:
+![La ventana Automatización, Semana y días: la semana tipo, el mes con hoy elegido, y los bloques de hoy en solo lectura con la nota de que hoy se edita en la Parrilla](../../images/guide/automation-week.png)
+
+**Editar plantilla…**, en el menú de una cabecera de bloque de la columna
+Parrilla, abre la plantilla de la que viene el bloque, para cambiarla para
+los días que vienen.
+
+La lista de una plantilla o de una fecha es la misma lista que la columna
+Parrilla, y se cambia igual:
 los botones de su parte inferior (Pista…, Pista de categoría…, Musicalizador
 (rotación)…, Bloque horario…, que añaden debajo de la fila que seleccionas),
 pistas arrastradas desde la biblioteca (o archivos desde tu gestor de
-archivos) a una fila, filas arrastradas para moverlas, el menú de clic
-derecho de las filas y el menú de las cabeceras de bloque. Nunca suena, y
-puede quedarse abierta junto a la biblioteca. La ventana de hoy muestra lo
-que sonó y lo que suena, como la Parrilla; la ventana de un día se cierra a
-medianoche, cuando ese día ya no puede cambiar.
-
-![Una plantilla abierta en su ventana: los bloques de la plantilla Base por hora de inicio, cada uno con su indicativo de la emisora, sus cuñas y el musicalizador después, y Añadir en la parte inferior](../../images/guide/automation-templates.png)
+archivos) a la lista, filas arrastradas para moverlas, el menú de clic
+derecho de las filas y el menú de las cabeceras de bloque. Nunca suena, y la
+ventana puede quedarse abierta junto a la biblioteca.
 
 Una **pista de categoría** en una plantilla reproduce una pista de esa
 categoría, una distinta cada vez. El elemento **Musicalizador** elige la
@@ -168,8 +179,8 @@ de onda, los botones de transporte, el fader y la lista de pistas. La
 diferencia está en la lista:
 
 - **se llena sola** a partir de una **rotación** (más abajo), siempre con
-  una media hora de adelanto (el *margen por delante*, en Configuración →
-  Automatización);
+  una media hora de adelanto (el *margen por delante*, en las Reglas de la
+  ventana Musicalizador);
 - **se recorta sola**: conserva las últimas 50 pistas que reprodujo y quita
   las más antiguas, de modo que puede funcionar durante semanas;
 - antes de un bloque de la parrilla puede **cambiar canciones que eligió
@@ -182,12 +193,15 @@ diferencia está en la lista:
 
 Sus salidas se ajustan en Configuración → Salidas de audio, en la fila
 **Musicalizador**, como para cualquier player. No tiene número, ni atajos de
-teclado ni asignaciones MIDI, y el control remoto no la ve.
+teclado ni asignaciones MIDI. El [control remoto](remote-control.md) llega
+a ella, y a la Parrilla, por su nombre (`/fauste/music/…`,
+`/fauste/log/…`, y los players de la API con su rol).
 
 Pulsa **Reproducir** para ponerla en marcha y **Stop al final** para dejar
 que termine la canción que está al aire y se detenga. Como todos los
 players, nunca se pone en marcha por sí sola, ni siquiera después de un
-reinicio. Mientras suena para la Parrilla entre bloques, detenerla o
+reinicio: una canción que tenía al aire vuelve en pausa, y Reproducir en la
+Parrilla la sigue desde ahí. Mientras suena para la Parrilla entre bloques, detenerla o
 ponerla en pausa también detiene la automatización, y su Stop al final
 detiene la automatización cuando termina la canción; si antes llega la hora
 de un bloque, el bloque suena y la marca se quita. Después de poner en
@@ -228,9 +242,35 @@ de la rotación por defecto (cualquier música, si el paso es de la propia
 rotación por defecto), de modo que los demás pasos mantienen su lugar: un
 indicativo de la emisora sigue llegando entre canciones.
 
-Las rotaciones se crean en Configuración → Automatización:
+Las rotaciones se crean en la ventana **Musicalizador**: ábrela con el
+engranaje (**Ajustes del musicalizador…**) de la cabecera de la columna
+Musicalizador, desde el menú de clic derecho de esa cabecera, haciendo clic
+derecho en el mosaico **Musicalizador** de la barra superior o con su atajo
+de teclado. Su pestaña **Rotaciones** las lista a la izquierda, con una
+casilla **Buscar**, la por defecto marcada con una estrella y la que suena
+ahora con un altavoz; **Nueva rotación**, **Duplicar**, **Hacer por
+defecto** y **Borrar rotación** están debajo. El nombre y los pasos de la
+rotación elegida están a la derecha. Su pestaña **Reglas** contiene las
+reglas de abajo, con **Restaurar valores por defecto** (restablece las
+reglas; las rotaciones se quedan).
 
-![Configuración, Automatización: las rotaciones Música (la por defecto) y Hits, la Música seleccionada con su único paso sobre toda la música, sus cantidades Como mínimo y Como máximo, y el principio de Plantillas y días](../../images/guide/music-fill-rotations.png)
+- **La rotación elegida:** su **Nombre**, y luego una fila por cada
+  **paso**: de dónde salen sus pistas (una categoría con sus subcategorías,
+  o *Todo* de un tipo), cuántas reproduce cada vez (**Como mínimo** 0–99,
+  **Como máximo** 1–99; un mínimo de 0 permite que el paso se salte algunos
+  turnos; los deslizadores llegan a 10, y una cantidad mayor se escribe en
+  la casilla de al lado), **Subir**, **Bajar** y **Quitar**. **Añadir paso**
+  añade uno al final. Un paso cuya categoría se borró lo dice. **Nueva
+  rotación** añade una que reproduce toda la música; la última rotación no
+  se puede borrar.
+- **Reglas:** cuánto tiempo debe pasar antes de que la misma pista pueda
+  volver a sonar (3 horas, o cuando haya sonado la mitad de las demás
+  pistas de su paso, lo que ocurra primero; 0 desactiva cualquiera de las
+  dos), el mismo artista (30 minutos), el **margen por delante** (30
+  minutos de música en cola) y las **pistas sonadas que se conservan** en
+  su lista (50).
+
+![La ventana Musicalizador, Rotaciones: las rotaciones Música (la por defecto) y Hits, y la Música seleccionada con su único paso sobre toda la música, sus cantidades Como mínimo y Como máximo](../../images/guide/music-fill-rotations.png)
 
 ## Cómo elige {#how-it-chooses}
 
@@ -246,9 +286,8 @@ se convierta en un ciclo fijo. También mantiene separados:
 Cuenta todo lo que salió al aire, desde el musicalizador, un player o la
 cartuchera; la preescucha no. Cuando una categoría pequeña no puede cumplir
 las reglas, el musicalizador cede antes que quedarse en silencio: primero en
-el artista y luego en la pista. Configuración → Automatización tiene todos
-los valores, y es donde creas, renombras y cambias las rotaciones (véase
-[Configuración](settings.md#automation)).
+el artista y luego en la pista. La pestaña **Reglas** de la ventana
+Musicalizador tiene todos los valores.
 
 Antes de un bloque de la parrilla, el musicalizador también elige sus
 últimas canciones por su duración, para que la música termine limpiamente:

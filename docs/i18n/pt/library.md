@@ -46,10 +46,13 @@ faixa pertence a uma só categoria, no máximo.
   que estão abertas são guardadas.
 - **Nova categoria** (＋ por cima da árvore) pede um nome, uma cor e um
   *tipo*. Uma categoria nova assume a cor e o tipo da categoria em que é
-  criada; o tipo é o que uma faixa assume quando entra na categoria, e
-  alterá-lo depois deixa as faixas que já estão nela como estão. Um nome não
-  pode ser vazio nem repetir o nome de uma irmã; as categorias só se
-  aninham até um limite.
+  criada; o tipo é o que uma faixa assume quando entra na categoria. Quando
+  altera o tipo de uma categoria e algumas das suas faixas têm outro tipo,
+  aparece uma pergunta: **Mudar também as faixas** dá-lhes o tipo novo, **Só
+  a categoria** deixa-as como estão (só o assumem as faixas que entrarem
+  depois) e **Cancelar** não altera nada. As faixas das suas subcategorias
+  mantêm o seu tipo em ambos os casos. Um nome não pode ser vazio nem
+  repetir o nome de uma irmã; as categorias só se aninham até um limite.
 - **Clique com o botão direito** numa categoria (ou prima longamente num ecrã
   tátil) para **Nova subcategoria…**, **Mudar o nome…**, **Cor**, **Tipo** e
   **Eliminar…**. No computador o menu tem também **Vigiar pasta…** (**Alterar
@@ -208,7 +211,7 @@ editor de áudio. O Fauste Player ajuda nas duas metades.
 
 **Abrir no editor externo** (o menu da linha da biblioteca e das linhas das
 listas) inicia o programa que escolheu em [Definições →
-Biblioteca](settings.md#library) com o ficheiro da faixa. Atua sobre uma só
+Geral](settings.md#general) com o ficheiro da faixa. Atua sobre uma só
 faixa. A entrada fica esbatida, com o motivo na dica, quando não há editor
 definido, quando o ficheiro está em falta ou não pode ser lido, ou quando a
 faixa está *a soar*: a faixa atual de um leitor (a tocar ou em pausa), uma

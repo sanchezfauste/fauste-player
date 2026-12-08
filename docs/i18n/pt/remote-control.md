@@ -90,6 +90,23 @@ Um cliente pode:
   marcadores; excluir uma faixa da [normalização do loudness](loudness.md) ou
   ajustá-la.
 
+- conduzir a [automatização](automation.md): as colunas **Grelha** e
+  **Musicalizador** são leitores como os outros (`role` `log` e
+  `music_fill`, sem número). Reproduzir na Grelha põe a automatização a
+  funcionar; Pausa, Stop, Stop com fade ou Stop no fim nela param-na, como
+  no ecrã. `GET /api/v1/automation` diz se está a funcionar, o que vem a
+  seguir e quando começa o bloco seguinte; `GET /api/v1/automation/log`
+  lista as linhas da Grelha com as suas horas e estados;
+  `PUT /api/v1/automation/next` escolhe o elemento seguinte da Grelha e
+  `DELETE` devolve-o ao relógio; `PUT /api/v1/automation/rotation` altera a
+  rotação que o musicalizador reproduz; e `GET /api/v1/automation/as-run`
+  dá o que foi para o ar e o que se perdeu hoje e ontem;
+- editar a Grelha de hoje ou de uma data posterior, como no ecrã: adicionar
+  faixas, categorias ou um musicalizador, remover ou mover elementos,
+  marcar uma hora fixa, mover, adicionar, remover ou restaurar um bloco
+  (`POST /api/v1/automation/log/<date>/edits`). Como no ecrã, a linha no ar
+  e as anteriores não podem mudar.
+
 Remover o que está no ar é recusado, como no ecrã. Os ficheiros que ainda
 não estão carregados não podem ser adicionados remotamente: vivem neste
 computador, por isso adicione-os primeiro aqui.
@@ -129,13 +146,21 @@ Experimente num terminal:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Nada remoto pode pôr nada no ar sozinho depois de um arranque: a
+automatização espera que alguém prima Reproduzir, no ecrã ou através da
+API.
 
 ## Atualizações em direto {#live-updates}
 
 Um cliente pode acompanhar as alterações à medida que acontecem em vez de
 perguntar uma e outra vez. `GET /api/v1/events` é um fluxo de eventos: primeiro
 o estado completo, depois cada alteração de leitor, lista, faixa ou
-cartucheira, e os tempos do que está a tocar algumas vezes por segundo.
+cartucheira, e os tempos do que está a tocar algumas vezes por segundo. A
+automatização acrescenta três: `automation` (o seu estado mudou), `log` (as
+linhas da Grelha mudaram, também só pelo relógio: volte a ler a Grelha) e
+`as_run` (mais um elemento foi para o ar ou perdeu-se).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -153,10 +178,13 @@ endereços ou sub-redes em `remote.osc.allowed_sources` (por exemplo,
 `"192.168.1.0/24"`). O OSC não tem palavra-passe, por isso mantenha-o numa
 rede de estúdio de confiança.
 
-Os leitores são numerados 1, 2, 3… como aparecem no ecrã. A coluna **Musicalizador**
-(o musicalizador, ver [Automatização](automation.md)) não tem número e não faz
-parte do controlo remoto. Os cartuchos são
-numerados na página visível.
+Os leitores são numerados 1, 2, 3… como aparecem no ecrã. As colunas
+**Grelha** e **Musicalizador** (ver [Automatização](automation.md)) não têm
+número: são `/fauste/log/…` e `/fauste/music/…`, com as mesmas ações
+(`/fauste/log/play` põe a automatização a funcionar) e `stop-after-current`
+(1 ativado, 0 desativado). Os subscritores recebem também
+`/fauste/log/running` e as horas de início do elemento seguinte e do bloco
+seguinte. Os cartuchos são numerados na página visível.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

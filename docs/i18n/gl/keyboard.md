@@ -41,6 +41,10 @@ atallos) e cartucho:
 - disparar un cartucho da páxina que se ve;
 - parar todos os cartuchos (**Paralo todo** da cartucheira);
 - mostrar ou ocultar a cartucheira;
-- páxina de cartuchos seguinte ou anterior.
+- páxina de cartuchos seguinte ou anterior;
+- abrir ou pechar a **Xanela do musicalizador** e a **Xanela de
+  automatización** (sen tecla predeterminada; non en Android): unha
+  pulsación pecha a xanela cando está aberta e diante, e se non, ábrea
+  diante.
 
 `Delete`, `Backspace` e `Esc` non se poden cambiar. `Up`, `Down` e `Enter` na lista só funcionan cando ningún atallo os usa e ningún botón nin control deslizante ten o foco do teclado.

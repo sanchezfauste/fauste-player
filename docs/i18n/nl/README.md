@@ -1,6 +1,6 @@
 # Fauste Player — Gebruikershandleiding
 
-<div class="ai-notice" role="note">Deze handleiding is met AI vertaald uit de Engelse handleiding (v0.14.0-255-g7b5ae8b7, commit 7b5ae8b) en kan fouten bevatten. Bij verschillen geldt de Engelse versie. <a href="../index.html" hreflang="en">Lees het origineel in het Engels</a></div>
+<div class="ai-notice" role="note">Deze handleiding is met AI vertaald uit de Engelse handleiding (v0.15.0-97-g8b55a070, commit 8b55a07) en kan fouten bevatten. Bij verschillen geldt de Engelse versie. <a href="../index.html" hreflang="en">Lees het origineel in het Engels</a></div>
 
 Fauste Player is een playout-applicatie voor radiostudio’s. Het draait
 meerdere onafhankelijke **spelers** naast elkaar. Elke speler heeft zijn eigen

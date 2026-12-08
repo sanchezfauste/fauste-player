@@ -52,9 +52,14 @@ batekoa da.
 - **Kategoria berria** (zuhaitzaren gaineko ＋) botoiak izen bat, kolore bat
   eta *mota* bat eskatzen ditu. Kategoria berri batek bere kolorea eta mota
   sortzen den kategoriatik hartzen ditu; mota da pista batek kategoriara
-  sartzean hartzen duena, eta geroago aldatzeak dagoeneko bertan dauden
-  pistak ez ditu aldatzen. Izen bat ezin da hutsik egon eta ezin da anai baten
-  izena errepikatu; kategoriak muga batera arte habiatzen dira bakarrik.
+  sartzean hartzen duena. Kategoria baten mota aldatzen duzunean eta bere
+  pista batzuek beste mota bat dutenean, galdera bat agertzen da: **Aldatu
+  pistak ere** aukerak mota berria ematen die, **Kategoria soilik** aukerak
+  dauden bezala uzten ditu (geroago sartzen diren pistek bakarrik hartzen
+  dute) eta **Utzi** aukerak ez du ezer aldatzen. Bere azpikategorietako
+  pistek beren mota mantentzen dute bi kasuetan. Izen bat ezin da hutsik egon
+  eta ezin da anai baten izena errepikatu; kategoriak muga batera arte
+  habiatzen dira bakarrik.
 - **Egin eskuineko klik** kategoria batean (edo sakatuta eutsi ukipen-pantaila
   batean) **Azpikategoria berria…**, **Aldatu izena…**, **Kolorea**, **Mota** eta
   **Ezabatu…** aukeretarako. Mahaigainean menuak **Zaindu karpeta…** ere
@@ -224,7 +229,7 @@ Materiala prestatzeak sarritan fitxategi bat audio-editore batean mozteko edo
 konpontzea esan nahi du. Fauste Player-ek bi zatietan laguntzen du.
 
 **Ireki kanpoko editorean** (liburutegiaren eta zerrenden errenkaden menuan)
-[Ezarpenak → Liburutegia](settings.md#library) atalean aukeratutako programa
+[Ezarpenak → Orokorra](settings.md#general) atalean aukeratutako programa
 abiarazten du pistaren fitxategiarekin. Pista bakar batean jarduten du.
 Sarrera ilunduta dago, bere argibidean arrazoiarekin, editorerik ezarrita ez
 dagoenean, fitxategia falta edo irakurri ezin denean, edo pista *entzuten* ari

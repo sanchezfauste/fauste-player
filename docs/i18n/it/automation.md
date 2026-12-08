@@ -4,7 +4,7 @@ L'automazione tiene la stazione in onda quando nessuno è in studio. Questa
 versione ha il **riempitivo musicale**, un lettore che sceglie la musica da
 solo, secondo le regole che imposti, e non si ferma mai per mancanza di una
 lista, e la colonna **Palinsesto**, che esegue i blocchi a orario del giorno,
-creati a partire da modelli nelle Impostazioni.
+creati a partire da modelli nella finestra **Automazione**.
 I lettori che usi già (P1 … Pn) non vengono toccati: restano tuoi per i
 programmi che prepari e mandi in onda in diretta.
 
@@ -53,20 +53,20 @@ giorno: il modello resta com'è.
   fine del prossimo blocco; **+ Blocco orario…** chiede un'ora, con la prima
   libera già inserita. Quando la colonna è troppo stretta per tutti, quelli che
   non ci stanno sono dietro **⋯**.
-- Trascina brani dalla libreria, o file audio dal tuo gestore di file, su una
-  riga per metterli prima di essa (o dopo, sulla metà inferiore della riga,
-  come in una playlist: è così che vanno alla fine di un blocco), e trascina
-  righe all'interno dello stesso giorno per spostarle. La riga che aggiungi
-  viene selezionata e portata in vista, così la successiva che aggiungi va
-  sotto.
+- Trascina brani dalla libreria, o file audio dal tuo gestore di file,
+  sull'elenco, e trascina righe all'interno dello stesso giorno per
+  spostarle. Come in una playlist, vanno dove indica la linea: tra due
+  righe, e sotto l'ultima riga per la fine dell'ultimo blocco. Vicino al
+  bordo superiore o inferiore dell'elenco, l'elenco scorre da solo mentre
+  trascini. La riga che aggiungi viene selezionata e portata in vista, così
+  la successiva che aggiungi va sotto.
 - Clic destro su una riga per **Orario fisso** e **Togli dal palinsesto di
   oggi**. Fai clic (o clic destro) su un'intestazione di blocco per aggiungere
   un **Brano…**, un **Brano di categoria…** o un **Riempitivo musicale
   (rotazione)…** alla fine di quel blocco, oppure per **Cambia orario…**,
   **Rimuovi blocco** e, su un blocco modificato, **Torna al modello**.
-- Mentre trascini sopra un'intestazione di blocco, la linea sotto di essa
-  indica che il rilascio va all'inizio di quel blocco; per mettere righe alla
-  fine del blocco sopra, rilasciale sulla metà inferiore della sua ultima riga.
+- Su un'intestazione di blocco, la metà superiore mette le righe alla fine
+  del blocco sopra e la metà inferiore all'inizio di quel blocco.
 - Ciò che è già andato in onda, l'elemento in onda e i giorni passati non si
   possono modificare. Una modifica al blocco in onda ha effetto dopo
   l'elemento in onda.
@@ -112,34 +112,43 @@ l'ora.
 
 Il Palinsesto riproduce ogni giorno a partire da un **modello**: una giornata
 di blocchi. Una nuova installazione ne ha uno, "Base", per tutti i giorni. I
-modelli si creano in Impostazioni → **Automazione**, sotto **Modelli e
-giorni** (non su Android); la colonna Palinsesto modifica solo oggi, come
-sopra.
+modelli si creano nella finestra **Automazione** (non su Android); la colonna
+Palinsesto modifica solo oggi, come sopra. Apri la finestra con l'ingranaggio
+(**Impostazioni dell'automazione…**) nell'intestazione della colonna
+Palinsesto, dal menu del clic destro di quell'intestazione, con un clic
+destro sul riquadro **Palinsesto** della barra superiore (anche mentre la
+colonna è nascosta) o con la sua scorciatoia da tastiera (vedi
+[Tastiera](keyboard.md)). Fluttua sopra la finestra principale come la
+libreria: spostala dalla barra del titolo, ridimensionala dai bordi,
+riducila a icona, ingrandiscila o chiudila; si apre dove l'hai lasciata.
 
-![Impostazioni, Automazione, Modelli e giorni: i modelli Base e Weekend con Modifica…, Nuovo modello, Duplica, Elimina e il nome; la settimana tipo, Base dal lunedì al venerdì e Weekend il sabato e la domenica; il mese con oggi scelto, le date con modifiche in ambra, il modello della data e Modifica giorno…](../../images/guide/automation-week.png)
+![La finestra Automazione, Modelli: la ricerca, i modelli Base e Weekend con Nuovo modello, Duplica, Elimina e il nome, e i blocchi di Base accanto](../../images/guide/automation-templates.png)
 
-- **Modelli.** Scegline uno e premi **Modifica…** (o fai doppio clic) per
-  aprirlo; **Nuovo modello**, **Duplica** ed **Elimina** sono accanto, e il
-  suo nome sotto.
-- **Settimana tipo.** Quale modello usa ogni giorno della settimana.
-- **Giorni.** Scegli una data nel calendario (le date con modifiche sono in
-  ambra). Una data può usare un modello diverso da quello del suo giorno della
-  settimana (un festivo di giovedì può usare quello del fine settimana).
-  **Modifica giorno…** apre quella data, per modificarne i blocchi solo per
-  quella data; le date passate non si possono modificare.
+- **Modelli.** L'elenco a sinistra, con una casella **Cerca** quando ne hai
+  molti; **Nuovo modello**, **Duplica** ed **Elimina** sotto, e il nome del
+  modello scelto. I blocchi del modello scelto sono a destra, dove li
+  modifichi.
+- **Settimana e giorni.** A sinistra, quale modello usa ogni giorno della
+  settimana (la **settimana tipo**) e il mese (le date con modifiche sono in
+  ambra). A destra, la data scelta: può usare un modello diverso da quello
+  del suo giorno della settimana (un festivo di giovedì può usare quello del
+  fine settimana), e i suoi blocchi, che modifichi solo per quella data.
+  Oggi si modifica nella colonna Palinsesto; oggi e le date passate si
+  vedono qui in sola lettura.
 
-Un modello o una data si apre in una finestra propria, che chiude le
-Impostazioni. È lo stesso elenco della colonna Palinsesto, e si modifica allo
-stesso modo: i pulsanti in fondo (Brano…, Brano di categoria…, Riempitivo
-musicale (rotazione)…, Blocco orario…, che aggiungono sotto la riga
-selezionata), brani trascinati dalla libreria (o file dal tuo gestore di file)
-su una riga, righe trascinate per spostarle, il menu del clic destro delle
-righe e il menu delle intestazioni di blocco. Non suona mai, e può restare
-aperta accanto alla libreria. La finestra di oggi mostra ciò che è andato in
-onda e ciò che suona, come il Palinsesto; la finestra di un giorno si chiude a
-mezzanotte, quando quel giorno non può più cambiare.
+![La finestra Automazione, Settimana e giorni: la settimana tipo, il mese con oggi scelto, e i blocchi di oggi in sola lettura con la nota che oggi si modifica nel Palinsesto](../../images/guide/automation-week.png)
 
-![Un modello aperto nella sua finestra: i blocchi del modello Base per ora di inizio, ciascuno con il suo identificativo della stazione, i suoi spot e il riempitivo musicale dopo, e Aggiungi in fondo](../../images/guide/automation-templates.png)
+**Modifica il modello…**, nel menu di un'intestazione di blocco della colonna
+Palinsesto, apre il modello da cui viene il blocco, per modificarlo per i
+giorni a venire.
+
+L'elenco di un modello o di una data è lo stesso elenco della colonna
+Palinsesto, e si modifica allo stesso modo: i pulsanti in fondo (Brano…,
+Brano di categoria…, Riempitivo musicale (rotazione)…, Blocco orario…, che
+aggiungono sotto la riga selezionata), brani trascinati dalla libreria (o
+file dal tuo gestore di file) sull'elenco, righe trascinate per spostarle,
+il menu del clic destro delle righe e il menu delle intestazioni di blocco.
+Non suona mai, e la finestra può restare aperta accanto alla libreria.
 
 Un **brano di categoria** in un modello riproduce un brano di quella
 categoria, ogni volta uno diverso. L'elemento **Riempitivo musicale** sceglie
@@ -167,7 +176,8 @@ d'onda, i pulsanti di trasporto, il fader e l'elenco dei brani. La differenza
 è l'elenco:
 
 - **si riempie da solo** a partire da una **rotazione** (sotto), sempre con
-  circa mezz'ora di anticipo (*anticipo*, in Impostazioni → Automazione);
+  circa mezz'ora di anticipo (*anticipo*, nelle Regole della finestra
+  Riempitivo musicale);
 - **si sfoltisce da solo**: conserva gli ultimi 50 brani che ha riprodotto e
   rimuove quelli più vecchi, così può funzionare per settimane;
 - prima di un blocco del palinsesto può **sostituire i brani che ha scelto
@@ -180,18 +190,21 @@ d'onda, i pulsanti di trasporto, il fader e l'elenco dei brani. La differenza
 
 Le sue uscite si impostano in Impostazioni → Uscite audio, nella riga
 **Riempitivo musicale**, come per qualsiasi lettore. Non ha un numero, né
-scorciatoie da tastiera o associazioni MIDI, e il controllo remoto non lo
-vede.
+scorciatoie da tastiera o associazioni MIDI. Il [controllo
+remoto](remote-control.md) lo raggiunge, insieme al Palinsesto, per nome
+(`/fauste/music/…`, `/fauste/log/…`, e i lettori dell'API con il loro
+ruolo).
 
 Premi **Riproduci** per avviarlo e **Stop alla fine** per lasciar finire il
 brano in onda e fermarsi. Come ogni lettore, non parte mai da solo, nemmeno
-dopo un riavvio. Mentre suona per il Palinsesto tra i blocchi, fermarlo o
-metterlo in pausa ferma anche l'automazione, e il suo Stop alla fine ferma
-l'automazione quando il brano finisce; se arriva prima l'ora di un blocco, il
-blocco suona e il segno viene tolto. Dopo che il Palinsesto è stato messo in
-pausa durante la musica, Riproduci nella colonna Riempitivo musicale
-riproduce il brano per conto suo: il Riproduci del Palinsesto non lo riprende
-più, e il suo Stop non lo ferma più.
+dopo un riavvio: un brano che aveva in onda torna in pausa, e Riproduci nel
+Palinsesto lo continua da lì. Mentre suona per il Palinsesto tra i blocchi,
+fermarlo o metterlo in pausa ferma anche l'automazione, e il suo Stop alla
+fine ferma l'automazione quando il brano finisce; se arriva prima l'ora di
+un blocco, il blocco suona e il segno viene tolto. Dopo che il Palinsesto è
+stato messo in pausa durante la musica, Riproduci nella colonna Riempitivo
+musicale riproduce il brano per conto suo: il Riproduci del Palinsesto non lo
+riprende più, e il suo Stop non lo ferma più.
 
 Sopra il suo elenco, dove un lettore ha le schede delle playlist, la colonna
 Riempitivo musicale mostra la **rotazione** che riproduce. Scegline un'altra
@@ -225,9 +238,36 @@ rotazione predefinita (musica qualsiasi, se il passo è della rotazione
 predefinita stessa), così gli altri passi mantengono il loro posto: un
 identificativo della stazione arriva sempre tra i brani.
 
-Le rotazioni si creano in Impostazioni → Automazione:
+Le rotazioni si creano nella finestra **Riempitivo musicale**: aprila con
+l'ingranaggio (**Impostazioni del riempitivo musicale…**) nell'intestazione
+della colonna Riempitivo musicale, dal menu del clic destro di
+quell'intestazione, con un clic destro sul riquadro **Riempitivo musicale**
+della barra superiore o con la sua scorciatoia da tastiera. La sua scheda
+**Rotazioni** le elenca a sinistra, con una casella **Cerca**, la
+predefinita segnata con una stella e quella in onda ora con un altoparlante;
+**Nuova rotazione**, **Duplica**, **Rendi predefinita** ed **Elimina
+rotazione** sono sotto. Il nome e i passi della rotazione scelta sono a
+destra. La sua scheda **Regole** contiene le regole qui sotto, con
+**Ripristina i valori predefiniti** (reimposta le regole; le rotazioni
+restano).
 
-![Impostazioni, Automazione: le rotazioni Music (la predefinita) e Hits, la Music selezionata con il suo unico passo su tutta la musica, i suoi conteggi Almeno e Al massimo, e l'inizio di Modelli e giorni](../../images/guide/music-fill-rotations.png)
+- **La rotazione scelta:** il suo **Nome**, poi una riga per ogni **passo**:
+  da dove vengono i suoi brani (una categoria con le sue sottocategorie, o
+  *Tutto* di un tipo), quanti ne riproduce ogni volta (**Almeno** 0–99,
+  **Al massimo** 1–99; almeno 0 permette al passo di saltare alcuni giri;
+  i cursori arrivano a 10, e un numero maggiore si scrive nella casella
+  accanto), **Su**, **Giù** e **Rimuovi**. **Aggiungi passo** ne aggiunge
+  uno alla fine. Un passo la cui categoria è stata eliminata lo segnala.
+  **Nuova rotazione** ne aggiunge una che riproduce tutta la musica;
+  l'ultima rotazione non si può eliminare.
+- **Regole:** quanto tempo deve passare prima che lo stesso brano possa
+  tornare in onda (3 ore, o quando metà degli altri brani del suo passo sono
+  andati in onda, a seconda di cosa avviene prima; 0 disattiva l'uno o
+  l'altro), lo stesso artista (30 minuti), l'**anticipo** (30 minuti di
+  musica in coda) e i **brani riprodotti conservati** nella sua lista
+  (50).
+
+![La finestra Riempitivo musicale, Rotazioni: le rotazioni Musica (la predefinita) e Hits, e la Musica selezionata con il suo unico passo su tutta la musica, i suoi valori Almeno e Al massimo](../../images/guide/music-fill-rotations.png)
 
 ## Come sceglie {#how-it-chooses}
 
@@ -243,9 +283,8 @@ non diventi mai un ciclo fisso. Tiene inoltre separati:
 Conta tutto ciò che è andato in onda, dal riempitivo musicale, da un lettore o
 dalla cartwall; il preascolto no. Quando una piccola categoria non riesce a
 rispettare le regole, il riempitivo musicale cede piuttosto che restare in
-silenzio: prima sull'artista, poi sul brano. Impostazioni → Automazione ha
-tutti i valori, ed è dove crei, rinomini e modifichi le rotazioni (vedi
-[Impostazioni](settings.md#automation)).
+silenzio: prima sull'artista, poi sul brano. La scheda **Regole** della
+finestra Riempitivo musicale ha tutti i valori.
 
 Prima di un blocco del palinsesto, il riempitivo musicale sceglie anche i suoi
 ultimi brani in base alla durata, così la musica finisce in modo pulito: il

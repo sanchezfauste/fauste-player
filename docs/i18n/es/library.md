@@ -51,8 +51,11 @@ de sus subcategorías. Una pista pertenece como mucho a una categoría.
 - **Nueva categoría** (＋ sobre el árbol) pide un nombre, un color y un
   *tipo*. Una categoría nueva toma su color y su tipo de la categoría en la
   que se crea; el tipo es el que toma una pista cuando entra en la
-  categoría, y cambiarlo después deja las pistas que ya están como están.
-  Un nombre no puede estar vacío ni repetir el de una hermana; las
+  categoría. Cuando cambias el tipo de una categoría y algunas de sus
+  pistas tienen otro tipo, una pregunta: **Cambiar también las pistas** les
+  da el tipo nuevo, **Solo la categoría** las deja como están (solo lo toman
+  las pistas que entren después) y **Cancelar** no cambia nada. Las pistas
+  de sus subcategorías conservan su tipo en ambos casos. Un nombre no puede estar vacío ni repetir el de una hermana; las
   categorías solo se anidan hasta un límite.
 - **Haz clic derecho** en una categoría (o mantén pulsada en una pantalla
   táctil) para **Nueva subcategoría…**, **Cambiar nombre…**, **Color**,
@@ -217,7 +220,7 @@ editor de audio. Fauste Player ayuda con las dos mitades.
 
 **Abrir en el editor externo** (el menú de la fila de la biblioteca y de las
 filas de las playlists) abre el programa que elegiste en [Configuración →
-Biblioteca](settings.md#library) con el archivo de la pista. Actúa sobre una
+General](settings.md#general) con el archivo de la pista. Actúa sobre una
 pista. La entrada aparece atenuada, con el motivo en su información
 emergente, cuando no hay ningún editor configurado, cuando el archivo falta
 o no se puede leer, o cuando la pista está *sonando*: la pista actual de un

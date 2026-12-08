@@ -89,6 +89,24 @@ Un cliente puede:
   restablecer marcadores; excluir una pista de la [normalización de la
   sonoridad](loudness.md) o ajustarla.
 
+- ejecutar la [automatización](automation.md): las columnas **Parrilla** y
+  **Musicalizador** son players como los demás (`role` `log` y
+  `music_fill`, sin número). Reproducir en la Parrilla pone en marcha la
+  automatización; Pausa, Stop, Stop con fundido o Stop al final en ella la
+  detienen, como en pantalla. `GET /api/v1/automation` dice si está en
+  marcha, qué va a continuación y cuándo empieza el bloque siguiente;
+  `GET /api/v1/automation/log` lista las filas de la Parrilla con sus horas
+  y estados; `PUT /api/v1/automation/next` elige el siguiente elemento de la
+  Parrilla y `DELETE` se lo devuelve al reloj;
+  `PUT /api/v1/automation/rotation` cambia la rotación que reproduce el
+  musicalizador; y `GET /api/v1/automation/as-run` da lo que salió al aire y
+  lo que se perdió hoy y ayer;
+- editar la Parrilla de hoy o de una fecha posterior, como en pantalla:
+  añadir pistas, categorías o un musicalizador, quitar o mover elementos,
+  marcar una hora fija, mover, añadir, quitar o restaurar un bloque
+  (`POST /api/v1/automation/log/<date>/edits`). Como en pantalla, la fila
+  al aire y las anteriores no pueden cambiar.
+
 Quitar lo que suena se rechaza, igual que en pantalla. Los archivos que aún
 no están cargados no se pueden añadir a distancia: están en este ordenador,
 así que añádelos antes aquí.
@@ -129,6 +147,11 @@ Pruébalo desde un terminal:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Nada remoto puede poner algo al aire por sí solo después de un arranque: la
+automatización espera a que alguien pulse Reproducir, en pantalla o a
+través de la API.
 
 ## Actualizaciones en directo {#live-updates}
 
@@ -136,7 +159,10 @@ Un cliente puede seguir los cambios a medida que se producen en lugar de
 preguntar una y otra vez. `GET /api/v1/events` es un flujo de eventos:
 primero el estado completo, luego cada cambio de un player, una playlist,
 una pista o la cartuchera, y los tiempos de lo que suena varias veces por
-segundo.
+segundo. La automatización añade tres: `automation` (su estado cambió),
+`log` (las filas de la Parrilla cambiaron, también solo por el reloj:
+vuelve a leer la Parrilla) y `as_run` (un elemento más salió al aire o se
+perdió).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -154,9 +180,14 @@ lista sus direcciones o subredes en `remote.osc.allowed_sources` (por
 ejemplo `"192.168.1.0/24"`). OSC no tiene contraseña, así que mantenlo en
 una red de estudio de confianza.
 
-Los players se numeran 1, 2, 3… tal como aparecen en pantalla. La columna
-**Musicalizador** (el musicalizador, véase [Automatización](automation.md)) no tiene
-número y no forma parte del control remoto. Los cartuchos se numeran dentro de la página que se ve.
+Los players se numeran 1, 2, 3… tal como aparecen en pantalla. Las columnas
+**Parrilla** y **Musicalizador** (véase [Automatización](automation.md)) no
+tienen número: son `/fauste/log/…` y `/fauste/music/…`, con las mismas
+acciones (`/fauste/log/play` pone en marcha la automatización) y
+`stop-after-current` (1 activado, 0 desactivado). Los suscriptores reciben
+también `/fauste/log/running` y las horas de inicio del siguiente elemento
+y del siguiente bloque. Los cartuchos se numeran dentro de la página que se
+ve.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

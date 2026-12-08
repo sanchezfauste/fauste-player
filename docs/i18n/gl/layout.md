@@ -109,6 +109,13 @@ sobre un dos seus botóns):
   cartucheira maximizada remata a maximización.
 - **Ocultar** oculta o panel, como fai a súa tesela na barra superior.
 
+As cabeceiras de **Grella** e **Musicalizador** teñen un terceiro botón, unha
+engrenaxe (**Axustes da automatización…** e **Axustes do musicalizador…**),
+á esquerda dos outros dous: abre a [xanela Automatización ou
+Musicalizador](automation.md#templates-and-days). A mesma entrada encabeza o
+menú da súa cabeceira, e o menú dun clic dereito no seu mosaico da barra
+superior, que funciona mentres a columna está oculta.
+
 ## O menú da disposición {#the-layout-menu}
 
 O botón da disposición, á dereita das teselas, abre un menú con:

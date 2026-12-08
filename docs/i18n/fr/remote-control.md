@@ -91,6 +91,25 @@ Un client peut :
   chargée ; définir ou réinitialiser des marqueurs ; exclure une piste de la
   [normalisation du loudness](loudness.md) ou l'ajuster.
 
+- piloter l'[automatisation](automation.md) : les colonnes **Grille** et
+  **Remplissage musical** sont des lecteurs comme les autres (`role` `log`
+  et `music_fill`, sans numéro). Lecture sur la Grille démarre
+  l'automatisation ; Pause, Stop, Stop en fondu ou Stop à la fin sur elle
+  l'arrêtent, comme à l'écran. `GET /api/v1/automation` indique si elle
+  tourne, ce qui vient ensuite et quand commence le bloc suivant ;
+  `GET /api/v1/automation/log` liste les lignes de la Grille avec leurs
+  heures et leurs états ; `PUT /api/v1/automation/next` choisit l'élément
+  suivant de la Grille et `DELETE` le rend à l'horloge ;
+  `PUT /api/v1/automation/rotation` change la rotation que joue le
+  remplissage musical ; et `GET /api/v1/automation/as-run` donne ce qui est
+  passé à l'antenne et ce qui a été manqué aujourd'hui et hier ;
+- modifier la Grille d'aujourd'hui ou d'une date ultérieure, comme à
+  l'écran : ajouter des pistes, des catégories ou un remplissage musical,
+  retirer ou déplacer des éléments, marquer une heure fixe, déplacer,
+  ajouter, retirer ou restaurer un bloc
+  (`POST /api/v1/automation/log/<date>/edits`). Comme à l'écran, la ligne à
+  l'antenne et celles d'avant ne peuvent pas changer.
+
 Retirer ce qui est à l'antenne est refusé, comme à l'écran. Les fichiers qui
 ne sont pas encore chargés ne peuvent pas être ajoutés à distance : ils se
 trouvent sur cet ordinateur, ajoutez-les donc d'abord ici.
@@ -130,14 +149,22 @@ Essayez depuis un terminal :
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Rien à distance ne peut mettre quoi que ce soit à l'antenne tout seul après
+un démarrage : l'automatisation attend que quelqu'un appuie sur Lecture, à
+l'écran ou par l'API.
 
 ## Mises à jour en direct {#live-updates}
 
 Un client peut suivre les changements au fur et à mesure au lieu de
-redemander sans cesse. `GET /api/v1/events` est un flux d'événements :
+redemander sans cesse. `GET /api/v1/events` est un flux d'événements :
 d'abord l'état complet, puis chaque changement de lecteur, de playlist, de
 piste ou de mur de cartouches, et les temps de ce qui joue quelques fois par
-seconde.
+seconde. L'automatisation en ajoute trois : `automation` (son état a changé),
+`log` (les lignes de la Grille ont changé, aussi par la seule horloge :
+relisez la Grille) et `as_run` (un élément de plus est passé à l'antenne ou a
+été manqué).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -155,9 +182,14 @@ accepter des paquets d'autres ordinateurs, définissez `remote.osc.bind` sur
 `remote.osc.allowed_sources` (par exemple `"192.168.1.0/24"`). OSC n'a pas de
 mot de passe, gardez-le donc sur un réseau de studio de confiance.
 
-Les lecteurs sont numérotés 1, 2, 3… comme ils apparaissent à l'écran. La colonne
-**Remplissage musical** (le remplissage musical, voir [Automatisation](automation.md)) n'a pas
-de numéro et ne fait pas partie du contrôle à distance. Les cartouches sont numérotées dans la page affichée.
+Les lecteurs sont numérotés 1, 2, 3… comme ils apparaissent à l'écran. Les
+colonnes **Grille** et **Remplissage musical** (voir
+[Automatisation](automation.md)) n'ont pas de numéro : ce sont
+`/fauste/log/…` et `/fauste/music/…`, avec les mêmes actions
+(`/fauste/log/play` démarre l'automatisation) et `stop-after-current`
+(1 activé, 0 désactivé). Les abonnés reçoivent aussi `/fauste/log/running`
+et les heures de début de l'élément suivant et du bloc suivant. Les
+cartouches sont numérotées dans la page affichée.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

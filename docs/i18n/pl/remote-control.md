@@ -84,6 +84,23 @@ Klient może:
   resetować markery; wyłączać utwór z [normalizacji głośności](loudness.md)
   albo ustawiać jego korektę.
 
+- prowadzić [automatyzację](automation.md): kolumny **Ramówka** i
+  **Wypełniacz muzyczny** są odtwarzaczami jak inne (`role` `log` i
+  `music_fill`, bez numeru). Odtwarzaj w Ramówce uruchamia automatyzację;
+  Pauza, Stop, Stop z wyciszeniem lub Stop po na niej ją zatrzymują, jak na
+  ekranie. `GET /api/v1/automation` mówi, czy działa, co jest następne i
+  kiedy zaczyna się kolejny blok; `GET /api/v1/automation/log` wymienia
+  wiersze Ramówki z ich godzinami i stanami;
+  `PUT /api/v1/automation/next` wybiera następny element Ramówki, a
+  `DELETE` oddaje go zegarowi; `PUT /api/v1/automation/rotation` zmienia
+  rotację, którą gra wypełniacz muzyczny; a `GET /api/v1/automation/as-run`
+  podaje, co poszło na antenę, a co zostało pominięte dziś i wczoraj;
+- edytować Ramówkę na dziś lub na późniejszą datę, jak na ekranie: dodawać
+  utwory, kategorie lub wypełniacz muzyczny, usuwać lub przenosić elementy,
+  oznaczać stałą godzinę, przenosić, dodawać, usuwać lub przywracać blok
+  (`POST /api/v1/automation/log/<date>/edits`). Jak na ekranie, wiersz na
+  antenie i wiersze przed nim nie mogą się zmienić.
+
 Usunięcie tego, co jest na antenie, jest odrzucane, tak jak na ekranie.
 Plików, które nie są jeszcze wczytane, nie można dodawać zdalnie: leżą na tym
 komputerze, więc najpierw dodaj je tutaj.
@@ -120,13 +137,20 @@ Wypróbuj z terminala:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Nic zdalnego nie może samo wypuścić niczego na antenę po uruchomieniu:
+automatyzacja czeka, aż ktoś naciśnie Odtwarzaj, na ekranie lub przez API.
 
 ## Aktualizacje na żywo {#live-updates}
 
 Klient może śledzić zmiany na bieżąco, zamiast pytać w kółko.
 `GET /api/v1/events` to strumień zdarzeń: najpierw cały stan, potem każda
 zmiana odtwarzacza, playlisty, utworu lub cartwalla oraz czasy tego, co gra,
-kilka razy na sekundę.
+kilka razy na sekundę. Automatyzacja dodaje trzy: `automation` (zmienił się
+jej stan), `log` (zmieniły się wiersze Ramówki, także przez sam zegar:
+odczytaj Ramówkę ponownie) i `as_run` (kolejny element poszedł na antenę
+lub został pominięty).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -142,10 +166,14 @@ komputerów, ustaw `remote.osc.bind` na `0.0.0.0` i wypisz ich adresy lub
 podsieci w `remote.osc.allowed_sources` (na przykład `"192.168.1.0/24"`). OSC
 nie ma hasła, więc trzymaj go w zaufanej sieci studia.
 
-Odtwarzacze są numerowane 1, 2, 3… tak, jak pojawiają się na ekranie. Kolumna
-**Wypełniacz muzyczny** (wypełniacz muzyczny, zob. [Automatyzacja](automation.md)) nie ma
-numeru i nie jest częścią zdalnego sterowania. Carty
-są numerowane na pokazywanej stronie.
+Odtwarzacze są numerowane 1, 2, 3… tak, jak pojawiają się na ekranie.
+Kolumny **Ramówka** i **Wypełniacz muzyczny** (zob.
+[Automatyzacja](automation.md)) nie mają numeru: to `/fauste/log/…` i
+`/fauste/music/…`, z tymi samymi akcjami (`/fauste/log/play` uruchamia
+automatyzację) oraz `stop-after-current` (1 włączone, 0 wyłączone).
+Subskrybenci dostają też `/fauste/log/running` oraz godziny rozpoczęcia
+następnego elementu i następnego bloku. Carty są numerowane na pokazywanej
+stronie.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8
