@@ -1,5 +1,118 @@
 # Changelog
 
+## [0.16.0](https://github.com/sanchezfauste/fauste-player/compare/v0.15.0...v0.16.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **remote:** `PlayerDto.position` and `PlayerDto.playlist` may be null, `EntryRefDto.entry` may be null, and `/players` and `/playlists` include the automation players and the Music fill's list.
+
+### Features
+
+* **library:** ask whether a category's tracks take its new kind ([228cf4d](https://github.com/sanchezfauste/fauste-player/commit/228cf4dde25d8db12a650b00c10c625f2979179e))
+* **library:** ask whether a category's tracks take its new kind ([d1f1bc2](https://github.com/sanchezfauste/fauste-player/commit/d1f1bc22b6ce7117cb4e9a8a030e019d10cde299))
+* **model:** duplicate a rotation ([ebd5b4f](https://github.com/sanchezfauste/fauste-player/commit/ebd5b4f530bc533d7b79c98a360e00fc691e5ba9))
+* **model:** save the floating windows' place with the session ([52d82b6](https://github.com/sanchezfauste/fauste-player/commit/52d82b6a69bb135e5147d8912f559d8cf68b1179))
+* **remote:** automation state, Log, next, rotation and as-run endpoints ([dec17cb](https://github.com/sanchezfauste/fauste-player/commit/dec17cb2ce770dd12c8455add160375005cf5092))
+* **remote:** automation, log and as-run events ([c89b72b](https://github.com/sanchezfauste/fauste-player/commit/c89b72b6fc4344028783c3b2aaf8dfc606e6d33e))
+* **remote:** list the Log and Music fill players with their roles ([32ba186](https://github.com/sanchezfauste/fauste-player/commit/32ba18663b587c3899dd0a78c7b3f7e4e76b4cdb))
+* **remote:** live edits of a date's Log ([e035e5c](https://github.com/sanchezfauste/fauste-player/commit/e035e5c3fc32fa23a5ef01eaaa35f7360ddf45fe))
+* **remote:** live edits of a date's Log ([b913b5b](https://github.com/sanchezfauste/fauste-player/commit/b913b5b13a496a2b20cb75aeff2cf30b3c812ef7))
+* **remote:** operate the Log and Music fill players ([623f1cc](https://github.com/sanchezfauste/fauste-player/commit/623f1cca26e1b86adc9e7501fca159e436930a95))
+* **remote:** OSC for the Log and Music fill ([b326183](https://github.com/sanchezfauste/fauste-player/commit/b326183dc0574459e2cd18b6612942a0fbc5b919))
+* **ui:** a Music fill window with the rotations and the rules ([761e286](https://github.com/sanchezfauste/fauste-player/commit/761e286d883b50ebc07de1b2028113dd80135aa2))
+* **ui:** add a General section to Settings for the language and the editor ([daa7431](https://github.com/sanchezfauste/fauste-player/commit/daa743142e059fc4a42bb27ed20158b1c3dfce20))
+* **ui:** add a General section to Settings for the language and the editor ([d56f72d](https://github.com/sanchezfauste/fauste-player/commit/d56f72d34fca9d2e498ad252b1c68fdce0d90116))
+* **ui:** an Automation window with the templates edited in place ([b37faf0](https://github.com/sanchezfauste/fauste-player/commit/b37faf06a9a867f2dc4b86ed5390ffc48972e59a))
+* **ui:** Music fill and Automation windows ([3cc6019](https://github.com/sanchezfauste/fauste-player/commit/3cc601917bc76b96b4ac577e44f48717ecb446bc))
+* **ui:** open the windows from their panels; drop Settings → Automation ([7db420a](https://github.com/sanchezfauste/fauste-player/commit/7db420a587dff1860d56b891cdab2320349960ab))
+* **ui:** shortcuts that open the Music fill and Automation windows ([1ce32eb](https://github.com/sanchezfauste/fauste-player/commit/1ce32eb61957440878bbde7dfc09c09e77522f23))
+* **ui:** the Music fill window's texts in every language ([7b14e91](https://github.com/sanchezfauste/fauste-player/commit/7b14e915a0581d33ebe982000fc21287fc413a61))
+
+
+### Bug Fixes
+
+* **backends:** leave COM open when the exclusive render thread ends ([9a5bd03](https://github.com/sanchezfauste/fauste-player/commit/9a5bd03fd58b68842ec9a48af7d69851082a582c))
+* **backends:** log the PulseAudio thread priority outcome once ([5ee12ed](https://github.com/sanchezfauste/fauste-player/commit/5ee12ed875ba686b88143f33ae48cc67bb65ec2d))
+* **backends:** log the PulseAudio thread priority outcome once ([c4058fe](https://github.com/sanchezfauste/fauste-player/commit/c4058feac6963386d7a06f9f49a77c28359f429d))
+* **deps:** update serde_json to 1.0.157 ([59103c7](https://github.com/sanchezfauste/fauste-player/commit/59103c722ae91d4acf832005743ef1883523f28b))
+* **deps:** update serde_json to 1.0.157 ([004b36a](https://github.com/sanchezfauste/fauste-player/commit/004b36af36b9f1ff941cfada441301539c405587))
+* **deps:** update the yanked pin-project-lite ([3f8d9b3](https://github.com/sanchezfauste/fauste-player/commit/3f8d9b3dc29ac80d753e43f4042dc00d81bef1d4))
+* **deps:** update the yanked pin-project-lite ([d00c2d7](https://github.com/sanchezfauste/fauste-player/commit/d00c2d7a85c4bf3e8b4ca5fe2e9adac508cc916c))
+* **engine:** log a planned hand-over cut as information ([23dd1a3](https://github.com/sanchezfauste/fauste-player/commit/23dd1a3b796449d19df9e36f009151f9f0f92207))
+* **engine:** log a planned hand-over cut as information ([d82b615](https://github.com/sanchezfauste/fauste-player/commit/d82b61533a179730edba48702f06960ff8951bac))
+* **engine:** make up any watchdog wait, on the real clock ([4660e2a](https://github.com/sanchezfauste/fauste-player/commit/4660e2aed9e036546f4ef239cc4022ba57596816))
+* **engine:** make up the watchdog wait on the virtual clock ([2274fea](https://github.com/sanchezfauste/fauste-player/commit/2274feaad558a0993acc97bb2658cabdabdb7c6d))
+* **engine:** make up the watchdog wait on the virtual clock ([ac642f3](https://github.com/sanchezfauste/fauste-player/commit/ac642f3984f5b7dd2d3024d08b56c5cf2617123b))
+* **model:** give rotation turns back when queued filler rows leave ([09b1b44](https://github.com/sanchezfauste/fauste-player/commit/09b1b4449ecf1b4c83dfcf5635b6605e0da938f7))
+* **model:** give rotation turns back when queued filler rows leave ([85519a4](https://github.com/sanchezfauste/fauste-player/commit/85519a4e1bc52dcc42d69744536f06f61c760672))
+* **model:** log a hand-over that cuts beyond the maximum ([ce49d31](https://github.com/sanchezfauste/fauste-player/commit/ce49d3169025e254acadaea84be8c14dcf2651f0))
+* **model:** log a hand-over that cuts beyond the maximum ([96b43ee](https://github.com/sanchezfauste/fauste-player/commit/96b43ee9ee030f9072614498e043dcc0b4adbb57))
+* **model:** measure the hand-over cut from the real position ([6340681](https://github.com/sanchezfauste/fauste-player/commit/634068154d7ffd1407bc7419815b025ccd168a1c))
+* **model:** no as-run entry for a song restored paused ([b8c3c58](https://github.com/sanchezfauste/fauste-player/commit/b8c3c5893391cd03e148c55a7d6dc38f4d0fd1db))
+* **model:** no as-run entry for a song restored paused ([36693b1](https://github.com/sanchezfauste/fauste-player/commit/36693b184390957d79d37bbce4004107b68d4728))
+* **model:** starting automation resumes a music fill restored paused ([ec80d6a](https://github.com/sanchezfauste/fauste-player/commit/ec80d6a977d5e48ad0c6448b9d06d55be78775e8))
+* **model:** starting automation resumes a music fill restored paused ([e2bba30](https://github.com/sanchezfauste/fauste-player/commit/e2bba30eaeec95463fbe4fbf0c38dafbc0533e5d))
+* **remote:** a Log edit's body is strict ([b3f08fd](https://github.com/sanchezfauste/fauste-player/commit/b3f08fd69d2c09a98b4026a79041fcb5ea0a8bf0))
+* **remote:** the Log's Stop at end, position and next as on screen ([942355e](https://github.com/sanchezfauste/fauste-player/commit/942355e11b4e3d9b3fcaa1c619ec6d982b9aa194))
+* **site:** the screenshot scene picks the numbered players ([bde605f](https://github.com/sanchezfauste/fauste-player/commit/bde605f96ad60b6cf958c8efe03c605d54d3aea9))
+* **store:** a restart keeps the Log's aired and missed rows ([7e3bcc3](https://github.com/sanchezfauste/fauste-player/commit/7e3bcc37b467c529f9af4379792914cdd26edc46))
+* **store:** a restart keeps the Log's aired and missed rows ([49f1188](https://github.com/sanchezfauste/fauste-player/commit/49f11880d4db18dee66ff9a0c5ed9237fd14a430))
+* **ui:** drop on the Log and plan lists as on a playlist ([96bfc8d](https://github.com/sanchezfauste/fauste-player/commit/96bfc8dc87eff5ee3dc6bc7b0aad15c49b0ee6d8))
+* **ui:** drop on the Log and plan lists as on a playlist ([76c888b](https://github.com/sanchezfauste/fauste-player/commit/76c888bf9704b1509296cfcbbee9f545f947a25b))
+* **ui:** keep today's plan read-only and the window shortcuts off dialogs ([5c4b6c9](https://github.com/sanchezfauste/fauste-player/commit/5c4b6c99f4066d23a645caa4e458db9f54cf6db2))
+* **ui:** move the Settings window by dragging its header ([78226f1](https://github.com/sanchezfauste/fauste-player/commit/78226f1e13314920b0f005ebbf8ec4468a96b7ae))
+* **ui:** move the Settings window by dragging its header ([87fd907](https://github.com/sanchezfauste/fauste-player/commit/87fd907b55d533df86be90824a1e27226fbadab1))
+* **ui:** no frame-rate note just below the ceiling ([43e35da](https://github.com/sanchezfauste/fauste-player/commit/43e35da3df5664d3677500f4c65abc392ebbe07c))
+* **ui:** no frame-rate note just below the ceiling ([6ce6380](https://github.com/sanchezfauste/fauste-player/commit/6ce6380f7d2f97887192be6358ac98030d90e980))
+* **ui:** note a rate held at a floor close to the ceiling ([f95285f](https://github.com/sanchezfauste/fauste-player/commit/f95285f0fc454de65c5f35cb9e22585964e2155b))
+* **ui:** size the Music fill window's controls to their column ([4fefce0](https://github.com/sanchezfauste/fauste-player/commit/4fefce0ebdce516cb987a4567bb450ba7389a3fc))
+* **ui:** size the Music fill window's controls to their column ([896077d](https://github.com/sanchezfauste/fauste-player/commit/896077d3f6557a1886aba31b71e159999c918678))
+
+
+### Code Refactoring
+
+* **model:** the Log's music fill view as a model helper ([ea2f05c](https://github.com/sanchezfauste/fauste-player/commit/ea2f05c990054827db38fdd02d652c3d7527beba))
+* **ui:** draw the library window through a shared window frame ([6575b96](https://github.com/sanchezfauste/fauste-player/commit/6575b966ee0a4385283b728bfa6edae3e5164ab6))
+
+
+### Documentation
+
+* AR4 covers the Music fill restored paused ([9dbc9ad](https://github.com/sanchezfauste/fauste-player/commit/9dbc9addaed0cc8948737c21b1e4150b7ffae317))
+* automation on the remote API — spec and plan 1 ([5177eee](https://github.com/sanchezfauste/fauste-player/commit/5177eee7d54b2c9cab62fd59f392e8502c3f6ad1))
+* automation on the remote API and OSC ([4eac69f](https://github.com/sanchezfauste/fauste-player/commit/4eac69f5653da1e2d9dc9a1fe703fb9c3fca3000))
+* automation remote plan 2, live edits of the Log ([ae1f03f](https://github.com/sanchezfauste/fauste-player/commit/ae1f03f734032a09506350cfb44532801ddabc0a))
+* bring the remaining texts in line with the new windows ([1c08cc7](https://github.com/sanchezfauste/fauste-player/commit/1c08cc73f5950ff6437ca0e0b7e2200e9054d428))
+* **i18n:** regenerate the guide translations for 0.16.0 ([99ddf8d](https://github.com/sanchezfauste/fauste-player/commit/99ddf8dfca95acd35ae56b1b97a6ae59ee7f4c74))
+* **i18n:** regenerate the guide translations for 0.16.0 ([9ead703](https://github.com/sanchezfauste/fauste-player/commit/9ead703483f7e59d208047c05728d9b8eff5be1f))
+* live edits of the Log on the remote API ([344b689](https://github.com/sanchezfauste/fauste-player/commit/344b689b0c50addc6465e041e6c6ebda11e44fb5))
+* **plan:** plan the Music fill and Automation windows ([52703af](https://github.com/sanchezfauste/fauste-player/commit/52703afd9d92f687c7993bb3a0097334d15d0d8f))
+* RA10 serves yesterday's and today's entries after a restart ([785c880](https://github.com/sanchezfauste/fauste-player/commit/785c880f0ac2fb433227c56e464300e1e70d3784))
+* retake screenshots ([8b55a07](https://github.com/sanchezfauste/fauste-player/commit/8b55a070844befd2365c10f4be2c0cae589cd1c0))
+* retake screenshots ([7ff9409](https://github.com/sanchezfauste/fauste-player/commit/7ff9409e39719ecb369cd995d4c2d332d3034ddd))
+* retake screenshots ([a844a70](https://github.com/sanchezfauste/fauste-player/commit/a844a70bace59d1524dcfc5611fa37aadb5af6bd))
+* retake screenshots ([6f735fe](https://github.com/sanchezfauste/fauste-player/commit/6f735fec94c02a77f3f55d56d16ec187576527a3))
+* **spec:** design the Music fill and Automation windows ([ff77eb9](https://github.com/sanchezfauste/fauste-player/commit/ff77eb935b90b74232f83baf4cb261e415d0c3da))
+* **spec:** mark the windows design approved ([827d0d2](https://github.com/sanchezfauste/fauste-player/commit/827d0d28e6a9d588a7b9a8afeee36e0162147346))
+* the automation players are reached by the remote API ([3cb29a5](https://github.com/sanchezfauste/fauste-player/commit/3cb29a559a6fc9b4ebfbaddd434a573b8a26663a))
+* the Music fill and Automation windows ([fffa187](https://github.com/sanchezfauste/fauste-player/commit/fffa1873570385faa63e28b050383b4c5723e92d))
+
+
+### Build System
+
+* **deps:** Bump notify from 8.2.2 to 9.0.0 ([22c2f4e](https://github.com/sanchezfauste/fauste-player/commit/22c2f4eb4981f62d9e12e2f35798fb503e6f8537))
+* **deps:** Bump notify from 8.2.2 to 9.0.0 ([26762b9](https://github.com/sanchezfauste/fauste-player/commit/26762b9c4aa5bc451d2c05b0291cc416d5be9242))
+* **deps:** Bump postcard from 1.1.3 to 1.2.0 ([7faf373](https://github.com/sanchezfauste/fauste-player/commit/7faf373e8aa63a6ca1f277bdd637c911dfb36a42))
+* **deps:** Bump postcard from 1.1.3 to 1.2.0 ([980b47f](https://github.com/sanchezfauste/fauste-player/commit/980b47fe38c8b7749c5ca04d9c86486e8e5c89b4))
+* **deps:** Bump the cargo-patch group across 1 directory with 2 updates ([58f840f](https://github.com/sanchezfauste/fauste-player/commit/58f840f91a9c17aa30d76a70a03a10d2c755e367))
+* **deps:** Bump the cargo-patch group across 1 directory with 2 updates ([e253022](https://github.com/sanchezfauste/fauste-player/commit/e2530228a0f4b063cd732ba604f4bd9bcb25c258))
+* **deps:** Bump the cargo-patch group with 2 updates ([2ef6dc6](https://github.com/sanchezfauste/fauste-player/commit/2ef6dc62b5e65e4b4a8845b0db93444a836b405b))
+* **deps:** Bump the cargo-patch group with 2 updates ([bba8e57](https://github.com/sanchezfauste/fauste-player/commit/bba8e57432e4aa930d1051f2e89e075f6256447d))
+* **deps:** Bump wasapi from 0.27.0 to 0.28.0 ([2fb67d0](https://github.com/sanchezfauste/fauste-player/commit/2fb67d0aeef6998e40b3ce46c553dfb01296209a))
+* **deps:** Bump wasapi from 0.27.0 to 0.28.0 ([da29ce2](https://github.com/sanchezfauste/fauste-player/commit/da29ce20df7050d0d3af1dbb019831bdc14cca17))
+* **deps:** Bump wavicle from 0.1.0 to 0.2.0 ([76c11ae](https://github.com/sanchezfauste/fauste-player/commit/76c11aecde3af8b78137892baabe4deed4d9ae20))
+* **deps:** Bump wavicle from 0.1.0 to 0.2.0 ([cb28e7d](https://github.com/sanchezfauste/fauste-player/commit/cb28e7d850b83100b335f76149d9a939051fe7c9))
+
 ## [0.15.0](https://github.com/sanchezfauste/fauste-player/compare/v0.14.0...v0.15.0) (2026-11-24)
 
 
