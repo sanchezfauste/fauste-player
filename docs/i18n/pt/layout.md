@@ -106,6 +106,13 @@ botões):
   recolher uma cartucheira maximizada termina-o.
 - **Ocultar** oculta o painel, como faz o seu mosaico na barra superior.
 
+Os cabeçalhos de **Grelha** e **Musicalizador** têm um terceiro botão, uma
+roda dentada (**Definições da automatização…** e **Definições do
+musicalizador…**), à esquerda dos outros dois: abre a [janela Automatização
+ou Musicalizador](automation.md#templates-and-days). A mesma entrada encabeça
+o menu do seu cabeçalho, e o menu de um clique com o botão direito no seu
+mosaico da barra superior, que funciona enquanto a coluna está oculta.
+
 ## O menu da disposição {#the-layout-menu}
 
 O botão da disposição, à direita dos mosaicos, abre um menu com:

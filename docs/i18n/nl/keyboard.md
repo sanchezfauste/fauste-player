@@ -39,6 +39,9 @@ sneltoetsen) en cart:
 - een cart van de getoonde pagina starten;
 - alle carts stoppen (**Alles stoppen** van de cartwall);
 - de cartwall tonen of verbergen;
-- volgende of vorige cartpagina.
+- volgende of vorige cartpagina;
+- het **Venster Muziekvuller** en het **Venster Automatisering** openen of
+  sluiten (geen standaardtoets; niet op Android): een druk sluit het venster
+  als het open en vooraan is, en opent het anders vooraan.
 
 `Delete`, `Backspace` en `Esc` kunnen niet worden gewijzigd. `Up`, `Down` en `Enter` op de playlist werken alleen als geen enkele sneltoets ze gebruikt en geen knop of schuifregelaar de toetsenbordfocus heeft.

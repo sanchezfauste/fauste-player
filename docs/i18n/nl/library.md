@@ -49,9 +49,13 @@ subcategorieën. Een nummer hoort bij hoogstens één categorie.
 - **Nieuwe categorie** (＋ boven de boom) vraagt om een naam, een kleur en een
   *soort*. Een nieuwe categorie neemt haar kleur en soort over van de categorie
   waarin ze wordt gemaakt; de soort is wat een nummer overneemt wanneer het in de
-  categorie komt, en hem later wijzigen laat de nummers die er al in zitten
-  ongewijzigd. Een naam mag niet leeg zijn en mag de naam van een zusje niet
-  herhalen; categorieën nesten maar tot een limiet.
+  categorie komt. Wanneer je de soort van een categorie wijzigt en sommige
+  van haar nummers een andere soort hebben, volgt een vraag: **Ook de
+  nummers wijzigen** geeft ze de nieuwe soort, **Alleen de categorie** laat
+  ze zoals ze zijn (alleen nummers die later in de categorie komen nemen hem
+  over) en **Annuleren** wijzigt niets. Nummers in haar subcategorieën
+  houden in beide gevallen hun soort. Een naam mag niet leeg zijn en mag de
+  naam van een zusje niet herhalen; categorieën nesten maar tot een limiet.
 - **Klik met de rechtermuisknop** op een categorie (of houd ingedrukt op een
   aanraakscherm) voor **Nieuwe subcategorie…**, **Naam wijzigen…**, **Kleur**,
   **Soort** en **Verwijderen…**. Op de desktop heeft het menu ook **Map
@@ -213,7 +217,7 @@ audio-editor. Fauste Player helpt bij beide helften.
 
 **Openen in externe editor** (het rijmenu van de bibliotheek en van
 playlistrijen) start het programma dat je koos in [Instellingen →
-Bibliotheek](settings.md#library) met het bestand van het nummer. Het werkt op
+Algemeen](settings.md#general) met het bestand van het nummer. Het werkt op
 één nummer. Het item is gedimd, met de reden als tooltip, wanneer er geen editor
 is ingesteld, wanneer het bestand ontbreekt of onleesbaar is, of wanneer het
 nummer *klinkt*: het huidige nummer van een speler (spelend of gepauzeerd), een

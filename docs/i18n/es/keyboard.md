@@ -41,6 +41,9 @@ tiene atajos) y cartucho:
 - disparar un cartucho de la página que se ve;
 - parar todos los cartuchos (**Parar todo** de la cartuchera);
 - mostrar u ocultar la cartuchera;
-- página de cartuchos siguiente o anterior.
+- página de cartuchos siguiente o anterior;
+- abrir o cerrar la **Ventana del musicalizador** y la **Ventana de
+  automatización** (sin tecla por defecto; no en Android): una pulsación
+  cierra la ventana cuando está abierta y delante, y si no, la abre delante.
 
 `Delete`, `Backspace` y `Esc` no se pueden cambiar. `Up`, `Down` y `Enter` en la playlist solo funcionan cuando ningún atajo los usa y ningún botón ni deslizador tiene el foco del teclado.

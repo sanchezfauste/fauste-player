@@ -7,8 +7,8 @@ title = "Fauste Player — Gebruikershandleiding"
 label = "Taal"
 # The commit of master whose docs/user this translation was made from, and
 # its `git describe --tags`.
-source-commit = "7b5ae8b7dfa29c31a2bf76b08fe02fb14aceba16"
-source-version = "v0.14.0-255-g7b5ae8b7"
+source-commit = "8b55a070844befd2365c10f4be2c0cae589cd1c0"
+source-version = "v0.15.0-97-g8b55a070"
 # The notice on every page; {version} and {commit} are replaced with the
 # fields above, and english-link links to the same page in English.
 notice = "Deze pagina is met AI vertaald uit de Engelse handleiding ({version}, commit {commit}) en kan fouten bevatten. Bij verschillen geldt de Engelse versie."

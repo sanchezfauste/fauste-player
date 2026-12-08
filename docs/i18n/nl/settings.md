@@ -5,13 +5,14 @@ meeste wijzigingen werken meteen en worden automatisch opgeslagen.
 
 Het venster heeft één formaat (900 × 640, kleiner op een klein scherm), welke
 sectie ook, en de sectie scrolt erin. Elke sectie lijnt haar labels uit in één
-kolom.
+kolom. Het opent in het midden van het scherm; sleep de kop om het te
+verplaatsen (het blijft op het scherm en houdt zijn plek tot de app sluit).
 
-De secties Spelers, Meters, Analyse, Loudness, Automatisering en Sneltoetsen hebben in hun kop een knop
+De secties Spelers, Meters, Analyse, Loudness en Sneltoetsen hebben in hun kop een knop
 **Standaardwaarden herstellen**. Die vraagt om bevestiging en zet dan alleen die
-sectie terug (Spelers behoudt het aantal spelers en de taal; Sneltoetsen heeft
-geen andere resetknop). Audio-uitgangen, Playlists, Cartwall, Bibliotheek, MIDI en Op
-afstand hebben er geen.
+sectie terug (Spelers behoudt het aantal spelers; Sneltoetsen heeft geen andere
+resetknop). Algemeen, Audio-uitgangen, Playlists, Cartwall, Bibliotheek, MIDI en
+Op afstand hebben er geen.
 
 ## Instellingen in afwachting {#settings-pending}
 
@@ -59,6 +60,32 @@ was, begint. **Annuleren** (of `Esc`) blijft wachten.
 De limieten en de engine-afstelling worden bewerkt in het configuratiebestand
 terwijl de applicatie gesloten is (zie
 [Gegevens en back-ups](data-and-backups.md)).
+
+## Algemeen {#general}
+
+![Instellingen, Algemeen: de taal van de interface en de externe editor](../../images/guide/settings-general.png)
+
+Wat bij geen enkel deel van de app in het bijzonder hoort.
+
+**Taal:** een keuzelijst: **Systeem** (het besturingssysteem volgen), daarna
+elke taal waarin de interface beschikbaar is, elk onder zijn eigen naam
+(Engels eerst, daarna alfabetisch: bijvoorbeeld Español). De interface
+schakelt meteen. Een systeemtaal zonder eigen vertaling gebruikt de dichtstbijzijnde
+(Canadees Frans gebruikt Frans, Braziliaans Portugees gebruikt Portugees), en
+anders Engels. Een taal in het instellingenbestand die de interface niet heeft,
+wordt als **Systeem** getoond en volgt het besturingssysteem.
+
+De interface in elke taal, ook Engels en Spaans, is met AI gemaakt en kan fouten
+bevatten. **Over Fauste Player** bevat een algemene disclaimer die ze allemaal
+dekt. Correcties zijn welkom als issue of pull request.
+
+**Externe editor** is de audio-editor die *Openen in externe editor* start met
+het bestand van een nummer: het pad van het programma (of *Geen*), **Kiezen…**
+om het te kiezen en **Wissen** om het te verwijderen. Op macOS kan een
+applicatiebundel (`.app`) worden gekozen. Als het programma niet kan worden
+gestart, zegt een melding dat. De rij wordt niet getoond op Android, noch in de
+Flatpak- en snap-builds. Zie [Als een bestand
+verandert](library.md#when-a-file-changes).
 
 ## Audio-uitgangen {#audio-outputs}
 
@@ -110,11 +137,10 @@ tijdlijnen, en wordt het apparaat heropend wanneer het terugkomt (zie
 
 ## Spelers {#players}
 
-![Instellingen, Spelers: aantal spelers, standaardmodus, overfadetijd, uitfadetijd, automatisch mixen, cue-in en cue-out, waarschuwing einde nummer en taal](../../images/guide/settings-players.png)
+![Instellingen, Spelers: aantal spelers, standaardmodus, overfadetijd, uitfadetijd, automatisch mixen, cue-in en cue-out, en waarschuwing einde nummer](../../images/guide/settings-players.png)
 
 | Instelling | Standaard | Betekenis |
 |---|---|---|
-| Taal | Systeem | Interfacetaal |
 | Aantal spelers | 4 | Kolommen op het hoofdscherm (een speler die on air is, kan niet worden verwijderd). Het aantal werkt wanneer je de schuifregelaar loslaat; een getal dat je in het vak typt werkt wanneer je op Enter drukt of het vak verlaat, en Escape annuleert het |
 | Standaardmodus | CONT | De modus waarin spelers starten |
 | Overfadetijd | 1000 ms | Hoe lang het nummer dat on air is uitfaadt wanneer je Play (volgende) indrukt terwijl het speelt, en bij Vorig nummer. Geldt niet voor een speler waarvan de Main-uitgang bit-perfect is |
@@ -250,18 +276,6 @@ bewaart de waarde al).
   niet worden uitgezet), pijlen omhoog en omlaag voor de getoonde, en
   **Standaardkolommen**. Zie [Playlists](playlists.md).
 
-**Taal:** een keuzelijst: **Systeem** (het besturingssysteem volgen), daarna
-elke taal waarin de interface beschikbaar is, elk onder zijn eigen naam
-(Engels eerst, daarna alfabetisch: bijvoorbeeld Español). De interface
-schakelt meteen. Een systeemtaal zonder eigen vertaling gebruikt de dichtstbijzijnde
-(Canadees Frans gebruikt Frans, Braziliaans Portugees gebruikt Portugees), en
-anders Engels. Een taal in het instellingenbestand die de interface niet heeft,
-wordt als **Systeem** getoond en volgt het besturingssysteem.
-
-De interface in elke taal, ook Engels en Spaans, is met AI gemaakt en kan fouten
-bevatten. **Over Fauste Player** bevat een algemene disclaimer die ze allemaal
-dekt. Correcties zijn welkom als issue of pull request.
-
 ## Cartwall {#cartwall}
 
 ![Instellingen, Cartwall: de pagina’s, het raster en de editor van de geselecteerde cart](../../images/guide/settings-cartwall.png)
@@ -277,47 +291,9 @@ map met een categorie bewaken en de ontbrekende nummers ervan verwijderen,
 zonder het bibliotheekvenster te openen. Zie [Bibliotheek](library.md#categories)
 en [Bewaakte mappen](library.md#watched-folders).
 
-**Externe editor** is de audio-editor die *Openen in externe editor* start met
-het bestand van een nummer: het pad van het programma (of *Geen*), **Kiezen…**
-om het te kiezen en **Wissen** om het te verwijderen. Op macOS kan een
-applicatiebundel (`.app`) worden gekozen. Als het programma niet kan worden
-gestart, zegt een melding dat. De rij wordt niet getoond op Android, noch in de
-Flatpak- en snap-builds. Zie [Als een bestand
-verandert](library.md#when-a-file-changes).
-
-## Automatisering {#automation}
-
-De rotaties van de [muziekvuller](automation.md), de sjablonen en dagen van de
-Programmering, en de regels van de muziekvuller (niet op Android).
-
-![Instellingen, Automatisering: de rotaties Music (de standaard) en Hits, de geselecteerde Music met zijn ene stap over alle muziek, en het begin van Sjablonen en dagen](../../images/guide/music-fill-rotations.png)
-
-- **Rotaties:** de lijst, met de standaard gemarkeerd. **Nieuwe rotatie**
-  voegt er een toe die alle muziek speelt, **Standaard maken** maakt de
-  geselecteerde de standaard, **Rotatie verwijderen** verwijdert hem (de laatste
-  kan niet worden verwijderd).
-- **De geselecteerde rotatie:** zijn **Naam**, dan één rij per **stap**: waar
-  zijn nummers vandaan komen (een categorie met haar subcategorieën, of *Alle*
-  van een soort), hoeveel hij er elke keer speelt (**Minstens** 0–99,
-  **Hoogstens** 1–99; minstens 0 laat de stap sommige beurten overslaan),
-  **Omhoog**, **Omlaag** en **Verwijderen**. **Stap toevoegen** voegt er een
-  toe aan het eind. Een stap waarvan de categorie is verwijderd zegt dat; op
-  zijn beurt speelt de muziekvuller in plaats daarvan een nummer van de
-  standaardrotatie (willekeurige muziek, als de stap van de standaardrotatie
-  zelf is).
-- **Sjablonen en dagen:** de sjablonen, met **Bewerken…** (opent het sjabloon
-  als een lijst en sluit Instellingen), **Nieuw sjabloon**, **Dupliceren**,
-  **Verwijderen** en de naam; het **weekplan**, een sjabloon per weekdag; en
-  een maand met datums (amber: gewijzigd), met het sjabloon van de gekozen
-  datum en **Dag bewerken…**. Zie [Sjablonen en
-  dagen](automation.md#templates-and-days).
-- **Muziekvuller:** hoe lang voordat hetzelfde nummer weer mag spelen (3 uur,
-  of zodra de helft van de andere nummers van zijn stap is uitgezonden, wat het
-  eerst komt; 0 zet elk van beide uit), dezelfde artiest (30 minuten), het
-  **vooruitkijken** (30 minuten muziek in de wachtrij) en de **bewaarde gespeelde
-  nummers** in zijn lijst (50).
-
-**Standaardwaarden herstellen** zet de regels terug; de rotaties blijven.
+De rotaties en regels van de muziekvuller en de sjablonen en dagen van de
+Programmering staan in hun eigen vensters, die je vanuit hun kolommen opent:
+zie [Automatisering](automation.md).
 
 ## Sneltoetsen {#keyboard-shortcuts}
 

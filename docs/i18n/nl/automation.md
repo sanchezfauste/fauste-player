@@ -4,7 +4,7 @@ Automatisering houdt het station on air wanneer er niemand in de studio is.
 Deze versie heeft de **muziekvuller**, een speler die zelf muziek kiest, op
 grond van regels die je instelt, en die nooit stopt bij gebrek aan een lijst,
 en de kolom **Programmering**, die de getimede blokken van de dag uitvoert,
-gemaakt van sjablonen in Instellingen.
+gemaakt van sjablonen in het venster **Automatisering**.
 De spelers die je al gebruikt (P1 … Pn) blijven ongemoeid: ze blijven van jou,
 voor shows die je voorbereidt en live afspeelt.
 
@@ -53,20 +53,19 @@ voor die dag: het sjabloon blijft zoals het is.
   vrije al ingevuld. Wanneer de kolom te smal is voor allemaal, staan de knoppen
   die niet passen achter **⋯**.
 - Sleep nummers uit de bibliotheek, of audiobestanden uit je bestandsbeheer,
-  op een regel om ze ervoor te zetten (of erachter, op de onderste helft van de
-  regel, zoals bij een playlist: zo komen ze aan het eind van een blok), en
-  sleep regels binnen dezelfde dag om ze te verplaatsen. De regel die je
-  toevoegt wordt geselecteerd en in beeld gebracht, zodat de volgende die je
-  toevoegt eronder komt.
+  naar de lijst, en sleep regels binnen dezelfde dag om ze te verplaatsen.
+  Zoals bij een playlist komen ze waar de lijn het aangeeft: tussen twee
+  regels, en onder de laatste regel voor het eind van het laatste blok.
+  Vlak bij de boven- of onderrand van de lijst scrolt de lijst vanzelf terwijl
+  je sleept. De regel die je toevoegt wordt geselecteerd en in beeld
+  gebracht, zodat de volgende die je toevoegt eronder komt.
 - Klik met rechts op een regel voor **Vaste starttijd** en **Uit de
   programmering van vandaag halen**. Klik (of klik met rechts) op een blokkop
   om aan het eind van dat blok een **Nummer…**, een **Categorienummer…** of een
   **Muziekvuller (rotatie)…** toe te voegen, of voor **Tijd wijzigen…**,
   **Blok verwijderen** en, bij een gewijzigd blok, **Terug naar het sjabloon**.
-- Terwijl je over een blokkop sleept, toont de lijn eronder dat het
-  neerzetten aan het begin van dat blok gebeurt; om regels aan het eind van het
-  blok erboven te zetten, zet je ze neer op de onderste helft van zijn laatste
-  regel.
+- Op een blokkop zet de bovenste helft de regels aan het eind van het blok
+  erboven en de onderste helft aan het begin van dat blok.
 - Wat al gespeeld heeft, het item on air en voorbije dagen kunnen niet worden
   gewijzigd. Een wijziging van het blok on air werkt na het item on air.
 
@@ -109,34 +108,43 @@ volgende wat de tijd zegt.
 
 De Programmering speelt elke dag vanuit een **sjabloon**: een dag met
 blokken. Een nieuwe installatie heeft er één, "Basis", voor elke dag.
-Sjablonen maak je in Instellingen → **Automatisering**, onder **Sjablonen en
-dagen** (niet op Android); de kolom Programmering wijzigt alleen vandaag, zoals
-hierboven.
+Sjablonen maak je in het venster **Automatisering** (niet op Android); de
+kolom Programmering wijzigt alleen vandaag, zoals hierboven. Open het venster
+met het tandwiel (**Instellingen automatisering…**) in de kop van de kolom
+Programmering, via het rechtsklikmenu van die kop, met een rechtsklik op de
+tegel **Programmering** in de bovenbalk (ook als de kolom verborgen is) of
+met de sneltoets ervan (zie [Toetsenbord](keyboard.md)). Het zweeft boven het
+hoofdvenster zoals de bibliotheek: verplaats het aan de titelbalk, wijzig de
+grootte aan de randen, minimaliseer, maximaliseer of sluit het; het opent
+waar je het liet.
 
-![Instellingen, Automatisering, Sjablonen en dagen: de sjablonen Basis en Weekend met Bewerken…, Nieuw sjabloon, Dupliceren, Verwijderen en de naam; het weekplan, Basis van maandag tot vrijdag en Weekend op zaterdag en zondag; de maand met vandaag gekozen, de datums met wijzigingen in amber, het sjabloon van de datum en Dag bewerken…](../../images/guide/automation-week.png)
+![Het venster Automatisering, Sjablonen: het zoekveld, de sjablonen Basis en Weekend met Nieuw sjabloon, Dupliceren, Verwijderen en de naam, en de blokken van Basis ernaast](../../images/guide/automation-templates.png)
 
-- **Sjablonen.** Kies er een en druk op **Bewerken…** (of dubbelklik erop) om
-  het te openen; **Nieuw sjabloon**, **Dupliceren** en **Verwijderen** staan
-  ernaast, en de naam eronder.
-- **Weekplan.** Welk sjabloon elke weekdag gebruikt.
-- **Dagen.** Kies een datum in de kalender (datums met wijzigingen zijn
-  amber). Een datum kan een ander sjabloon gebruiken dan dat van zijn weekdag
-  (een feestdag op donderdag kan dat van het weekend gebruiken). **Dag
-  bewerken…** opent die datum, om zijn blokken alleen voor die datum te
-  wijzigen; voorbije datums kunnen niet worden gewijzigd.
+- **Sjablonen.** De lijst links, met een veld **Zoeken** als je er veel
+  hebt; **Nieuw sjabloon**, **Dupliceren** en **Verwijderen** eronder, en de
+  naam van het gekozen sjabloon. De blokken van het gekozen sjabloon staan
+  rechts, waar je ze wijzigt.
+- **Week en dagen.** Links welk sjabloon elke weekdag gebruikt (het
+  **weekplan**) en de maand (datums met wijzigingen zijn amber). Rechts de
+  gekozen datum: die kan een ander sjabloon gebruiken dan dat van zijn
+  weekdag (een feestdag op donderdag kan dat van het weekend gebruiken), en
+  zijn blokken, die je alleen voor die datum wijzigt. Vandaag bewerk je in
+  de kolom Programmering; vandaag en voorbije datums staan hier alleen-lezen.
 
-Een sjabloon of een datum opent in een eigen venster, dat Instellingen sluit.
-Het is dezelfde lijst als de kolom Programmering, en je wijzigt hem op
-dezelfde manier: de knoppen onderaan (Nummer…, Categorienummer…, Muziekvuller
-(rotatie)…, Blok…, die toevoegen onder de regel die je selecteert), nummers
-die je uit de bibliotheek (of bestanden die je uit je bestandsbeheer) op een
-regel sleept, regels die je sleept om ze te verplaatsen, het rechtsklikmenu
-van de regels en het menu van de blokkoppen. Het speelt nooit, en kan open
-blijven naast de bibliotheek. Het venster van vandaag toont wat speelde en wat
-speelt, zoals de Programmering; het venster van een dag sluit om middernacht,
-wanneer die dag niet meer kan veranderen.
+![Het venster Automatisering, Week en dagen: het weekplan, de maand met vandaag gekozen, en de blokken van vandaag alleen-lezen met de opmerking dat vandaag in de Programmering wordt bewerkt](../../images/guide/automation-week.png)
 
-![Een sjabloon geopend in zijn venster: de blokken van het sjabloon Basis op starttijd, elk met zijn stationsmelding, zijn spots en daarna de muziekvuller, en Toevoegen onderaan](../../images/guide/automation-templates.png)
+**Sjabloon bewerken…**, in het menu van een blokkop in de kolom
+Programmering, opent het sjabloon waar het blok uit komt, om het te wijzigen
+voor de komende dagen.
+
+De lijst van een sjabloon of een datum is dezelfde lijst als de kolom
+Programmering, en je wijzigt hem op dezelfde manier: de knoppen onderaan
+(Nummer…, Categorienummer…, Muziekvuller (rotatie)…, Blok…, die toevoegen
+onder de regel die je selecteert), nummers die je uit de bibliotheek (of
+bestanden die je uit je bestandsbeheer) naar de lijst sleept, regels die je
+sleept om ze te verplaatsen, het rechtsklikmenu van de regels en het menu
+van de blokkoppen. Hij speelt nooit, en het venster kan open blijven naast
+de bibliotheek.
 
 Een **categorienummer** in een sjabloon speelt een nummer uit die categorie,
 elke keer een ander. Het item **Muziekvuller** kiest de rotatie die de
@@ -162,7 +170,8 @@ Hij ziet eruit en werkt als een speler: de grote klok, de golfvorm, de
 transportknoppen, de fader en de nummerlijst. Het verschil is de lijst:
 
 - hij **vult zichzelf** vanuit een **rotatie** (hieronder), altijd ongeveer
-  een half uur vooruit (*vooruit*, in Instellingen → Automatisering);
+  een half uur vooruit (*vooruit*, in de Regels van het venster
+  Muziekvuller);
 - hij **kort zichzelf in**: hij bewaart de laatste 50 nummers die hij speelde
   en verwijdert oudere, zodat hij weken kan draaien;
 - vóór een blok van de programmering kan hij **nummers die hij zelf koos
@@ -175,17 +184,22 @@ transportknoppen, de fader en de nummerlijst. Het verschil is de lijst:
 
 Zijn uitgangen stel je in bij Instellingen → Audio-uitgangen, op de regel
 **Muziekvuller**, zoals voor elke speler. Hij heeft geen nummer, geen
-sneltoetsen en geen MIDI-koppelingen, en afstandsbediening ziet hem niet.
+sneltoetsen en geen MIDI-koppelingen. [Bediening op
+afstand](remote-control.md) bereikt hem, en de Programmering, bij naam
+(`/fauste/music/…`, `/fauste/log/…`, en de spelers van de API met hun
+rol).
 
 Druk op **Afspelen** om hem te starten en op **Stop na** om het nummer on air
 te laten uitspelen en te stoppen. Zoals elke speler start hij nooit vanzelf,
-ook niet na een herstart. Terwijl hij tussen blokken voor de Programmering
-speelt, stopt hem stoppen of pauzeren ook de automatisering, en zijn Stop na
-stopt de automatisering wanneer het nummer eindigt; komt eerst de tijd van een
-blok, dan speelt het blok en wordt de markering gewist. Nadat de
-Programmering tijdens de muziek is gepauzeerd, speelt Afspelen in de kolom
-Muziekvuller het nummer op zichzelf: Afspelen van de Programmering hervat het
-niet meer, en zijn Stop stopt het niet meer.
+ook niet na een herstart: een nummer dat hij on air had komt gepauzeerd
+terug, en Afspelen op de Programmering speelt het vanaf daar verder. Terwijl
+hij tussen blokken voor de Programmering speelt, stopt hem stoppen of
+pauzeren ook de automatisering, en zijn Stop na stopt de automatisering
+wanneer het nummer eindigt; komt eerst de tijd van een blok, dan speelt het
+blok en wordt de markering gewist. Nadat de Programmering tijdens de muziek
+is gepauzeerd, speelt Afspelen in de kolom Muziekvuller het nummer op
+zichzelf: Afspelen van de Programmering hervat het niet meer, en zijn Stop
+stopt het niet meer.
 
 Boven zijn lijst, waar een speler zijn playlisttabbladen heeft, toont de kolom
 Muziekvuller de **rotatie** die hij speelt. Kies daar een andere: de nummers
@@ -219,9 +233,33 @@ standaardrotatie (willekeurige muziek, als de stap van de standaardrotatie
 zelf is), zodat de andere stappen hun plaats houden: een stationsmelding komt
 nog steeds tussen de nummers.
 
-Rotaties maak je in Instellingen → Automatisering:
+Rotaties maak je in het venster **Muziekvuller**: open het met het tandwiel
+(**Instellingen muziekvuller…**) in de kop van de kolom Muziekvuller, via
+het rechtsklikmenu van die kop, met een rechtsklik op de tegel
+**Muziekvuller** in de bovenbalk of met de sneltoets ervan. Het tabblad
+**Rotaties** toont ze links, met een veld **Zoeken**, de standaard gemarkeerd
+met een ster en de rotatie die nu speelt met een luidspreker; **Nieuwe
+rotatie**, **Dupliceren**, **Standaard maken** en **Rotatie verwijderen**
+staan eronder. De naam en de stappen van de gekozen rotatie staan rechts.
+Het tabblad **Regels** bevat de regels hieronder, met **Standaardwaarden
+herstellen** (dat zet de regels terug; de rotaties blijven).
 
-![Instellingen, Automatisering: de rotaties Music (de standaard) en Hits, de geselecteerde Music met zijn ene stap over alle muziek, zijn aantallen Minstens en Hoogstens, en het begin van Sjablonen en dagen](../../images/guide/music-fill-rotations.png)
+- **De gekozen rotatie:** haar **Naam**, daarna één regel per **stap**: waar
+  de nummers vandaan komen (een categorie met haar subcategorieën, of *Alle*
+  van een soort), hoeveel ze elke keer speelt (**Minstens** 0–99,
+  **Hoogstens** 1–99; minstens 0 laat de stap sommige beurten overslaan; de
+  schuifregelaars gaan tot 10, en een groter aantal typ je in het vak
+  ernaast), **Omhoog**, **Omlaag** en **Verwijderen**. **Stap toevoegen**
+  voegt er een toe aan het eind. Een stap waarvan de categorie is
+  verwijderd, meldt dat. **Nieuwe rotatie** voegt er een toe die alle muziek
+  speelt; de laatste rotatie kan niet worden verwijderd.
+- **Regels:** hoe lang het duurt voordat hetzelfde nummer weer mag spelen
+  (3 uur, of zodra de helft van de andere nummers van zijn stap is
+  uitgezonden, wat het eerst komt; 0 zet een van beide uit), dezelfde
+  artiest (30 minuten), het **vooruit** (30 minuten muziek in de wachtrij)
+  en de **bewaarde gespeelde nummers** in zijn lijst (50).
+
+![Het venster Muziekvuller, Rotaties: de rotaties Muziek (de standaard) en Hits, en de geselecteerde Muziek met haar ene stap over alle muziek, haar aantallen Minstens en Hoogstens](../../images/guide/music-fill-rotations.png)
 
 ## Hoe hij kiest {#how-it-chooses}
 
@@ -237,9 +275,8 @@ nooit een vaste cyclus wordt. Hij houdt ook uit elkaar:
 Alles wat on air ging telt mee, van de muziekvuller, een speler of de
 cartwall; voorbeluisteren niet. Wanneer een kleine categorie de regels niet kan
 volhouden, geeft de muziekvuller toe in plaats van te verstommen: eerst bij de
-artiest, dan bij het nummer. Instellingen → Automatisering heeft alle waarden,
-en is waar je rotaties maakt, hernoemt en wijzigt (zie
-[Instellingen](settings.md#automation)).
+artiest, dan bij het nummer. Het tabblad **Regels** van het venster
+Muziekvuller heeft alle waarden.
 
 Vóór een blok van de programmering kiest de muziekvuller ook zijn laatste
 nummers op lengte, zodat de muziek netjes eindigt: het nummer dat uitfaadt

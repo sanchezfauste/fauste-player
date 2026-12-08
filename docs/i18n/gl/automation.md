@@ -4,7 +4,7 @@ A automatización mantén a emisora en antena cando non hai ninguén no estudo.
 Esta versión ten o **musicalizador**, un reprodutor que escolle a música por
 si só, a partir das regras que fixas, e que nunca se detén por falta de
 lista, e a columna **Grella**, que executa os bloques horarios do día, feitos
-a partir de modelos en Configuración.
+a partir de modelos na xanela **Automatización**.
 Os reprodutores que xa usas (P1 … Pn) non se tocan: seguen sendo teus para
 os programas que preparas e emites en directo.
 
@@ -52,19 +52,19 @@ día: o modelo queda como está.
   posta. Cando a columna é demasiado estreita para todos, os que non caben
   están detrás de **⋯**.
 - Arrastra pistas da biblioteca, ou ficheiros de audio do teu xestor de
-  ficheiros, a unha fila para poñelos diante dela (ou detrás, na metade
-  inferior da fila, como nunha lista de reprodución: así van ao final dun
-  bloque), e arrastra filas dentro do mesmo día para movelas. A fila que
-  engades queda seleccionada e á vista, así que a seguinte que engadas vai
-  debaixo.
+  ficheiros, á lista, e arrastra filas dentro do mesmo día para movelas.
+  Como nunha lista de reprodución, van onde indica a liña: entre dúas filas,
+  e debaixo da última fila para o final do último bloque. Preto do bordo
+  superior ou inferior da lista, a lista desprázase soa mentres arrastras.
+  A fila que engades queda seleccionada e á vista, así que a seguinte que
+  engadas vai debaixo.
 - Fai clic dereito nunha fila para **Hora fixa** e **Quitar da grella de
   hoxe**. Fai clic (ou clic dereito) nunha cabeceira de bloque para engadir
   unha **Pista…**, unha **Pista de categoría…** ou un **Musicalizador
   (rotación)…** ao final dese bloque, ou para **Cambiar a hora…**, **Quitar
   bloque** e, nun bloque cambiado, **Volver ao modelo**.
-- Mentres arrastras sobre unha cabeceira de bloque, a liña de debaixo indica
-  que o soltas ao principio dese bloque; para poñer filas ao final do bloque
-  de enriba, sóltaas na metade inferior da súa última fila.
+- Sobre unha cabeceira de bloque, a metade superior pon as filas ao final
+  do bloque de enriba e a metade inferior ao principio dese bloque.
 - O que xa soou, o elemento en antena e os días pasados non se poden cambiar.
   Un cambio no bloque en antena ten efecto despois do elemento en antena.
 
@@ -107,33 +107,41 @@ menú, pon como seguinte o que di a hora.
 ## Modelos e días {#templates-and-days}
 
 A Grella reproduce cada día a partir dun **modelo**: un día de bloques. Unha
-instalación nova ten un, "Base", para todos os días. Os modelos fanse en
-Configuración → **Automatización**, en **Modelos e días** (non en Android); a
-columna Grella só cambia o día de hoxe, como se viu arriba.
+instalación nova ten un, "Base", para todos os días. Os modelos fanse na
+xanela **Automatización** (non en Android); a columna Grella só cambia o día
+de hoxe, como se viu arriba. Abre a xanela coa engrenaxe (**Axustes da
+automatización…**) da cabeceira da columna Grella, desde o menú de clic
+dereito desa cabeceira, facendo clic dereito no mosaico **Grella** da barra
+superior (tamén mentres a columna está oculta) ou co seu atallo de teclado
+(consulta [Teclado](keyboard.md)). Flota sobre a xanela principal como a
+biblioteca: móvea pola barra de título, cambia o seu tamaño desde os bordos,
+minimízaa, maximízaa ou péchaa; ábrese onde a deixaches.
 
-![Configuración, Automatización, Modelos e días: os modelos Base e Weekend con Editar…, Novo modelo, Duplicar, Eliminar e o nome; a semana tipo, Base de luns a venres e Weekend o sábado e o domingo; o mes con hoxe escollido, as datas con cambios en ámbar, o modelo da data e Editar día…](../../images/guide/automation-week.png)
+![A xanela Automatización, Modelos: a busca, os modelos Base e Weekend con Novo modelo, Duplicar, Eliminar e o nome, e os bloques de Base ao lado](../../images/guide/automation-templates.png)
 
-- **Modelos.** Escolle un e preme **Editar…** (ou fai dobre clic nel) para
-  abrilo; **Novo modelo**, **Duplicar** e **Eliminar** están ao lado, e o seu
-  nome debaixo.
-- **Semana tipo.** Que modelo usa cada día da semana.
-- **Días.** Escolle unha data no calendario (as datas con cambios están en
-  ámbar). Unha data pode usar outro modelo distinto do do seu día da semana
-  (un festivo en xoves pode usar o da fin de semana). **Editar día…** abre
-  esa data, para cambiar os seus bloques só para esa data; as datas pasadas
-  non se poden cambiar.
+- **Modelos.** A lista da esquerda, cunha caixa **Buscar** cando tes
+  moitos; **Novo modelo**, **Duplicar** e **Eliminar** debaixo, e o nome do
+  modelo escollido. Os bloques do modelo escollido están á dereita, onde os
+  cambias.
+- **Semana e días.** Á esquerda, que modelo usa cada día da semana (a
+  **semana tipo**) e o mes (as datas con cambios están en ámbar). Á dereita,
+  a data escollida: pode usar outro modelo distinto do do seu día da semana
+  (un festivo en xoves pode usar o da fin de semana), e os seus bloques, que
+  cambias só para esa data. O día de hoxe edítase na columna Grella; hoxe e
+  as datas pasadas móstranse aquí só para lectura.
 
-Un modelo ou unha data ábrese na súa propia xanela, que pecha Configuración.
-É a mesma lista que a columna Grella, e cámbiase igual: os botóns da súa parte
-inferior (Pista…, Pista de categoría…, Musicalizador (rotación)…, Bloque
-horario…, que engaden debaixo da fila que seleccionas), pistas arrastradas
-desde a biblioteca (ou ficheiros desde o teu xestor de ficheiros) a unha fila,
-filas arrastradas para movelas, o menú de clic dereito das filas e o menú das
-cabeceiras de bloque. Nunca soa, e pode quedar aberta xunto á biblioteca. A
-xanela de hoxe mostra o que soou e o que soa, como a Grella; a xanela dun día
-péchase á medianoite, cando ese día xa non pode cambiar.
+![A xanela Automatización, Semana e días: a semana tipo, o mes con hoxe escollido, e os bloques de hoxe só para lectura coa nota de que hoxe se edita na Grella](../../images/guide/automation-week.png)
 
-![Un modelo aberto na súa xanela: os bloques do modelo Base por hora de inicio, cada un co seu indicativo da emisora, as súas cuñas e o musicalizador despois, e Engadir na parte inferior](../../images/guide/automation-templates.png)
+**Editar o modelo…**, no menú dunha cabeceira de bloque da columna Grella,
+abre o modelo do que vén o bloque, para cambialo para os días que veñen.
+
+A lista dun modelo ou dunha data é a mesma lista que a columna Grella, e
+cámbiase igual: os botóns da súa parte inferior (Pista…, Pista de
+categoría…, Musicalizador (rotación)…, Bloque horario…, que engaden debaixo
+da fila que seleccionas), pistas arrastradas desde a biblioteca (ou
+ficheiros desde o teu xestor de ficheiros) á lista, filas arrastradas para
+movelas, o menú de clic dereito das filas e o menú das cabeceiras de bloque.
+Nunca soa, e a xanela pode quedar aberta xunto á biblioteca.
 
 Unha **pista de categoría** nun modelo reproduce unha pista desa categoría,
 unha distinta cada vez. O elemento **Musicalizador** escolle a rotación que o
@@ -160,8 +168,8 @@ onda, os botóns de transporte, o fader e a lista de pistas. A diferenza está
 na lista:
 
 - **énchese soa** a partir dunha **rotación** (máis abaixo), sempre cunha
-  media hora de adianto (a *marxe por diante*, en Configuración →
-  Automatización);
+  media hora de adianto (a *marxe por diante*, nas Regras da xanela
+  Musicalizador);
 - **recórtase soa**: conserva as últimas 50 pistas que reproduciu e quita as
   máis antigas, de modo que pode funcionar durante semanas;
 - antes dun bloque da grella pode **cambiar cancións que escolleu ela mesma**
@@ -174,17 +182,20 @@ na lista:
 
 As súas saídas axústanse en Configuración → Saídas de audio, na fila
 **Musicalizador**, como para calquera reprodutor. Non ten número, nin atallos
-de teclado nin asignacións MIDI, e o control remoto non a ve.
+de teclado nin asignacións MIDI. O [control remoto](remote-control.md) chega
+a ela, e á Grella, polo seu nome (`/fauste/music/…`, `/fauste/log/…`, e os
+reprodutores da API co seu rol).
 
 Preme **Reproducir** para poñela en marcha e **Stop ao final** para deixar que
 remate a canción que está en antena e se deteña. Como todos os reprodutores,
-nunca se pon en marcha por si soa, nin sequera despois dun reinicio. Mentres
-soa para a Grella entre bloques, detela ou poñela en pausa tamén detén a
-automatización, e o seu Stop ao final detén a automatización cando remata a
-canción; se antes chega a hora dun bloque, o bloque soa e a marca quítase.
-Despois de poñer en pausa a Grella durante a música, Reproducir na columna
-Musicalizador reproduce a canción pola súa conta: o Reproducir da Grella xa
-non a retoma, e o seu Stop xa non a detén.
+nunca se pon en marcha por si soa, nin sequera despois dun reinicio: unha
+canción que tiña en antena volve en pausa, e Reproducir na Grella séguea
+desde aí. Mentres soa para a Grella entre bloques, detela ou poñela en pausa
+tamén detén a automatización, e o seu Stop ao final detén a automatización
+cando remata a canción; se antes chega a hora dun bloque, o bloque soa e a
+marca quítase. Despois de poñer en pausa a Grella durante a música,
+Reproducir na columna Musicalizador reproduce a canción pola súa conta: o
+Reproducir da Grella xa non a retoma, e o seu Stop xa non a detén.
 
 Enriba da súa lista, onde un reprodutor ten as lapelas das listas, a columna
 Musicalizador mostra a **rotación** que reproduce. Escolle outra aló: as
@@ -218,9 +229,33 @@ rotación predeterminada (calquera música, se o paso é da propia rotación
 predeterminada), de modo que os demais pasos manteñen o seu lugar: un
 indicativo da emisora segue chegando entre cancións.
 
-As rotacións créanse en Configuración → Automatización:
+As rotacións créanse na xanela **Musicalizador**: ábrea coa engrenaxe
+(**Axustes do musicalizador…**) da cabeceira da columna Musicalizador, desde
+o menú de clic dereito desa cabeceira, facendo clic dereito no mosaico
+**Musicalizador** da barra superior ou co seu atallo de teclado. A súa
+lapela **Rotacións** lístaas á esquerda, cunha caixa **Buscar**, a
+predeterminada marcada cunha estrela e a que soa agora cun altofalante;
+**Nova rotación**, **Duplicar**, **Facer predeterminada** e **Borrar
+rotación** están debaixo. O nome e os pasos da rotación escollida están á
+dereita. A súa lapela **Regras** contén as regras de abaixo, con **Restaurar
+os valores predeterminados** (restablece as regras; as rotacións quedan).
 
-![Configuración, Automatización: as rotacións Music (a predeterminada) e Hits, a Music seleccionada co seu único paso sobre toda a música, as súas cantidades Como mínimo e Como máximo, e o comezo de Modelos e días](../../images/guide/music-fill-rotations.png)
+- **A rotación escollida:** o seu **Nome**, e despois unha fila por cada
+  **paso**: de onde saen as súas pistas (unha categoría coas súas
+  subcategorías, ou *Todo* dun tipo), cantas reproduce cada vez (**Como
+  mínimo** 0–99, **Como máximo** 1–99; un mínimo de 0 permite que o paso se
+  salte algunhas quendas; os desprazadores chegan a 10, e unha cantidade
+  maior escríbese na caixa do lado), **Subir**, **Baixar** e **Quitar**.
+  **Engadir paso** engade un ao final. Un paso cuxa categoría se borrou
+  dio. **Nova rotación** engade unha que reproduce toda a música; a última
+  rotación non se pode borrar.
+- **Regras:** canto tempo debe pasar antes de que a mesma pista poida volver
+  soar (3 horas, ou cando soase a metade das outras pistas do seu paso, o
+  que ocorra primeiro; 0 desactiva calquera das dúas), o mesmo artista (30
+  minutos), a **marxe por diante** (30 minutos de música en cola) e as
+  **pistas soadas que se conservan** na súa lista (50).
+
+![A xanela Musicalizador, Rotacións: as rotacións Música (a predeterminada) e Hits, e a Música seleccionada co seu único paso sobre toda a música, as súas cantidades Como mínimo e Como máximo](../../images/guide/music-fill-rotations.png)
 
 ## Como escolle {#how-it-chooses}
 
@@ -235,9 +270,8 @@ converta nun ciclo fixo. Tamén mantén separado:
 Conta todo o que saíu en antena, do musicalizador, dun reprodutor ou da
 cartucheira; a preescoita non. Cando unha categoría pequena non pode manter as
 regras, o musicalizador cede en lugar de quedar en silencio: primeiro no
-artista, despois na pista. Configuración → Automatización ten todos os valores,
-e é onde fas, renomeas e cambias rotacións (consulta
-[Configuración](settings.md#automation)).
+artista, despois na pista. A lapela **Regras** da xanela Musicalizador ten
+todos os valores.
 
 Antes dun bloque da grella, o musicalizador tamén escolle as súas últimas
 cancións pola súa duración, para que a música remate limpa: a canción que se

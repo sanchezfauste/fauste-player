@@ -6,12 +6,14 @@ automatycznie.
 
 Okno ma jeden rozmiar (900 × 640, mniejszy na małym ekranie) niezależnie od
 sekcji, a sekcja przewija się wewnątrz niego. Każda sekcja ustawia etykiety
-w jednej kolumnie.
+w jednej kolumnie. Otwiera się na środku ekranu; przeciągnij jego nagłówek,
+aby je przesunąć (zostaje na ekranie i zachowuje swoje miejsce do
+zamknięcia aplikacji).
 
-Sekcje Odtwarzacze, Mierniki, Analiza, Głośność, Automatyzacja i Skróty klawiszowe mają w nagłówku
+Sekcje Odtwarzacze, Mierniki, Analiza, Głośność i Skróty klawiszowe mają w nagłówku
 przycisk **Przywróć domyślne**. Prosi o potwierdzenie, a potem resetuje
-tylko tę sekcję (Odtwarzacze zachowują liczbę odtwarzaczy i język; Skróty
-nie mają innego przycisku resetowania). Wyjścia audio, Playlisty, Cartwall,
+tylko tę sekcję (Odtwarzacze zachowują liczbę odtwarzaczy; Skróty nie mają
+innego przycisku resetowania). Ogólne, Wyjścia audio, Playlisty, Cartwall,
 Biblioteka, MIDI i Zdalne go nie mają.
 
 ## Oczekujące ustawienia {#settings-pending}
@@ -60,6 +62,33 @@ czeka.
 
 Limity i strojenie silnika edytuje się w pliku konfiguracyjnym przy
 zamkniętej aplikacji (zob. [Dane i kopie zapasowe](data-and-backups.md)).
+
+## Ogólne {#general}
+
+![Ustawienia, Ogólne: język interfejsu i zewnętrzny edytor](../../images/guide/settings-general.png)
+
+To, co nie należy do żadnej konkretnej części aplikacji.
+
+**Język:** lista rozwijana: **Systemowy** (podążaj za systemem operacyjnym),
+potem każdy język, w którym dostępny jest interfejs, pod własną nazwą
+(najpierw angielski, potem alfabetycznie: na przykład Español). Interfejs
+przełącza się od razu. Język systemowy bez własnego tłumaczenia używa
+najbliższego (kanadyjski francuski używa francuskiego, brazylijski
+portugalski używa portugalskiego), a w pozostałych przypadkach angielskiego.
+Język w pliku ustawień, którego interfejs nie ma, jest pokazywany jako
+**Systemowy** i podąża za systemem operacyjnym.
+
+Interfejs w każdym języku, także angielskim i hiszpańskim, został wykonany za
+pomocą AI i może zawierać błędy. **O programie** zawiera ogólne zastrzeżenie
+obejmujące je wszystkie. Poprawki są mile widziane jako zgłoszenia (issues)
+lub pull requesty.
+
+**Zewnętrzny edytor** to edytor audio, który *Otwórz w zewnętrznym edytorze*
+uruchamia z plikiem utworu: ścieżka programu (lub *Brak*), **Wybierz…**, aby
+go wskazać, i **Wyczyść**, aby go usunąć. W macOS można wybrać pakiet
+aplikacji (`.app`). Jeśli programu nie da się uruchomić, komunikat o tym
+mówi. Wiersz nie jest pokazywany w Androidzie ani w wersjach Flatpak i snap.
+Zob. [Gdy plik się zmienia](library.md#when-a-file-changes).
 
 ## Wyjścia audio {#audio-outputs}
 
@@ -111,11 +140,10 @@ osie czasu, a urządzenie jest otwierane ponownie, gdy wróci (zob.
 
 ## Odtwarzacze {#players}
 
-![Ustawienia, Odtwarzacze: liczba odtwarzaczy, tryb domyślny, czas przenikania, czas Stop z wyciszeniem, automatyczny miks, cue-in i cue-out, ostrzeżenie o końcu utworu i język](../../images/guide/settings-players.png)
+![Ustawienia, Odtwarzacze: liczba odtwarzaczy, tryb domyślny, czas przenikania, czas Stop z wyciszeniem, automatyczny miks, cue-in i cue-out oraz ostrzeżenie o końcu utworu](../../images/guide/settings-players.png)
 
 | Ustawienie | Domyślnie | Znaczenie |
 |---|---|---|
-| Język | Systemowy | Język interfejsu |
 | Liczba odtwarzaczy | 4 | Kolumny na ekranie głównym (nie można usunąć odtwarzacza na antenie). Liczba obowiązuje po puszczeniu suwaka; liczba wpisana w pole obowiązuje po naciśnięciu Enter lub opuszczeniu pola, a Escape ją anuluje |
 | Tryb domyślny | CONT | Tryb, w którym startują odtwarzacze |
 | Czas przenikania | 1000 ms | Jak długo utwór na antenie wycisza się, gdy naciśniesz Play (następny), kiedy gra, oraz przy Poprzednim utworze. Nie dotyczy odtwarzacza, którego wyjście Main jest bit-perfect |
@@ -246,20 +274,6 @@ bieżące ustawienie (każda zapisana konfiguracja już przechowuje tę wartoś�
   Czasu nie można wyłączyć), strzałki w górę i w dół dla pokazanych oraz
   **Domyślne kolumny**. Zob. [Playlisty](playlists.md).
 
-**Język:** lista rozwijana: **Systemowy** (podążaj za systemem operacyjnym),
-potem każdy język, w którym dostępny jest interfejs, pod własną nazwą
-(najpierw angielski, potem alfabetycznie: na przykład Español). Interfejs
-przełącza się od razu. Język systemowy bez własnego tłumaczenia używa
-najbliższego (kanadyjski francuski używa francuskiego, brazylijski
-portugalski używa portugalskiego), a w pozostałych przypadkach angielskiego.
-Język w pliku ustawień, którego interfejs nie ma, jest pokazywany jako
-**Systemowy** i podąża za systemem operacyjnym.
-
-Interfejs w każdym języku, także angielskim i hiszpańskim, został wykonany za
-pomocą AI i może zawierać błędy. **O programie** zawiera ogólne zastrzeżenie
-obejmujące je wszystkie. Poprawki są mile widziane jako zgłoszenia (issues)
-lub pull requesty.
-
 ## Cartwall {#cartwall}
 
 ![Ustawienia, Cartwall: strony, siatka i edytor wybranego carta](../../images/guide/settings-cartwall.png)
@@ -275,43 +289,9 @@ jej brakujące utwory, bez otwierania okna biblioteki. Zob.
 [Biblioteka](library.md#categories) i
 [Obserwowane foldery](library.md#watched-folders).
 
-**Zewnętrzny edytor** to edytor audio, który *Otwórz w zewnętrznym edytorze*
-uruchamia z plikiem utworu: ścieżka programu (lub *Brak*), **Wybierz…**, aby
-go wskazać, i **Wyczyść**, aby go usunąć. W macOS można wybrać pakiet
-aplikacji (`.app`). Jeśli programu nie da się uruchomić, komunikat o tym
-mówi. Wiersz nie jest pokazywany w Androidzie ani w wersjach Flatpak i snap.
-Zob. [Gdy plik się zmienia](library.md#when-a-file-changes).
-
-## Automatyzacja {#automation}
-
-Rotacje [wypełniacza muzycznego](automation.md), szablony i dni Ramówki oraz
-reguły wypełniacza muzycznego (nie w Androidzie).
-
-![Ustawienia, Automatyzacja: rotacje Music (domyślna) i Hits, zaznaczona Music z jednym krokiem obejmującym całą muzykę oraz początek sekcji Szablony i dni](../../images/guide/music-fill-rotations.png)
-
-- **Rotacje:** lista z zaznaczoną domyślną. **Nowa rotacja** dodaje rotację
-  grającą całą muzykę, **Ustaw jako domyślną** czyni zaznaczoną rotację
-  domyślną, **Usuń rotację** ją usuwa (ostatniej nie można usunąć).
-- **Zaznaczona rotacja:** jej **Nazwa**, a potem po jednym wierszu na **krok**:
-  skąd pochodzą jego utwory (kategoria z jej podkategoriami albo *Wszystkie*
-  danego rodzaju), ile gra za każdym razem (**Co najmniej** 0–99, **Co
-  najwyżej** 1–99; co najmniej 0 pozwala krokowi pominąć niektóre kolejki),
-  **W górę**, **W dół** i **Usuń**. **Dodaj krok** dodaje jeden na końcu.
-  Krok, którego kategorię usunięto, mówi o tym; w jego kolejce wypełniacz
-  muzyczny gra zamiast niego utwór z domyślnej rotacji (dowolną muzykę, jeśli
-  krok należy do samej domyślnej rotacji).
-- **Szablony i dni:** szablony, z **Edytuj…** (otwiera szablon jako listę i
-  zamyka Ustawienia), **Nowy szablon**, **Duplikuj**, **Usuń** i nazwą;
-  **tydzień wzorcowy**, szablon na każdy dzień tygodnia; oraz miesiąc dat
-  (bursztynowe: zmienione), z szablonem wybranej daty i **Edytuj dzień…**.
-  Zobacz [Szablony i dni](automation.md#templates-and-days).
-- **Wypełniacz muzyczny:** po jakim czasie ten sam utwór może zagrać
-  ponownie (3 godziny albo gdy zagra połowa pozostałych utworów jego kroku,
-  zależnie od tego, co nastąpi pierwsze; 0 wyłącza każde z tych kryteriów),
-  ten sam wykonawca (30 minut), **wyprzedzenie** (30 minut muzyki w kolejce)
-  i **zachowane odtworzone utwory** na jego liście (50).
-
-**Przywróć domyślne** resetuje reguły; rotacje zostają.
+Rotacje i reguły wypełniacza muzycznego oraz szablony i dni Ramówki są w ich
+własnych oknach, otwieranych z ich kolumn: zob.
+[Automatyzacja](automation.md).
 
 ## Skróty klawiszowe {#keyboard-shortcuts}
 

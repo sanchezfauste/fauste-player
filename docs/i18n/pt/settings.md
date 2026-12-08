@@ -5,13 +5,15 @@ A maioria das alterações aplica-se de imediato e é guardada automaticamente.
 
 A janela tem um único tamanho (900 × 640, mais pequena num ecrã pequeno),
 seja qual for a secção, e a secção desloca-se dentro dela. Cada secção alinha
-as suas etiquetas numa só coluna.
+as suas etiquetas numa só coluna. Abre-se no centro do ecrã; arraste o seu
+cabeçalho para a mover (fica dentro do ecrã e mantém o seu lugar até a
+aplicação fechar).
 
-As secções Leitores, Medidores, Análise, Loudness, Automatização e Atalhos de teclado têm um botão
+As secções Leitores, Medidores, Análise, Loudness e Atalhos de teclado têm um botão
 **Repor predefinições** no cabeçalho. Pede confirmação e depois repõe apenas
-essa secção (os Leitores mantêm o número de leitores e o idioma; os Atalhos
-não têm outro botão de reposição). As Saídas de áudio, Listas, Cartucheira,
-Biblioteca, MIDI e Remoto não têm nenhum.
+essa secção (os Leitores mantêm o número de leitores; os Atalhos não têm
+outro botão de reposição). As secções Geral, Saídas de áudio, Listas,
+Cartucheira, Biblioteca, MIDI e Remoto não têm nenhum.
 
 ## Definições pendentes {#settings-pending}
 
@@ -60,6 +62,33 @@ uma breve pausa, e nada que estivesse em pausa ou parado começa.
 Os limites e a afinação do motor são editados no ficheiro de configuração
 com a aplicação fechada (ver
 [Dados e cópias de segurança](data-and-backups.md)).
+
+## Geral {#general}
+
+![Definições, Geral: o idioma da interface e o editor externo](../../images/guide/settings-general.png)
+
+O que não pertence a nenhuma parte concreta da aplicação.
+
+**Idioma:** uma lista pendente: **Sistema** (seguir o sistema operativo),
+depois todos os idiomas em que a interface está disponível, cada um com o seu
+próprio nome (o inglês primeiro, depois por ordem alfabética: por exemplo,
+Español). A interface muda de imediato. Um idioma do sistema sem tradução
+própria usa o mais próximo (o francês do Canadá usa o francês, o português
+do Brasil usa o português) e, caso contrário, o inglês. Um idioma no
+ficheiro de definições que a interface não tem aparece como **Sistema** e
+segue o sistema operativo.
+
+A interface em todos os idiomas, o inglês e o espanhol incluídos, foi
+produzida com IA e pode conter erros. A janela **Acerca do Fauste Player**
+traz um aviso geral que os abrange a todos. As correções são bem-vindas como
+issues ou pull requests.
+
+**Editor externo** é o editor de áudio que *Abrir no editor externo* inicia
+com o ficheiro de uma faixa: o caminho do programa (ou *Nenhum*), **Escolher…**
+para o escolher e **Limpar** para o remover. No macOS pode escolher-se um
+pacote de aplicação (`.app`). Se o programa não puder ser iniciado, um aviso
+di-lo. A linha não é mostrada no Android, nem nas versões Flatpak e snap. Ver
+[Quando um ficheiro muda](library.md#when-a-file-changes).
 
 ## Saídas de áudio {#audio-outputs}
 
@@ -111,11 +140,10 @@ suas linhas temporais, e o dispositivo é aberto de novo quando regressar (ver
 
 ## Leitores {#players}
 
-![Definições, Leitores: número de leitores, modo predefinido, duração do fade entre faixas, duração do Stop com fade, mistura automática, cue-in e cue-out, aviso de fim de faixa e idioma](../../images/guide/settings-players.png)
+![Definições, Leitores: número de leitores, modo predefinido, duração do fade entre faixas, duração do Stop com fade, mistura automática, cue-in e cue-out, e aviso de fim de faixa](../../images/guide/settings-players.png)
 
 | Definição | Predefinição | Significado |
 |---|---|---|
-| Idioma | Sistema | Idioma da interface |
 | Número de leitores | 4 | Colunas no ecrã principal (um leitor no ar não pode ser removido). O número aplica-se quando larga o controlo deslizante; um número escrito na caixa aplica-se ao premir Enter ou ao sair da caixa, e Escape cancela-o |
 | Modo predefinido | CONT | O modo em que os leitores arrancam |
 | Duração do fade entre faixas | 1000 ms | Quanto tempo a faixa no ar demora a fazer fade out quando prime Play (seguinte) enquanto toca, e no Anterior. Não se aplica a um leitor cuja saída Main é bit-perfect |
@@ -249,20 +277,6 @@ atual (toda a configuração guardada já armazena o valor).
   não podem ser desativados), setas para cima e para baixo para as mostradas
   e **Colunas predefinidas**. Ver [Listas](playlists.md).
 
-**Idioma:** uma lista pendente: **Sistema** (seguir o sistema operativo),
-depois todos os idiomas em que a interface está disponível, cada um com o seu
-próprio nome (o inglês primeiro, depois por ordem alfabética: por exemplo,
-Español). A interface muda de imediato. Um idioma do sistema sem tradução
-própria usa o mais próximo (o francês do Canadá usa o francês, o português
-do Brasil usa o português) e, caso contrário, o inglês. Um idioma no
-ficheiro de definições que a interface não tem aparece como **Sistema** e
-segue o sistema operativo.
-
-A interface em todos os idiomas, o inglês e o espanhol incluídos, foi
-produzida com IA e pode conter erros. A janela **Acerca do Fauste Player**
-traz um aviso geral que os abrange a todos. As correções são bem-vindas como
-issues ou pull requests.
-
 ## Cartucheira {#cartwall}
 
 ![Definições, Cartucheira: as páginas, a grelha e o editor do cartucho selecionado](../../images/guide/settings-cartwall.png)
@@ -278,44 +292,9 @@ remover as suas faixas em falta, sem abrir a janela da biblioteca. Ver
 [Biblioteca](library.md#categories) e
 [Pastas vigiadas](library.md#watched-folders).
 
-**Editor externo** é o editor de áudio que *Abrir no editor externo* inicia
-com o ficheiro de uma faixa: o caminho do programa (ou *Nenhum*), **Escolher…**
-para o escolher e **Limpar** para o remover. No macOS pode escolher-se um
-pacote de aplicação (`.app`). Se o programa não puder ser iniciado, um aviso
-di-lo. A linha não é mostrada no Android, nem nas versões Flatpak e snap. Ver
-[Quando um ficheiro muda](library.md#when-a-file-changes).
-
-## Automatização {#automation}
-
-As rotações do [musicalizador](automation.md), os modelos e dias da Grelha, e
-as regras do musicalizador (não no Android).
-
-![Definições, Automatização: as rotações Music (a predefinida) e Hits, a Music selecionada com o seu único passo sobre toda a música, e o início de Modelos e dias](../../images/guide/music-fill-rotations.png)
-
-- **Rotações:** a lista, com a predefinida marcada. **Nova rotação**
-  adiciona uma que reproduz toda a música, **Tornar predefinida** torna a
-  selecionada a predefinida, **Eliminar rotação** remove-a (a última não pode
-  ser eliminada).
-- **A rotação selecionada:** o seu **Nome**, depois uma linha por **passo**:
-  de onde vêm as suas faixas (uma categoria com as suas subcategorias, ou
-  *Tudo* de um tipo), quantas reproduz de cada vez (**No mínimo** 0–99,
-  **No máximo** 1–99; um mínimo de 0 deixa o passo ficar de fora em algumas
-  voltas), **Subir**, **Descer** e **Remover**. **Adicionar passo**
-  adiciona um no fim. Um passo cuja categoria foi eliminada di-lo; na sua vez,
-  o musicalizador toca em seu lugar uma canção da rotação predefinida
-  (qualquer música, se o passo for da própria rotação predefinida).
-- **Modelos e dias:** os modelos, com **Editar…** (abre o modelo como uma
-  lista e fecha as Definições), **Novo modelo**, **Duplicar**, **Eliminar** e
-  o nome; a **semana tipo**, um modelo por dia da semana; e um mês de datas (a
-  âmbar: alteradas), com o modelo da data escolhida e **Editar dia…**. Ver
-  [Modelos e dias](automation.md#templates-and-days).
-- **Musicalizador:** quanto tempo antes de a mesma faixa poder tocar de novo
-  (3 horas, ou quando metade das outras faixas do seu passo tiverem sido
-  emitidas, o que ocorrer primeiro; 0 desliga qualquer das duas), o mesmo
-  artista (30 minutos), a **margem à frente** (30 minutos de música em fila)
-  e as **faixas tocadas que se mantêm** na sua lista (50).
-
-**Repor predefinições** repõe as regras; as rotações ficam.
+As rotações e as regras do musicalizador e os modelos e dias da Grelha estão
+nas suas próprias janelas, que se abrem a partir das suas colunas: ver
+[Automatização](automation.md).
 
 ## Atalhos de teclado {#keyboard-shortcuts}
 

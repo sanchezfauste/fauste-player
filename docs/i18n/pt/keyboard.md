@@ -38,6 +38,10 @@ atalhos) e cartucho:
 - disparar um cartucho da página visível;
 - parar todos os cartuchos (o **Parar tudo** da cartucheira);
 - mostrar ou ocultar a cartucheira;
-- página de cartuchos seguinte ou anterior.
+- página de cartuchos seguinte ou anterior;
+- abrir ou fechar a **Janela do musicalizador** e a **Janela da
+  automatização** (sem tecla predefinida; não no Android): uma pressão fecha
+  a janela quando está aberta e à frente, e caso contrário abre-a à
+  frente.
 
 `Delete`, `Backspace` e `Esc` não podem ser alterados. `Up`, `Down` e `Enter` na lista só funcionam quando nenhum atalho os usa e nenhum botão nem controlo deslizante tem o foco do teclado.

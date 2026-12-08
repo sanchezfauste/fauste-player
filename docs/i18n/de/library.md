@@ -52,10 +52,14 @@ Unterkategorien. Ein Track gehört höchstens zu einer Kategorie.
 - **Neue Kategorie** (＋ über dem Baum) fragt nach einem Namen, einer Farbe und
   einer *Art*. Eine neue Kategorie übernimmt Farbe und Art der Kategorie, in der
   sie angelegt wird; die Art ist das, was ein Track annimmt, wenn er der
-  Kategorie beitritt, und eine spätere Änderung lässt die Tracks, die schon
-  darin sind, unverändert. Ein Name darf nicht leer sein und nicht den Namen
-  einer gleichrangigen Kategorie wiederholen; Kategorien lassen sich nur bis zu
-  einer Grenze verschachteln.
+  Kategorie beitritt. Änderst du die Art einer Kategorie und haben einige
+  ihrer Tracks eine andere Art, folgt eine Frage: **Auch die Titel ändern**
+  gibt ihnen die neue Art, **Nur die Kategorie** lässt sie, wie sie sind
+  (nur Tracks, die später beitreten, nehmen sie an), und **Abbrechen** ändert
+  nichts. Tracks in ihren Unterkategorien behalten ihre Art in beiden Fällen.
+  Ein Name darf nicht leer sein und nicht den Namen einer gleichrangigen
+  Kategorie wiederholen; Kategorien lassen sich nur bis zu einer Grenze
+  verschachteln.
 - **Rechtsklick** auf eine Kategorie (oder langes Drücken auf einem
   Touchscreen) bietet **Neue Unterkategorie…**, **Umbenennen…**, **Farbe**,
   **Art** und **Löschen…**. Auf dem Desktop hat das Menü außerdem **Ordner
@@ -225,7 +229,7 @@ oder zu korrigieren. Fauste Player hilft bei beiden Hälften.
 
 **In externem Editor öffnen** (das Zeilenmenü der Bibliothek und der
 Playlist-Zeilen) startet das Programm, das du unter [Einstellungen →
-Bibliothek](settings.md#library) gewählt hast, mit der Datei des Tracks. Es
+Allgemein](settings.md#general) gewählt hast, mit der Datei des Tracks. Es
 wirkt auf einen Track. Der Eintrag ist abgeblendet, mit dem Grund als Tooltip,
 wenn kein Editor festgelegt ist, wenn die Datei fehlt oder nicht gelesen
 werden kann oder wenn der Track *klingt*: der aktuelle Track eines Players

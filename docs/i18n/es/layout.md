@@ -109,6 +109,13 @@ derecho sobre el fondo de la cabecera (no sobre uno de sus botones):
   maximizar, y plegar una cartuchera maximizada termina la maximización.
 - **Ocultar** oculta el panel, igual que su mosaico en la barra superior.
 
+Las cabeceras de **Parrilla** y **Musicalizador** tienen un tercer botón, un
+engranaje (**Ajustes de automatización…** y **Ajustes del
+musicalizador…**), a la izquierda de los otros dos: abre la [ventana
+Automatización o Musicalizador](automation.md#templates-and-days). La misma
+entrada encabeza el menú de su cabecera, y el menú de un clic derecho en su
+mosaico de la barra superior, que funciona mientras la columna está oculta.
+
 ## El menú de distribución {#the-layout-menu}
 
 El botón de distribución, a la derecha de los mosaicos, abre un menú con:

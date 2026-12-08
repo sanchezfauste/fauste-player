@@ -1,6 +1,6 @@
 # Fauste Player — Guia de l'usuari
 
-<div class="ai-notice" role="note">Aquesta guia s'ha traduït amb IA a partir de la guia en anglès (v0.14.0-255-g7b5ae8b7, commit 7b5ae8b) i pot contenir errors. En cas de qualsevol diferència, preval la versió en anglès. <a href="../index.html" hreflang="en">Llegeix l'original en anglès</a></div>
+<div class="ai-notice" role="note">Aquesta guia s'ha traduït amb IA a partir de la guia en anglès (v0.15.0-97-g8b55a070, commit 8b55a07) i pot contenir errors. En cas de qualsevol diferència, preval la versió en anglès. <a href="../index.html" hreflang="en">Llegeix l'original en anglès</a></div>
 
 Fauste Player és una aplicació d'emissió (playout) per a estudis de ràdio.
 Executa diversos **reproductors** independents, un al costat de l'altre. Cada

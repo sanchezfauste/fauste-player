@@ -89,6 +89,25 @@ Een client kan:
   markers instellen of terugzetten; een nummer uitsluiten van
   [loudness-normalisatie](loudness.md) of bijstellen met een trim.
 
+- de [automatisering](automation.md) bedienen: de kolommen **Programmering**
+  en **Muziekvuller** zijn spelers zoals de andere (`role` `log` en
+  `music_fill`, zonder nummer). Afspelen op de Programmering start de
+  automatisering; Pauze, Stop, Uitfaden of Stop na erop stoppen haar, zoals
+  op het scherm. `GET /api/v1/automation` zegt of ze loopt, wat er volgt en
+  wanneer het volgende blok begint; `GET /api/v1/automation/log` toont de
+  regels van de Programmering met hun tijden en toestanden;
+  `PUT /api/v1/automation/next` kiest het volgende item van de
+  Programmering en `DELETE` geeft het terug aan de klok;
+  `PUT /api/v1/automation/rotation` wijzigt de rotatie die de muziekvuller
+  speelt; en `GET /api/v1/automation/as-run` geeft wat er vandaag en
+  gisteren is uitgezonden en wat is gemist;
+- de Programmering van vandaag of een latere datum bewerken, zoals op het
+  scherm: nummers, categorieën of een muziekvuller toevoegen, items
+  verwijderen of verplaatsen, een vaste starttijd instellen, een blok
+  verplaatsen, toevoegen, verwijderen of herstellen
+  (`POST /api/v1/automation/log/<date>/edits`). Zoals op het scherm kunnen
+  de regel on air en de regels ervoor niet veranderen.
+
 Verwijderen wat on air is, wordt geweigerd, net als op het scherm. Bestanden
 die nog niet geladen zijn, kunnen niet op afstand worden toegevoegd: ze staan
 op deze computer, dus voeg ze eerst hier toe.
@@ -127,6 +146,11 @@ Probeer het vanuit een terminal:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Niets op afstand kan na een start vanzelf iets on air zetten: de
+automatisering wacht tot iemand op Afspelen drukt, op het scherm of via de
+API.
 
 ## Live-updates {#live-updates}
 
@@ -134,7 +158,10 @@ Een client kan wijzigingen volgen terwijl ze gebeuren, in plaats van steeds
 opnieuw te vragen. `GET /api/v1/events` is een stroom van gebeurtenissen:
 eerst de hele toestand, daarna elke wijziging aan een speler, playlist,
 nummer of de cartwall, en een paar keer per seconde de tijden van wat er
-speelt.
+speelt. Automatisering voegt er drie toe: `automation` (haar toestand is
+veranderd), `log` (de regels van de Programmering zijn veranderd, ook door
+de klok alleen: lees de Programmering opnieuw) en `as_run` (nog een item is
+uitgezonden of gemist).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -152,10 +179,13 @@ of subnetten in `remote.osc.allowed_sources` (bijvoorbeeld
 `"192.168.1.0/24"`). OSC heeft geen wachtwoord, dus houd het op een vertrouwd
 studionetwerk.
 
-Spelers zijn genummerd 1, 2, 3… zoals ze op het scherm staan. De kolom
-**Muziekvuller** (de muziekvuller, zie [Automatisering](automation.md)) heeft geen
-nummer en maakt geen deel uit van de bediening op afstand. Carts zijn
-genummerd binnen de getoonde pagina.
+Spelers zijn genummerd 1, 2, 3… zoals ze op het scherm staan. De kolommen
+**Programmering** en **Muziekvuller** (zie [Automatisering](automation.md))
+hebben geen nummer: ze zijn `/fauste/log/…` en `/fauste/music/…`, met
+dezelfde acties (`/fauste/log/play` start de automatisering) en
+`stop-after-current` (1 aan, 0 uit). Abonnees krijgen ook
+`/fauste/log/running` en de starttijden van het volgende item en het
+volgende blok. Carts zijn genummerd binnen de getoonde pagina.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

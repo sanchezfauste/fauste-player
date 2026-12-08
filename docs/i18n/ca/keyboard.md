@@ -37,6 +37,9 @@ a cada reproductor (P1 … Pn; la columna **Musicalitzador** no té dreceres) i 
 - disparar un cartutx de la pàgina mostrada;
 - aturar tots els cartutxos (**Aturar-ho tot** de la cartutxera);
 - mostrar o amagar la cartutxera;
-- pàgina de cartutxos següent o anterior.
+- pàgina de cartutxos següent o anterior;
+- obrir o tancar la **Finestra del musicalitzador** i la **Finestra
+  d'automatització** (sense tecla per defecte; no a Android): una pulsació
+  tanca la finestra quan és oberta i al davant, i si no, l'obre al davant.
 
 `Delete`, `Backspace` i `Esc` no es poden canviar. `Up`, `Down` i `Enter` a la llista només funcionen quan cap drecera no els utilitza i cap botó ni control lliscant té el focus del teclat.

@@ -116,6 +116,14 @@ botoi batean) egindako eskuineko klikaren menuan daude:
   tolesteak amaitzen du.
 - **Ezkutatu**k panela ezkutatzen du, goiko barrako lauzak bezala.
 
+**Programazioa** eta **Musika-betegarria** goiburuek hirugarren botoi bat
+dute, engranaje bat (**Automatizazioaren ezarpenak…** eta
+**Musika-betegarriaren ezarpenak…**), beste bien ezkerrean: [Automatizazioa
+edo Musika-betegarria leihoa](automation.md#templates-and-days) irekitzen du.
+Sarrera bera dago haien goiburuaren menuaren buruan, eta goiko barrako haien
+lauzan eskuineko klik eginez irekitzen den menuan, zutabea ezkutatuta
+dagoenean ere funtzionatzen duena.
+
 ## Diseinu-menua {#the-layout-menu}
 
 Diseinu-botoiak, lauzen eskuinean, menu bat irekitzen du hauekin:

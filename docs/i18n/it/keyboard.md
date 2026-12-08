@@ -39,6 +39,10 @@ scorciatoie) e cart:
 - lanciare un cart della pagina mostrata;
 - fermare tutti i cart (il **Ferma tutto** della cartwall);
 - mostrare o nascondere la cartwall;
-- pagina di cart successiva o precedente.
+- pagina di cart successiva o precedente;
+- aprire o chiudere la **Finestra del riempitivo musicale** e la **Finestra
+  dell'automazione** (nessun tasto predefinito; non su Android): una
+  pressione chiude la finestra quando è aperta e in primo piano, e
+  altrimenti la apre in primo piano.
 
 `Delete`, `Backspace` e `Esc` non si possono cambiare. `Up`, `Down` e `Enter` sulla playlist funzionano solo quando nessuna scorciatoia li usa e nessun pulsante o cursore ha il focus della tastiera.

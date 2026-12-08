@@ -88,6 +88,25 @@ Un client può:
   reimpostare i marker; escludere un brano dalla
   [normalizzazione del loudness](loudness.md) o regolarne il trim.
 
+- gestire l'[automazione](automation.md): le colonne **Palinsesto** e
+  **Riempitivo musicale** sono lettori come gli altri (`role` `log` e
+  `music_fill`, senza numero). Riproduci sul Palinsesto avvia
+  l'automazione; Pausa, Stop, Stop in dissolvenza o Stop alla fine su di
+  esso la fermano, come sullo schermo. `GET /api/v1/automation` dice se è
+  in funzione, cosa viene dopo e quando inizia il blocco successivo;
+  `GET /api/v1/automation/log` elenca le righe del Palinsesto con i loro
+  orari e stati; `PUT /api/v1/automation/next` sceglie l'elemento
+  successivo del Palinsesto e `DELETE` lo restituisce all'orologio;
+  `PUT /api/v1/automation/rotation` cambia la rotazione che riproduce il
+  riempitivo musicale; e `GET /api/v1/automation/as-run` dà ciò che è
+  andato in onda e ciò che è stato perso oggi e ieri;
+- modificare il Palinsesto di oggi o di una data successiva, come sullo
+  schermo: aggiungere brani, categorie o un riempitivo musicale, rimuovere o
+  spostare elementi, segnare un orario fisso, spostare, aggiungere,
+  rimuovere o ripristinare un blocco
+  (`POST /api/v1/automation/log/<date>/edits`). Come sullo schermo, la riga
+  in onda e quelle precedenti non possono cambiare.
+
 Rimuovere ciò che è in onda viene rifiutato, come sullo schermo. I file non
 ancora caricati non si possono aggiungere da remoto: si trovano su questo
 computer, quindi aggiungili prima qui.
@@ -126,6 +145,11 @@ Provalo da un terminale:
 
     curl -s http://127.0.0.1:7380/api/v1/players
     curl -s -X POST http://127.0.0.1:7380/api/v1/players/<id>/play
+    curl -s http://127.0.0.1:7380/api/v1/automation
+
+Niente da remoto può mandare qualcosa in onda da solo dopo un avvio:
+l'automazione aspetta che qualcuno prema Riproduci, sullo schermo o tramite
+l'API.
 
 ## Aggiornamenti in tempo reale {#live-updates}
 
@@ -133,6 +157,10 @@ Un client può seguire i cambiamenti man mano che avvengono invece di
 chiedere ancora e ancora. `GET /api/v1/events` è un flusso di eventi: prima
 l'intero stato, poi ogni modifica a un lettore, a una playlist, a un brano o
 alla cartwall, e i tempi di ciò che sta suonando alcune volte al secondo.
+L'automazione ne aggiunge tre: `automation` (il suo stato è cambiato), `log`
+(le righe del Palinsesto sono cambiate, anche solo per l'orologio: rileggi il
+Palinsesto) e `as_run` (un altro elemento è andato in onda o è stato
+perso).
 
     curl -sN http://127.0.0.1:7380/api/v1/events
 
@@ -149,10 +177,13 @@ indirizzi o sottoreti in `remote.osc.allowed_sources` (per esempio
 `"192.168.1.0/24"`). OSC non ha una password, quindi tienilo su una rete di
 studio fidata.
 
-I lettori sono numerati 1, 2, 3… come compaiono sullo schermo. La colonna **Riempitivo musicale**
-(il riempitivo musicale, vedi [Automazione](automation.md)) non ha un numero
-e non fa parte del controllo remoto. I cart sono
-numerati nella pagina mostrata.
+I lettori sono numerati 1, 2, 3… come compaiono sullo schermo. Le colonne
+**Palinsesto** e **Riempitivo musicale** (vedi [Automazione](automation.md))
+non hanno un numero: sono `/fauste/log/…` e `/fauste/music/…`, con le stesse
+azioni (`/fauste/log/play` avvia l'automazione) e `stop-after-current`
+(1 attivo, 0 disattivo). Gli iscritti ricevono anche `/fauste/log/running` e
+gli orari di inizio dell'elemento successivo e del blocco successivo. I cart
+sono numerati nella pagina mostrata.
 
     oscsend localhost 7381 /fauste/player/1/play
     oscsend localhost 7381 /fauste/player/2/volume f 0.8

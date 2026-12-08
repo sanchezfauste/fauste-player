@@ -296,6 +296,6 @@ nello stesso momento dipende dal telefono.
 
 Le superfici di controllo MIDI, il controllo remoto, la modifica di tag e
 copertine, i file di playlist e di pagine di cart, e l'automazione (il
-riempitivo musicale e Impostazioni → Automazione) sono per ora funzioni del
-desktop. Una tastiera collegata a un tablet funziona come sul desktop (vedi
-[Tastiera](keyboard.md)).
+riempitivo musicale, il Palinsesto e le loro finestre) sono per ora funzioni
+del desktop. Una tastiera collegata a un tablet funziona come sul desktop
+(vedi [Tastiera](keyboard.md)).

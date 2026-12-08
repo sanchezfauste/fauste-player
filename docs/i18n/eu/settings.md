@@ -6,13 +6,15 @@ gordetzen dira.
 
 Leihoak tamaina bakarra du (900 × 640, txikiagoa pantaila txiki batean),
 atala edozein dela ere, eta atalak barruan korritzen du. Atal bakoitzak
-bere etiketak zutabe bakarrean lerrokatzen ditu.
+bere etiketak zutabe bakarrean lerrokatzen ditu. Pantailaren erdian
+irekitzen da; arrastatu goiburua mugitzeko (pantailan geratzen da eta bere
+tokia gordetzen du aplikazioa itxi arte).
 
-Erreproduzitzaileak, Neurgailuak, Analisia, Ozentasuna, Automatizazioa eta Laster-teklak atalek
+Erreproduzitzaileak, Neurgailuak, Analisia, Ozentasuna eta Laster-teklak atalek
 **Leheneratu balio lehenetsiak** botoi bat dute goiburuan. Berrespena
 eskatzen du, eta ondoren atal hori bakarrik berrezartzen du
-(Erreproduzitzaileak atalak erreproduzitzaile kopurua eta hizkuntza
-mantentzen ditu; Laster-teklak atalak ez du beste berrezartze-botoirik).
+(Erreproduzitzaileak atalak erreproduzitzaile kopurua mantentzen du;
+Laster-teklak atalak ez du beste berrezartze-botoirik). Orokorra,
 Audio-irteerak, Zerrendak, Kartutxoak, Liburutegia, MIDI eta Urrunekoa atalek ez dute.
 
 ## Zain dauden ezarpenak {#settings-pending}
@@ -63,6 +65,34 @@ hasten. **Utzi** botoiak (edo `Esc` teklak) itxaroten jarraitzen du.
 
 Mugak eta motorraren doikuntza konfigurazio-fitxategian editatzen dira
 aplikazioa itxita dagoela (ikus [Datuak eta babeskopiak](data-and-backups.md)).
+
+## Orokorra {#general}
+
+![Ezarpenak, Orokorra: interfazearen hizkuntza eta kanpoko editorea](../../images/guide/settings-general.png)
+
+Aplikazioaren zati jakin bati ez dagokiona.
+
+**Hizkuntza:** goitibeherako zerrenda bat: **Sistema** (sistema eragilea
+jarraitu), eta ondoren interfazea eskuragarri dagoen hizkuntza guztiak,
+bakoitza bere izenarekin (ingelesa lehenik, eta ondoren alfabetikoki:
+adibidez Español). Interfazea berehala aldatzen da. Bere itzulpenik ez duen
+sistema-hizkuntza batek hurbilena erabiltzen du (Kanadako frantsesak
+frantsesa erabiltzen du, Brasilgo portugesak portugesa), eta bestela
+ingelesa. Interfazeak ez duen ezarpen-fitxategiko hizkuntza bat **Sistema**
+gisa agertzen da eta sistema eragilea jarraitzen du.
+
+Hizkuntza guztietako interfazea, ingelesa eta gaztelania barne, AArekin sortu
+da eta akatsak izan ditzake. **Fauste Player-i buruz** leihoak hizkuntza
+guztiak hartzen dituen erantzukizun-ukapen orokor bat dauka. Zuzenketak ongi
+etorriak dira, issue edo pull request gisa.
+
+**Kanpoko editorea** da *Ireki kanpoko editorean* aukerak pista baten
+fitxategiarekin abiarazten duen audio-editorea: programaren bide-izena (edo
+*Bat ere ez*), **Aukeratu…** hautatzeko eta **Kendu** kentzeko. macOSen
+aplikazio-sorta bat (`.app`) aukeratu daiteke. Programa abiarazi ezin bada, ohar
+batek hala dio. Errenkada ez da Androiden erakusten, ezta Flatpak eta snap
+bertsioetan ere. Ikus [Fitxategi bat aldatzen
+denean](library.md#when-a-file-changes).
 
 ## Audio-irteerak {#audio-outputs}
 
@@ -118,11 +148,10 @@ itzultzen denean (ikus [Arazoen konponbidea](troubleshooting.md)).
 
 ## Erreproduzitzaileak {#players}
 
-![Ezarpenak, Erreproduzitzaileak: erreproduzitzaile kopurua, modu lehenetsia, pisten arteko itzaltze-denbora, «Itzaltzearekin gelditu»ren denbora, nahasketa automatikoa, cue-in eta cue-out, pista-amaierako abisua eta hizkuntza](../../images/guide/settings-players.png)
+![Ezarpenak, Erreproduzitzaileak: erreproduzitzaile kopurua, modu lehenetsia, pisten arteko itzaltze-denbora, «Itzaltzearekin gelditu»ren denbora, nahasketa automatikoa, cue-in eta cue-out, eta pista-amaierako abisua](../../images/guide/settings-players.png)
 
 | Ezarpena | Lehenetsia | Esanahia |
 |---|---|---|
-| Hizkuntza | Sistema | Interfazearen hizkuntza |
 | Erreproduzitzaile kopurua | 4 | Pantaila nagusiko zutabeak (ezin da kendu airean dagoen erreproduzitzaile bat). Zenbakia graduatzailea askatzean aplikatzen da; koadroan idatzitako zenbaki bat Enter sakatzean edo koadrotik irtetean aplikatzen da, eta Escape-k bertan behera uzten du |
 | Modu lehenetsia | CONT | Erreproduzitzaileek hasieran duten modua |
 | Pisten arteko itzaltze-denbora | 1000 ms | Airean dagoen pista zenbat denboran itzaltzen den Play (hurrengoa) sakatzen duzunean jotzen ari den bitartean, eta Aurreko pistarako. Ez zaio aplikatzen Main irteera bit perfect duen erreproduzitzaile bati |
@@ -266,20 +295,6 @@ lehendik dagoen konfigurazio batek bere uneko ezarpena mantentzen du
   geziak erakutsitakoentzat, eta **Zutabe lehenetsiak**. Ikus
   [Zerrendak](playlists.md).
 
-**Hizkuntza:** goitibeherako zerrenda bat: **Sistema** (sistema eragilea
-jarraitu), eta ondoren interfazea eskuragarri dagoen hizkuntza guztiak,
-bakoitza bere izenarekin (ingelesa lehenik, eta ondoren alfabetikoki:
-adibidez Español). Interfazea berehala aldatzen da. Bere itzulpenik ez duen
-sistema-hizkuntza batek hurbilena erabiltzen du (Kanadako frantsesak
-frantsesa erabiltzen du, Brasilgo portugesak portugesa), eta bestela
-ingelesa. Interfazeak ez duen ezarpen-fitxategiko hizkuntza bat **Sistema**
-gisa agertzen da eta sistema eragilea jarraitzen du.
-
-Hizkuntza guztietako interfazea, ingelesa eta gaztelania barne, AArekin sortu
-da eta akatsak izan ditzake. **Fauste Player-i buruz** leihoak hizkuntza
-guztiak hartzen dituen erantzukizun-ukapen orokor bat dauka. Zuzenketak ongi
-etorriak dira, issue edo pull request gisa.
-
 ## Kartutxoak {#cartwall}
 
 ![Ezarpenak, Kartutxoak: orriak, sareta eta hautatutako kartutxoaren editorea](../../images/guide/settings-cartwall.png)
@@ -295,49 +310,9 @@ karpeta bat zaindu eta bere falta diren pistak kendu, liburutegiaren leihoa
 ireki gabe. Ikus [Liburutegia](library.md#categories) eta
 [Zaindutako karpetak](library.md#watched-folders).
 
-**Kanpoko editorea** da *Ireki kanpoko editorean* aukerak pista baten
-fitxategiarekin abiarazten duen audio-editorea: programaren bide-izena (edo
-*Bat ere ez*), **Aukeratu…** hautatzeko eta **Kendu** kentzeko. macOSen
-aplikazio-sorta bat (`.app`) aukeratu daiteke. Programa abiarazi ezin bada, ohar
-batek hala dio. Errenkada ez da Androiden erakusten, ezta Flatpak eta snap
-bertsioetan ere. Ikus [Fitxategi bat aldatzen
-denean](library.md#when-a-file-changes).
-
-## Automatizazioa {#automation}
-
-[Musika-betegarriaren](automation.md) errotazioak, Programazioaren txantiloiak
-eta egunak, eta musika-betegarriaren arauak (ez Androiden).
-
-![Ezarpenak, Automatizazioa: Music (lehenetsia) eta Hits errotazioak, hautatutako Music bere urrats bakarrarekin musika guztiaren gainean, eta Txantiloiak eta egunak ataleko hasiera](../../images/guide/music-fill-rotations.png)
-
-- **Errotazioak:** zerrenda, lehenetsia markatuta. **Errotazio berria** aukerak
-  musika guztia jotzen duen bat gehitzen du, **Egin lehenetsi** aukerak
-  hautatutakoa lehenetsi bihurtzen du, **Ezabatu errotazioa** aukerak kentzen
-  du (azkena ezin da ezabatu).
-- **Hautatutako errotazioa:** bere **Izena**, eta gero errenkada bat **urrats**
-  bakoitzeko: bere pistak nondik datozen (kategoria bat bere azpikategoriekin,
-  edo mota bateko *guztiak*), aldi bakoitzean zenbat jotzen dituen
-  (**Gutxienez** 0–99, **Gehienez** 1–99; gutxienez 0 jarrita urratsak txanda
-  batzuk saltatzen ditu), **Gora**, **Behera** eta **Kendu**. **Gehitu
-  urratsa** aukerak bat gehitzen du amaieran. Kategoria ezabatu zaion urrats
-  batek hala dio; bere txandan, musika-betegarriak errotazio lehenetsiko
-  abesti bat jotzen du haren ordez (edozein musika, urratsa errotazio
-  lehenetsiarena bera bada).
-- **Txantiloiak eta egunak:** txantiloiak, **Editatu…** aukerarekin
-  (txantiloia zerrenda gisa irekitzen du eta Ezarpenak ixten ditu),
-  **Txantiloi berria**, **Bikoiztu**, **Ezabatu** eta izena; **aste mota**,
-  txantiloi bat asteko egun bakoitzeko; eta data-hilabete bat (anbarrez:
-  aldatuak), aukeratutako dataren txantiloiarekin eta **Editatu eguna…**
-  aukerarekin. Ikus [Txantiloiak eta
-  egunak](automation.md#templates-and-days).
-- **Musika-betegarria:** pista bera berriro jo aurretik zenbat denbora (3 ordu,
-  edo bere urratseko beste pisten erdia jo denean, lehenik gertatzen dena; 0k
-  bietako bat desaktibatzen du), artista bera (30 minutu), **aurrerako tartea**
-  (30 minutu musika ilaran) eta bere zerrendan **gordetzen diren jotako
-  pistak** (50).
-
-**Leheneratu balio lehenetsiak** botoiak arauak berrezartzen ditu; errotazioak
-geratzen dira.
+Musika-betegarriaren errotazioak eta arauak eta Programazioaren txantiloiak
+eta egunak beren leihoetan daude, beren zutabeetatik irekitzen direnak: ikus
+[Automatizazioa](automation.md).
 
 ## Laster-teklak {#keyboard-shortcuts}
 

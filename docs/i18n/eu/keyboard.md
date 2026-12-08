@@ -42,6 +42,9 @@ lasterbiderik) eta kartutxo guztietarako:
 - jaurti erakutsitako orriko kartutxo bat;
 - gelditu kartutxo guztiak (kartutxo-panelaren **Gelditu dena**);
 - erakutsi edo ezkutatu kartutxo-panela;
-- hurrengo edo aurreko kartutxo-orria.
+- hurrengo edo aurreko kartutxo-orria;
+- **Musika-betegarriaren leihoa** eta **Automatizazioaren leihoa** ireki edo
+  itxi (tekla lehenetsirik gabe; ez Androiden): sakatze batek leihoa ixten du
+  irekita eta aurrean dagoenean, eta bestela aurrean irekitzen du.
 
 `Delete`, `Backspace` eta `Esc` ezin dira aldatu. Zerrendako `Up`, `Down` eta `Enter` teklek laster-tekla batek erabiltzen ez dituenean eta botoi edo graduatzaile batek teklatuaren fokua ez duenean bakarrik funtzionatzen dute.

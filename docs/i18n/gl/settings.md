@@ -6,14 +6,16 @@ automaticamente.
 
 A xanela ten un só tamaño (900 × 640, máis pequena nunha pantalla pequena)
 sexa cal for a sección, e a sección desprázase dentro dela. Cada sección
-aliña as súas etiquetas nunha columna.
+aliña as súas etiquetas nunha columna. Ábrese no centro da pantalla; arrastra
+a súa cabeceira para movela (queda dentro da pantalla e conserva o seu sitio
+ata que se pecha a aplicación).
 
-As seccións Reprodutores, Vúmetros, Análise, Sonoridade, Automatización e Atallos de teclado teñen un
+As seccións Reprodutores, Vúmetros, Análise, Sonoridade e Atallos de teclado teñen un
 botón **Restaurar os valores predeterminados** na súa cabeceira. Pide
 confirmación e despois restablece só esa sección (Reprodutores conserva o
-número de reprodutores e o idioma; Atallos non ten outro botón de
-restablecemento). Saídas de audio, Listas, Cartucheira, Biblioteca, MIDI e
-Remoto non o teñen.
+número de reprodutores; Atallos non ten outro botón de restablecemento).
+Xeral, Saídas de audio, Listas, Cartucheira, Biblioteca, MIDI e Remoto non o
+teñen.
 
 ## Axustes pendentes {#settings-pending}
 
@@ -60,6 +62,32 @@ agardando.
 
 Os límites e os axustes do motor edítanse no ficheiro de configuración coa
 aplicación pechada (consulta [Datos e copias de seguranza](data-and-backups.md)).
+
+## Xeral {#general}
+
+![Configuración, Xeral: o idioma da interface e o editor externo](../../images/guide/settings-general.png)
+
+O que non pertence a ningunha parte concreta da aplicación.
+
+**Idioma:** unha lista despregable: **Sistema** (segue o sistema operativo),
+e despois cada idioma no que está dispoñible a interface, cada un co seu
+propio nome (primeiro English, despois por orde alfabética: por exemplo
+Español). A interface cambia ao instante. Un idioma do sistema sen tradución
+propia usa o máis próximo (o francés de Canadá usa francés, o portugués do
+Brasil usa portugués), e inglés se non hai ningún. Un idioma no ficheiro de
+configuración que a interface non ten aparece como **Sistema** e segue o
+sistema operativo.
+
+A interface en todos os idiomas, inglés e español incluídos, xerouse con IA
+e pode conter erros. **Acerca de** leva un aviso xeral que os cobre a todos.
+Agradecemos as correccións en forma de issues ou pull requests.
+
+**Editor externo** é o editor de audio co que *Abrir no editor externo*
+inicia o ficheiro dunha pista: a ruta do programa (ou *Ningún*), **Escoller…**
+para elixilo e **Quitar** para eliminalo. En macOS pódese escoller un paquete
+de aplicación (`.app`). Se o programa non se pode iniciar, un aviso dío. A
+fila non se mostra en Android, nin nas versións Flatpak e snap. Consulta
+[Cando un ficheiro cambia](library.md#when-a-file-changes).
 
 ## Saídas de audio {#audio-outputs}
 
@@ -111,11 +139,10 @@ as súas liñas de tempo, e o dispositivo ábrese de novo cando volve (consulta
 
 ## Reprodutores {#players}
 
-![Configuración, Reprodutores: número de reprodutores, modo predeterminado, duración do fundido entre pistas, duración do stop con fundido, mestura automática, cue-in e cue-out, aviso de fin de pista e idioma](../../images/guide/settings-players.png)
+![Configuración, Reprodutores: número de reprodutores, modo predeterminado, duración do fundido entre pistas, duración do stop con fundido, mestura automática, cue-in e cue-out, e aviso de fin de pista](../../images/guide/settings-players.png)
 
 | Axuste | Predeterminado | Significado |
 |---|---|---|
-| Idioma | Sistema | Idioma da interface |
 | Número de reprodutores | 4 | Columnas da pantalla principal (non se pode quitar un reprodutor en antena). O número aplícase ao soltar o control deslizante; un número escrito na caixa aplícase ao premer Enter ou saír da caixa, e Escape cancélao |
 | Modo predeterminado | CONT | O modo co que arrancan os reprodutores |
 | Duración do fundido entre pistas | 1000 ms | Canto tarda en esvaecerse a pista en antena cando premes Play (seguinte) mentres soa, e para a pista Anterior. Non se aplica a un reprodutor cuxa saída Main é bit-perfect |
@@ -250,19 +277,6 @@ o valor).
   (Título e Dur. non se poden desactivar), frechas arriba e abaixo para as
   mostradas, e **Columnas predeterminadas**. Consulta [Listas](playlists.md).
 
-**Idioma:** unha lista despregable: **Sistema** (segue o sistema operativo),
-e despois cada idioma no que está dispoñible a interface, cada un co seu
-propio nome (primeiro English, despois por orde alfabética: por exemplo
-Español). A interface cambia ao instante. Un idioma do sistema sen tradución
-propia usa o máis próximo (o francés de Canadá usa francés, o portugués do
-Brasil usa portugués), e inglés se non hai ningún. Un idioma no ficheiro de
-configuración que a interface non ten aparece como **Sistema** e segue o
-sistema operativo.
-
-A interface en todos os idiomas, inglés e español incluídos, xerouse con IA
-e pode conter erros. **Acerca de** leva un aviso xeral que os cobre a todos.
-Agradecemos as correccións en forma de issues ou pull requests.
-
 ## Cartucheira {#cartwall}
 
 ![Configuración, Cartucheira: as páxinas, a grella e o editor do cartucho seleccionado](../../images/guide/settings-cartwall.png)
@@ -278,45 +292,9 @@ quitar as súas pistas que faltan, sen abrir a xanela da biblioteca. Consulta
 [Biblioteca](library.md#categories) e
 [Cartafoles vixiados](library.md#watched-folders).
 
-**Editor externo** é o editor de audio co que *Abrir no editor externo*
-inicia o ficheiro dunha pista: a ruta do programa (ou *Ningún*), **Escoller…**
-para elixilo e **Quitar** para eliminalo. En macOS pódese escoller un paquete
-de aplicación (`.app`). Se o programa non se pode iniciar, un aviso dío. A
-fila non se mostra en Android, nin nas versións Flatpak e snap. Consulta
-[Cando un ficheiro cambia](library.md#when-a-file-changes).
-
-## Automatización {#automation}
-
-As rotacións do [musicalizador](automation.md), os modelos e días da Grella, e
-as regras do musicalizador (non en Android).
-
-![Configuración, Automatización: as rotacións Music (a predeterminada) e Hits, a Music seleccionada co seu único paso sobre toda a música, e o comezo de Modelos e días](../../images/guide/music-fill-rotations.png)
-
-- **Rotacións:** a lista, coa predeterminada marcada. **Nova rotación**
-  engade unha que reproduce toda a música, **Facer predeterminada** converte
-  a seleccionada na predeterminada e **Borrar rotación** elimínaa (a última
-  non se pode borrar).
-- **A rotación seleccionada:** o seu **Nome**, e despois unha fila por cada
-  **paso**: de onde saen as súas pistas (unha categoría coas súas
-  subcategorías, ou *Todo* dun tipo), cantas reproduce cada vez (**Como
-  mínimo** 0–99, **Como máximo** 1–99; un mínimo de 0 permite que o paso se
-  salte algúns turnos), **Subir**, **Baixar** e **Quitar**. **Engadir paso**
-  engade un ao final. Un paso cuxa categoría se borrou dío; na súa quenda o
-  musicalizador reproduce no seu lugar unha canción da rotación predeterminada
-  (calquera música, se o paso é da propia rotación predeterminada).
-- **Modelos e días:** os modelos, con **Editar…** (abre o modelo como unha
-  lista e pecha Configuración), **Novo modelo**, **Duplicar**, **Eliminar** e
-  o nome; a **semana tipo**, un modelo por día da semana; e un mes de datas
-  (en ámbar: cambiadas), co modelo da data escollida e **Editar día…**. Véxase
-  [Modelos e días](automation.md#templates-and-days).
-- **Musicalizador:** canto tempo debe pasar antes de que a mesma pista poida
-  volver soar (3 horas, ou cando soase a metade das demais pistas do seu
-  paso, o que ocorra primeiro; 0 desactiva calquera das dúas), o mesmo
-  artista (30 minutos), a **marxe por diante** (30 minutos de música en cola)
-  e as **pistas soadas que se conservan** na súa lista (50).
-
-**Restaurar os valores predeterminados** restablece as regras; as rotacións
-quedan.
+As rotacións e as regras do musicalizador e os modelos e días da Grella están
+nas súas propias xanelas, que se abren desde as súas columnas: consulta
+[Automatización](automation.md).
 
 ## Atallos de teclado {#keyboard-shortcuts}
 

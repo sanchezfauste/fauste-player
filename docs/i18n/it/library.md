@@ -50,7 +50,11 @@ categoria.
 - **Nuova categoria** (＋ sopra l'albero) chiede un nome, un colore e un
   *tipo*. Una nuova categoria prende il colore e il tipo dalla categoria in
   cui viene creata; il tipo è ciò che un brano prende quando entra nella
-  categoria, e cambiarlo in seguito lascia i brani già presenti com'erano. Un
+  categoria. Quando cambi il tipo di una categoria e alcuni dei suoi brani
+  hanno un altro tipo, compare una domanda: **Cambia anche le tracce** dà
+  loro il nuovo tipo, **Solo la categoria** li lascia come sono (lo prendono
+  solo i brani che entrano dopo) e **Annulla** non cambia nulla. I brani
+  delle sue sottocategorie mantengono il loro tipo in entrambi i casi. Un
   nome non può essere vuoto e non può ripetere il nome di una categoria
   sorella; le categorie si annidano solo fino a un limite.
 - **Fai clic destro** su una categoria (o tieni premuto su uno schermo
@@ -218,7 +222,7 @@ editor audio. Fauste Player aiuta con entrambe le metà.
 
 **Apri nell'editor esterno** (il menu della riga della libreria e delle righe
 delle playlist) avvia il programma che hai scelto in
-[Impostazioni → Libreria](settings.md#library) con il file del brano. Agisce
+[Impostazioni → Generale](settings.md#general) con il file del brano. Agisce
 su un solo brano. La voce è attenuata, con il motivo come tooltip, quando non
 è impostato alcun editor, quando il file manca o non è leggibile, o quando il
 brano è *in riproduzione*: il brano attuale di un lettore (in riproduzione o

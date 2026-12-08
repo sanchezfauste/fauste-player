@@ -47,10 +47,13 @@ Utwór należy najwyżej do jednej kategorii.
   są otwarte, jest zapisywane.
 - **Nowa kategoria** (＋ nad drzewem) pyta o nazwę, kolor i *rodzaj*. Nowa
   kategoria przejmuje kolor i rodzaj od kategorii, w której jest tworzona;
-  rodzaj to to, co przyjmuje utwór, gdy do niej dołącza, a późniejsza zmiana
-  rodzaju zostawia utwory, które już w niej są, bez zmian. Nazwa nie może być
-  pusta ani powtarzać nazwy rodzeństwa; kategorie zagnieżdżają się tylko do
-  pewnej granicy.
+  rodzaj to to, co przyjmuje utwór, gdy do niej dołącza. Gdy zmieniasz
+  rodzaj kategorii, a niektóre jej utwory mają inny rodzaj, pojawia się
+  pytanie: **Zmień też utwory** nadaje im nowy rodzaj, **Tylko kategoria**
+  zostawia je bez zmian (przyjmują go tylko utwory, które dołączą później),
+  a **Anuluj** niczego nie zmienia. Utwory w jej podkategoriach zachowują
+  swój rodzaj w obu przypadkach. Nazwa nie może być pusta ani powtarzać
+  nazwy rodzeństwa; kategorie zagnieżdżają się tylko do pewnej granicy.
 - **Kliknij prawym przyciskiem** kategorię (albo przytrzymaj ją na ekranie
   dotykowym), aby uzyskać **Nowa podkategoria…**, **Zmień nazwę…**, **Kolor**,
   **Rodzaj** i **Usuń…**. Na komputerze menu ma też **Obserwuj folder…**
@@ -208,7 +211,7 @@ Przygotowanie materiału często oznacza przycięcie lub poprawienie pliku w
 edytorze audio. Fauste Player pomaga w obu połowach.
 
 **Otwórz w zewnętrznym edytorze** (menu wiersza biblioteki i wierszy playlisty)
-uruchamia program wybrany w [Ustawienia → Biblioteka](settings.md#library) z
+uruchamia program wybrany w [Ustawienia → Ogólne](settings.md#general) z
 plikiem utworu. Działa na jednym utworze. Pozycja jest przyciemniona, a powód
 podany w jej podpowiedzi, gdy nie ustawiono edytora, gdy plik jest brakujący
 lub nieczytelny albo gdy utwór *brzmi*: bieżący utwór odtwarzacza (grający lub

@@ -104,6 +104,13 @@ twee acties staan in het menu van een rechtsklik op de achtergrond van de kop
   en een gemaximaliseerde cartwall inklappen beëindigt het.
 - **Verbergen** verbergt het paneel, zoals zijn tegel in de bovenbalk doet.
 
+De koppen van **Programmering** en **Muziekvuller** hebben een derde knop, een
+tandwiel (**Instellingen automatisering…** en **Instellingen
+muziekvuller…**), links van de andere twee: het opent het [venster
+Automatisering of Muziekvuller](automation.md#templates-and-days). Dezelfde
+optie staat bovenaan het menu van hun kop, en in het menu van een rechtsklik
+op hun tegel in de bovenbalk, dat ook werkt als de kolom verborgen is.
+
 ## Het indelingsmenu {#the-layout-menu}
 
 De indelingsknop, rechts van de tegels, opent een menu met:

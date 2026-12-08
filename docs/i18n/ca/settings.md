@@ -6,12 +6,14 @@ automàticament.
 
 La finestra té una sola mida (900 × 640, més petita en una pantalla petita)
 sigui quina sigui la secció, i la secció es desplaça dins seu. Cada secció
-alinea les seves etiquetes en una sola columna.
+alinea les seves etiquetes en una sola columna. S'obre al centre de la
+pantalla; arrossega la capçalera per moure-la (es queda dins de la pantalla i
+conserva el lloc fins que es tanca l'aplicació).
 
-Les seccions Reproductors, Vúmetres, Anàlisi, Sonoritat, Automatització i Dreceres de teclat tenen un
+Les seccions Reproductors, Vúmetres, Anàlisi, Sonoritat i Dreceres de teclat tenen un
 botó **Restaurar els valors per defecte** a la capçalera. Demana confirmació
 i després restableix només aquella secció (Reproductors conserva el nombre de
-reproductors i l'idioma; Dreceres no té cap altre botó de restabliment).
+reproductors; Dreceres no té cap altre botó de restabliment). General,
 Sortides d'àudio, Llistes, Cartutxera, Biblioteca, MIDI i Remot no en tenen.
 
 ## Ajustos pendents {#settings-pending}
@@ -60,6 +62,33 @@ esperant.
 
 Els límits i els ajustos del motor s'editen al fitxer de configuració amb
 l'aplicació tancada (vegeu [Dades i còpies de seguretat](data-and-backups.md)).
+
+## General {#general}
+
+![Configuració, General: l'idioma de la interfície i l'editor extern](../../images/guide/settings-general.png)
+
+El que no pertany a cap part concreta de l'aplicació.
+
+**Idioma:** una llista desplegable: **Sistema** (segueix el sistema
+operatiu), i després tots els idiomes en què està disponible la interfície,
+cadascun amb el seu propi nom (l'anglès primer, després per ordre alfabètic:
+per exemple Español). La interfície canvia a l'instant. Un idioma del sistema
+sense traducció pròpia usa el més proper (el francès del Canadà usa el
+francès, el portuguès del Brasil usa el portuguès), i l'anglès en cas
+contrari. Un idioma del fitxer de configuració que la interfície no té
+apareix com a **Sistema** i segueix el sistema operatiu.
+
+La interfície en tots els idiomes, l'anglès i el castellà inclosos, s'ha
+produït amb IA i pot contenir errors. **Quant a Fauste Player** porta un avís
+legal general que els cobreix tots. Les correccions són benvingudes com a
+issues o pull requests.
+
+**Editor extern** és l'editor d'àudio que *Obrir a l'editor extern* inicia amb
+el fitxer d'una pista: la ruta del programa (o *Cap*), **Triar…** per
+escollir-lo i **Treure** per eliminar-lo. A macOS es pot triar un paquet
+d'aplicació (`.app`). Si el programa no es pot iniciar, un avís ho diu. La fila
+no es mostra a Android, ni a les compilacions Flatpak i snap. Vegeu [Quan un
+fitxer canvia](library.md#when-a-file-changes).
 
 ## Sortides d'àudio {#audio-outputs}
 
@@ -111,11 +140,10 @@ línies de temps, i el dispositiu es torna a obrir quan torna (vegeu
 
 ## Reproductors {#players}
 
-![Configuració, Reproductors: nombre de reproductors, mode per defecte, durada del fos entre pistes, durada de l'stop amb fos, mescla automàtica, cue-in i cue-out, avís de final de pista i idioma](../../images/guide/settings-players.png)
+![Configuració, Reproductors: nombre de reproductors, mode per defecte, durada del fos entre pistes, durada de l'stop amb fos, mescla automàtica, cue-in i cue-out, i avís de final de pista](../../images/guide/settings-players.png)
 
 | Ajust | Per defecte | Significat |
 |---|---|---|
-| Idioma | Sistema | Idioma de la interfície |
 | Nombre de reproductors | 4 | Columnes de la pantalla principal (no es pot treure un reproductor en antena). El nombre s'aplica quan deixes anar el control lliscant; un nombre escrit al quadre s'aplica quan prems Enter o surts del quadre, i Escape el cancel·la |
 | Mode per defecte | CONT | El mode amb què comencen els reproductors |
 | Durada del fos entre pistes | 1000 ms | Quant triga a fer el fos de sortida la pista en antena quan prems Play (següent) mentre sona, i per a Pista anterior. No s'aplica a un reproductor la sortida Main del qual és bit perfect |
@@ -253,20 +281,6 @@ valor).
   Dur. no es poden desactivar), fletxes amunt i avall per a les mostrades, i
   **Columnes per defecte**. Vegeu [Llistes de reproducció](playlists.md).
 
-**Idioma:** una llista desplegable: **Sistema** (segueix el sistema
-operatiu), i després tots els idiomes en què està disponible la interfície,
-cadascun amb el seu propi nom (l'anglès primer, després per ordre alfabètic:
-per exemple Español). La interfície canvia a l'instant. Un idioma del sistema
-sense traducció pròpia usa el més proper (el francès del Canadà usa el
-francès, el portuguès del Brasil usa el portuguès), i l'anglès en cas
-contrari. Un idioma del fitxer de configuració que la interfície no té
-apareix com a **Sistema** i segueix el sistema operatiu.
-
-La interfície en tots els idiomes, l'anglès i el castellà inclosos, s'ha
-produït amb IA i pot contenir errors. **Quant a Fauste Player** porta un avís
-legal general que els cobreix tots. Les correccions són benvingudes com a
-issues o pull requests.
-
 ## Cartutxera {#cartwall}
 
 ![Configuració, Cartutxera: les pàgines, la graella i l'editor del cartutx seleccionat](../../images/guide/settings-cartwall.png)
@@ -282,45 +296,9 @@ treu-ne les pistes que falten, sense obrir la finestra de la biblioteca. Vegeu
 [Biblioteca](library.md#categories) i
 [Carpetes vigilades](library.md#watched-folders).
 
-**Editor extern** és l'editor d'àudio que *Obrir a l'editor extern* inicia amb
-el fitxer d'una pista: la ruta del programa (o *Cap*), **Triar…** per
-escollir-lo i **Treure** per eliminar-lo. A macOS es pot triar un paquet
-d'aplicació (`.app`). Si el programa no es pot iniciar, un avís ho diu. La fila
-no es mostra a Android, ni a les compilacions Flatpak i snap. Vegeu [Quan un
-fitxer canvia](library.md#when-a-file-changes).
-
-## Automatització {#automation}
-
-Les rotacions del [musicalitzador](automation.md), les plantilles i dies de la
-Graella, i les regles del musicalitzador (no a Android).
-
-![Configuració, Automatització: les rotacions Música (la per defecte) i Hits, la Música seleccionada amb el seu únic pas sobre tota la música, i el començament de Plantilles i dies](../../images/guide/music-fill-rotations.png)
-
-- **Rotacions:** la llista, amb la per defecte marcada. **Nova rotació** n'afegeix
-  una que reprodueix tota la música, **Fes-la per defecte** converteix la
-  seleccionada en la per defecte, **Esborra la rotació** l'elimina (l'última no
-  es pot esborrar).
-- **La rotació seleccionada:** el seu **Nom**, i després una fila per **pas**:
-  d'on surten les seves pistes (una categoria amb les seves subcategories, o
-  *Tot* d'un tipus), quantes en reprodueix cada vegada (**Com a mínim** 0–99,
-  **Com a màxim** 1–99; amb mínim 0 el pas es salta alguns torns), **Puja**,
-  **Baixa** i **Treu**. **Afegeix un pas** n'afegeix un al final. Un pas la
-  categoria del qual s'ha esborrat ho diu; en el seu torn el musicalitzador
-  reprodueix en lloc seu una cançó de la rotació per defecte (qualsevol
-  música, si el pas és de la mateixa rotació per defecte).
-- **Plantilles i dies:** les plantilles, amb **Edita…** (obre la plantilla com
-  una llista i tanca Configuració), **Plantilla nova**, **Duplica**,
-  **Elimina** i el nom; la **setmana tipus**, una plantilla per a cada dia de
-  la setmana; i un mes de dates (en ambre: canviades), amb la plantilla de la
-  data triada i **Edita el dia…**. Vegeu [Plantilles i
-  dies](automation.md#templates-and-days).
-- **Musicalitzador:** quant temps ha de passar abans que la mateixa pista pugui
-  tornar a sonar (3 hores, o quan hagi sonat la meitat de les altres pistes del
-  seu pas, el que passi primer; 0 desactiva qualsevol dels dos), el mateix
-  artista (30 minuts), el **marge per endavant** (30 minuts de música en cua) i
-  les **pistes sonades que es conserven** a la seva llista (50).
-
-**Restaurar els valors per defecte** restableix les regles; les rotacions es queden.
+Les rotacions i les regles del musicalitzador i les plantilles i dies de la
+Graella són a les seves pròpies finestres, que s'obren des de les seves
+columnes: vegeu [Automatització](automation.md).
 
 ## Dreceres de teclat {#keyboard-shortcuts}
 

@@ -102,6 +102,13 @@ menu prawego kliknięcia na tle nagłówka (nie na jednym z jego przycisków):
   zmaksymalizować, a zwinięcie zmaksymalizowanego cartwalla to kończy.
 - **Ukryj** ukrywa panel, tak jak jego kafelek na górnym pasku.
 
+Nagłówki **Ramówki** i **Wypełniacza muzycznego** mają trzeci przycisk,
+zębatkę (**Ustawienia automatyzacji…** i **Ustawienia wypełniacza
+muzycznego…**), na lewo od pozostałych dwóch: otwiera [okno Automatyzacja lub
+Wypełniacz muzyczny](automation.md#templates-and-days). Ta sama pozycja
+otwiera menu ich nagłówka oraz menu prawego kliknięcia na ich kafelku na
+górnym pasku, które działa także, gdy kolumna jest ukryta.
+
 ## Menu układu {#the-layout-menu}
 
 Przycisk układu, na prawo od kafelków, otwiera menu z pozycjami:

@@ -109,6 +109,14 @@ zwei Aktionen stehen im Menü eines Rechtsklicks auf den Hintergrund des Kopfes
   Einklappen einer maximierten Cartwall beendet es.
 - **Ausblenden** blendet das Panel aus, wie seine Kachel in der oberen Leiste.
 
+Die Köpfe von **Sendeplan** und **Musikfüller** haben einen dritten Button,
+ein Zahnrad (**Automatisierungs-Einstellungen…** und
+**Musikfüller-Einstellungen…**), links von den anderen beiden: Es öffnet das
+[Fenster Automatisierung oder Musikfüller](automation.md#templates-and-days).
+Derselbe Eintrag steht oben im Menü ihres Kopfs und im Menü eines
+Rechtsklicks auf ihre Kachel in der oberen Leiste, das auch funktioniert,
+während die Spalte ausgeblendet ist.
+
 ## Das Layout-Menü {#the-layout-menu}
 
 Der Layout-Button rechts von den Kacheln öffnet ein Menü mit:
