@@ -158,10 +158,12 @@ automatic marker so a manual one wins. The tag can be:
 - an APE item `INTRO` (WavPack, Monkey's Audio, MP3);
 - an MP4 freeform `----:com.apple.iTunes:INTRO`.
 
-lofty reads the tags of every format except DSF. For DSF, `read_tags` reads
-the ID3v2 chunk the DSF header points to (at most the cover limit), wraps it
-in an in-memory WAV and hands that to lofty. DFF has no standard tags, so the
-file name is used.
+lofty reads the tags of every format, DSF and DFF included. When it cannot
+parse a DSF file, `read_tags` reads the ID3v2 chunk the DSF header points to
+(at most the cover limit), wraps it in an in-memory WAV and hands that to
+lofty. DFF has no standard tags: lofty reads the ID3v2 or text chunks some
+tools add, and otherwise the file name is used. DSD tags are never written:
+`tags::can_write_tags` refuses DSF and DFF although lofty can write them.
 
 Its value is seconds (`12.5`) or `m:ss(.f)`. The model's
 `Track::apply_analysis` stores automatic markers without touching manual ones.
