@@ -93,8 +93,14 @@ pub fn read_track_tags(path: &Path, limits: &Limits) -> TrackTags {
 
 /// Whether the format of `path` has writable tags in lofty, judged from the
 /// extension only: no I/O, so the interface can ask on its own thread.
+///
+/// DSD files (DSF, DFF) stay read-only (audio formats spec: their tags are
+/// read, never written), even though lofty can write them.
 pub fn can_write_tags(path: &Path) -> bool {
-    FileType::from_path(path).is_some_and(|ft| ft.tag_support(ft.primary_tag_type()).is_writable())
+    FileType::from_path(path).is_some_and(|ft| {
+        !matches!(ft, FileType::Dsf | FileType::Dff)
+            && ft.tag_support(ft.primary_tag_type()).is_writable()
+    })
 }
 
 /// Writes the fields where `after` differs from `before` into the file's
