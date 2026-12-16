@@ -1,6 +1,6 @@
-# Vendored `eframe` 0.37.0
+# Vendored `eframe` 0.38.1
 
-Source: crates.io `eframe` 0.37.0 (MIT OR Apache-2.0,
+Source: crates.io `eframe` 0.38.1 (MIT OR Apache-2.0,
 <https://github.com/emilk/egui>), used through `[patch.crates-io]` in the
 workspace `Cargo.toml`.
 
@@ -34,5 +34,7 @@ The application needs both to tell how much a frame costs when the
 renderer draws in software (the rasterizing happens in the swap), and its
 own code may not call GL (`unsafe`).
 
-The crate's own files are copied as published. Drop this copy once an
-eframe release makes the same changes (or offers the same information).
+The same changes were first made to 0.37.0 and carried over to 0.38.1
+unchanged. The crate's own files are copied as published. Drop this copy
+once an eframe release makes the same changes (or offers the same
+information).

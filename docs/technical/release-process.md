@@ -56,9 +56,9 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests for the Cargo
 dependencies and for the GitHub Actions. Their titles are `build(deps): bump …`
 and `ci(deps): bump …`, which the commit checks and release-please accept.
 
-- The egui crates (`egui*`, `eframe`, `epaint`, `emath`, `ecolor`) update
-  together in one pull request, whatever the update type: they must move in
-  step.
+- The egui crates (`egui*`, `epaint`, `emath`, `ecolor`) get their patch
+  releases together in one pull request; a new minor version is moved by
+  hand with `eframe` (below).
 - Patch updates of every other crate arrive in one pull request.
 - Every minor and major update of every other crate has its own pull request,
   because before 1.0 a minor release may break the API.
@@ -71,10 +71,16 @@ ignored: they are replaced by the patched copies in `vendor/`
 Ignored crates get no Dependabot security pull requests either; `cargo deny
 check` in CI still reports their advisories.
 
-`egui-phosphor` is patched too (`vendor/egui-phosphor`, only its egui
-requirement raised) but not ignored: the egui group's pull request that brings
-a release targeting the same egui version replaces the copy, and then the copy
-and its `[patch.crates-io]` entry are deleted.
+`eframe` is ignored for the same reason (`vendor/eframe`), and so are the
+minor and major updates of the other egui crates (`egui*`, `epaint`,
+`emath`, `ecolor`, which includes `egui_extras`, `egui_kittest` and
+`egui-phosphor`): a new egui minor version needs the matching eframe, which
+Dependabot cannot bring, so its pull requests would leave two egui versions
+in the build. Move them by hand: carry the eframe patch over to the new
+release (see its `VENDORED.md`), raise every egui crate in the workspace
+`Cargo.toml` together, and check the release notes for changes in the look
+(egui 0.38, for example, started to pad and stripe tables, which the theme
+turns off). Their patch releases still arrive in the egui group.
 
 ## How a release happens
 

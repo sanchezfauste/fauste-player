@@ -456,7 +456,7 @@ fn cover_area(
             .and_then(|cover| cover_texture(ctx, cover, texture));
         match handle {
             Some(handle) => {
-                let size = handle.size_vec2();
+                let size = handle.resolution_vec2();
                 let scale = COVER_BOX / size.x.max(size.y).max(1.0);
                 let fitted = egui::Rect::from_center_size(rect.center(), size * scale);
                 ui.painter().image(
