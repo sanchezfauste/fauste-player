@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.16.1](https://github.com/sanchezfauste/fauste-player/compare/v0.16.0...v0.16.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **analysis:** keep DSD tags read-only with lofty 0.26 ([89ee11c](https://github.com/sanchezfauste/fauste-player/commit/89ee11c948badc44afbb562591e0fca4bad91d54))
+* **deps:** move off the yanked serde and owned_ttf_parser ([d88e9e0](https://github.com/sanchezfauste/fauste-player/commit/d88e9e0ca38f07ca1619151a8ab04ff12f993577))
+* **deps:** move off the yanked serde and owned_ttf_parser ([12859c8](https://github.com/sanchezfauste/fauste-player/commit/12859c8e541ffd2d75ae35de8292fc7c77dabeac))
+
+
+### Documentation
+
+* retake screenshots ([083b78f](https://github.com/sanchezfauste/fauste-player/commit/083b78ff4a8447ebbe7d2f441b4f3c56fc595100))
+* retake screenshots ([6c77d6f](https://github.com/sanchezfauste/fauste-player/commit/6c77d6f30e36ca69f3f66bb61ad7cbc09464db93))
+* retake the Google Play screenshots ([8d15287](https://github.com/sanchezfauste/fauste-player/commit/8d152878dbceb8fc13ac40dddbb943f24d7da314))
+* retake the Google Play screenshots ([73e86bf](https://github.com/sanchezfauste/fauste-player/commit/73e86bf39a363c5ec7ec8524bb85271de234b9b6))
+
+
+### Build System
+
+* **deps:** Bump lofty from 0.25.5 to 0.26.0 ([a0e61ec](https://github.com/sanchezfauste/fauste-player/commit/a0e61ec6ab72745342233fcbf985dc1473b0cf4f))
+* **deps:** Bump lofty from 0.25.5 to 0.26.0 ([8f31865](https://github.com/sanchezfauste/fauste-player/commit/8f3186568d106719d46515c241069263e05879ec))
+* **deps:** Bump rusqlite from 0.43.0 to 0.44.0 ([57872cc](https://github.com/sanchezfauste/fauste-player/commit/57872cc42784b6a7a2579ba2fbc8308f8ee66583))
+* **deps:** Bump rusqlite from 0.43.0 to 0.44.0 ([98cea2d](https://github.com/sanchezfauste/fauste-player/commit/98cea2d081b3de16ca69139d9c0ef73f76003e8a))
+* **deps:** Bump the cargo-patch group across 1 directory with 4 updates ([8135b91](https://github.com/sanchezfauste/fauste-player/commit/8135b910bbac13dc5058ac9bf4546b1902530311))
+* **deps:** Bump the cargo-patch group across 1 directory with 4 updates ([92a5e51](https://github.com/sanchezfauste/fauste-player/commit/92a5e5150215ebe3f3c98578080cef578aabc43c))
+* **deps:** move to egui 0.38 ([d604b6b](https://github.com/sanchezfauste/fauste-player/commit/d604b6baa0d1c2dc1ff70989c68771839fe21221))
+* **deps:** move to egui 0.38 ([6df31ce](https://github.com/sanchezfauste/fauste-player/commit/6df31ce6a0dbc9ce4f3a21505cb7605f3c555a6e))
+
 ## [0.16.0](https://github.com/sanchezfauste/fauste-player/compare/v0.15.0...v0.16.0) (2026-12-08)
 
 
