@@ -176,6 +176,14 @@ pub fn apply(ctx: &egui::Context) {
         widgets.active.bg_fill = NEUTRAL_700;
         widgets.active.weak_bg_fill = NEUTRAL_700;
         widgets.active.fg_stroke = Stroke::new(1.0, NEUTRAL_100);
+        // The playlist tables draw their own row fills and lines and size
+        // their cells exactly: no stripes and no padding around the cells
+        // (egui_extras stripes and pads tables by default since 0.38).
+        v.table = egui::style::TableStyle {
+            striped: false,
+            cell_margin: egui::Margin::ZERO,
+            ..Default::default()
+        };
         style.spacing.item_spacing = egui::vec2(6.0, 4.0);
         style.spacing.button_padding = egui::vec2(8.0, 4.0);
     });

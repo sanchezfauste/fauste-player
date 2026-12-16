@@ -46,11 +46,11 @@ hound = "3.5.1"
 lofty = "0.26.0"
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
 postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
-eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
-egui = "0.37.0"
-egui_extras = "0.37.0"
-egui-phosphor = { version = "0.14.0", features = ["regular", "fill"] }
-egui_kittest = "0.37.0"
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+egui = "0.38.0"
+egui_extras = "0.38.0"
+egui-phosphor = { version = "0.15.0", features = ["regular", "fill"] }
+egui_kittest = "0.38.0"
 rfd = "0.18.0"
 open = "5.4.4"
 notify = "9.0"
@@ -105,21 +105,17 @@ panic = "unwind"
 # blocks carry no duration. The vendored copy fixes both (see
 # vendor/symphonia-format-mkv/VENDORED.md).
 #
-# `egui-phosphor` 0.14.0 targets egui 0.36. The vendored copy only raises the
-# egui requirement to 0.37 (see vendor/egui-phosphor/VENDORED.md).
-#
 # `winit` 0.30.13 on Android ignores the activity's destruction, which hangs
 # its main thread, and refuses the next activity's event loop. The vendored
 # copy ends the loop on destroy and allows a new one there, so the session
 # outlives its activities (mobile spec MB2; see vendor/winit/VENDORED.md).
 #
-# `eframe` 0.37.0 panics when an Android activity is destroyed: the window is
+# `eframe` 0.38.1 panics when an Android activity is destroyed: the window is
 # dropped on suspend and `save_and_destroy` still expects it. The vendored
 # copy takes it as optional (see vendor/eframe/VENDORED.md).
 [patch.crates-io]
 opus-decoder = { path = "vendor/opus-decoder" }
 symphonia-format-mkv = { path = "vendor/symphonia-format-mkv" }
-egui-phosphor = { path = "vendor/egui-phosphor" }
 winit = { path = "vendor/winit" }
 eframe = { path = "vendor/eframe" }
 

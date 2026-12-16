@@ -239,9 +239,8 @@ hand: release-please writes it from the commits.
 | `docs/i18n/<lang>`, `docs/book-assets` | The guide's AI translations (regenerated before each release, never in feature PRs; see `docs/technical/release-process.md`) and the language menu and notice script |
 | `vendor/opus-decoder` | A patched copy of `opus-decoder` (a real FFT), used through `[patch.crates-io]`; excluded from the workspace. See its `VENDORED.md` |
 | `vendor/symphonia-format-mkv` | A patched copy of symphonia's Matroska reader (seeking through cues, blocks without duration), used the same way. See its `VENDORED.md` |
-| `vendor/egui-phosphor` | A copy of `egui-phosphor` 0.14.0 with only its egui requirement raised to 0.37 (no upstream release yet), used the same way. See its `VENDORED.md` |
 | `vendor/winit` | A patched copy of `winit` 0.30.13 (Android: the event loop ends when the activity is destroyed and a new one may start), used the same way. See its `VENDORED.md` |
-| `vendor/eframe` | A patched copy of `eframe` 0.37.0 (Android: no panic when a suspended activity is destroyed; the swap time and the GL renderer reported to the app), used the same way. See its `VENDORED.md` |
+| `vendor/eframe` | A patched copy of `eframe` 0.38.1 (Android: no panic when a suspended activity is destroyed; the swap time and the GL renderer reported to the app), used the same way. See its `VENDORED.md` |
 | `packaging/`, `scripts/package/` | Icons, desktop entry, AppStream, Flatpak, WiX, MSIX and Info.plist, the AUR PKGBUILD template, the Google Play listing (`packaging/android/play`) and the fastlane that uploads it (`packaging/android/fastlane`); the per-format package scripts |
 | `snap/` | The snap recipe (`snapcraft.yaml`, where snapcraft looks for it) |
 | `site/`, `scripts/site/` | The landing page and privacy policy templates with their texts in `site/locales/<lang>.toml` (rendered by `scripts/site/landing.py`), and the scripts that build the website with the user guide (mdBook, pinned in `scripts/site/mdbook.sh`) |

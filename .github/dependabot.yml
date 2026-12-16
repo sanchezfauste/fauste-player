@@ -15,12 +15,11 @@ updates:
       prefix: build
       include: scope
     groups:
-      # Before 1.0 a minor release may break the API, and the egui crates must
-      # move together: they update in one pull request, first in this list.
+      # The egui crates' patch releases arrive together, first in this list.
+      # Their minor releases are ignored below.
       egui:
         patterns:
           - "egui*"
-          - "eframe"
           - "epaint"
           - "emath"
           - "ecolor"
@@ -36,6 +35,26 @@ updates:
       # hand together with it (see `vendor/*/VENDORED.md`).
       - dependency-name: opus-decoder
       - dependency-name: symphonia-format-mkv
+      - dependency-name: eframe
+      # A new egui minor version needs the matching eframe, which comes from
+      # `vendor/eframe`: the egui crates move with it, by hand (see
+      # docs/technical/release-process.md). Patch releases still arrive.
+      - dependency-name: "egui*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: epaint
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: emath
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: ecolor
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
       # The patched Matroska reader must match the symphonia version.
       - dependency-name: symphonia
       - dependency-name: symphonia-*
