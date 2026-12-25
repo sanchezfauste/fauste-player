@@ -1641,6 +1641,45 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "caf1079563223d5d59d83c85886a56e586cfd5c1a26292e971a0fa266531ac5a"
 
 [[package]]
+name = "fc-backends"
+version = "0.3.0"
+source = "git+https://github.com/sanchezfauste/fauste-core?tag=v0.3.0#ec841632a3ce3d02f2c4f9de6a13dfa09b0a81eb"
+dependencies = [
+ "alsa",
+ "audio_thread_priority",
+ "coreaudio-rs",
+ "cpal",
+ "crossbeam-channel",
+ "objc2-core-audio-types",
+ "rtrb",
+ "thiserror 2.0.21",
+ "tracing",
+ "wasapi",
+]
+
+[[package]]
+name = "fc-decode"
+version = "0.3.0"
+source = "git+https://github.com/sanchezfauste/fauste-core?tag=v0.3.0#ec841632a3ce3d02f2c4f9de6a13dfa09b0a81eb"
+dependencies = [
+ "ape-decoder",
+ "opus-decoder",
+ "symphonia",
+ "thread-priority",
+ "tracing",
+ "wavicle",
+]
+
+[[package]]
+name = "fc-dsp"
+version = "0.3.0"
+source = "git+https://github.com/sanchezfauste/fauste-core?tag=v0.3.0#ec841632a3ce3d02f2c4f9de6a13dfa09b0a81eb"
+dependencies = [
+ "audioadapter-buffers",
+ "rubato",
+]
+
+[[package]]
 name = "fdeflate"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1784,8 +1823,8 @@ name = "fp-analysis"
 version = "0.16.0"
 dependencies = [
  "crossbeam-channel",
- "fp-decode",
- "fp-dsp",
+ "fc-decode",
+ "fc-dsp",
  "fp-model",
  "hound",
  "image",
@@ -1812,13 +1851,13 @@ dependencies = [
  "egui-phosphor",
  "egui_extras",
  "egui_kittest",
+ "fc-backends",
+ "fc-decode",
  "fluent-bundle",
  "fluent-syntax",
  "fp-analysis",
  "fp-app",
- "fp-backends",
  "fp-control",
- "fp-decode",
  "fp-engine",
  "fp-model",
  "fp-remote",
@@ -1844,22 +1883,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fp-backends"
-version = "0.16.0"
-dependencies = [
- "alsa",
- "audio_thread_priority",
- "coreaudio-rs",
- "cpal",
- "crossbeam-channel",
- "objc2-core-audio-types",
- "rtrb",
- "thiserror 2.0.21",
- "tracing",
- "wasapi",
-]
-
-[[package]]
 name = "fp-control"
 version = "0.16.0"
 dependencies = [
@@ -1872,41 +1895,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "fp-decode"
-version = "0.16.0"
-dependencies = [
- "ape-decoder",
- "hound",
- "opus-decoder",
- "opus-pure",
- "symphonia",
- "tempfile",
- "thread-priority",
- "tracing",
- "wavicle",
-]
-
-[[package]]
-name = "fp-dsp"
-version = "0.16.0"
-
-[[package]]
 name = "fp-engine"
 version = "0.16.0"
 dependencies = [
  "arc-swap",
  "assert_no_alloc",
- "audioadapter-buffers",
  "chrono",
  "crossbeam-channel",
- "fp-backends",
- "fp-decode",
- "fp-dsp",
+ "fc-backends",
+ "fc-decode",
+ "fc-dsp",
  "fp-model",
  "hound",
  "rtrb",
- "rubato",
- "symphonia",
  "tempfile",
  "thiserror 2.0.21",
  "tracing",
@@ -1919,8 +1920,8 @@ version = "0.16.0"
 dependencies = [
  "eframe",
  "egui",
+ "fc-backends",
  "fp-app",
- "fp-backends",
  "fp-model",
  "fp-store",
  "jni 0.21.1",
@@ -3660,6 +3661,7 @@ checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 [[package]]
 name = "opus-decoder"
 version = "0.1.1"
+source = "git+https://github.com/sanchezfauste/fauste-core?tag=v0.3.0#ec841632a3ce3d02f2c4f9de6a13dfa09b0a81eb"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -4966,6 +4968,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-mkv"
 version = "0.6.1"
+source = "git+https://github.com/sanchezfauste/fauste-core?tag=v0.3.0#ec841632a3ce3d02f2c4f9de6a13dfa09b0a81eb"
 dependencies = [
  "lazy_static",
  "log",

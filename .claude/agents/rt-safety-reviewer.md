@@ -1,6 +1,6 @@
 ---
 name: rt-safety-reviewer
-description: Use when a diff touches code that runs on the audio device callback (the mixer, sources, buses, meters, the backend render path in fp-engine, fp-backends or fp-dsp), before a commit or at the end of a plan. Reviews only real-time safety, read-only.
+description: Use when a diff touches code that runs on the audio device callback (the mixer, sources, buses, meters, the render path in fp-engine, or a new version of Fauste Core, whose fc-backends and fc-dsp run there), before a commit or at the end of a plan. Reviews only real-time safety, read-only.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -14,8 +14,8 @@ real-time thread") and the "Mixer" and "Buses" parts of
 Get the diff yourself: `git diff <base>...HEAD` (the base you are given, else
 `origin/master`) plus `git diff` for uncommitted work. For every changed
 function, decide whether it can run on the device callback: follow its callers
-up to the render entry points (the `Mixer` render, the backend callbacks in
-`fp-backends`, the native DSD render) with `codegraph explore "<symbol>"` or
+up to the render entry points (the `Mixer` render, the backend callbacks of
+`fc-backends`, in Fauste Core) with `codegraph explore "<symbol>"` or
 grep. Only code reachable from there is in scope.
 
 On that path, report each of these:

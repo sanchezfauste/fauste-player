@@ -6,9 +6,9 @@
 
 use std::time::Instant;
 
+use fc_decode::FileDecoder;
 use fp_analysis::analyze_file;
 use fp_analysis::cache::AnalysisCache;
-use fp_decode::FileDecoder;
 use fp_model::{AnalysisSettings, Limits};
 
 #[test]

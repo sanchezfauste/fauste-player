@@ -16,8 +16,8 @@ use egui::accesskit::Role;
 use egui::vec2;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
+use fc_backends::{AudioBackend, OfflineBackend};
 use fp_app::ui::app::AppUi;
-use fp_backends::{AudioBackend, OfflineBackend};
 use support::{harness_sized, state};
 
 const DEFAULT_OUTPUT: &str = "System default";

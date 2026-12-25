@@ -4,8 +4,8 @@
 
 use std::sync::Arc;
 
+use fc_backends::{AudioBackend, NullBackend};
 use fp_app::session::AppSession;
-use fp_backends::{AudioBackend, NullBackend};
 use fp_store::AppPaths;
 
 #[test]

@@ -16,7 +16,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice};
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice};
 use fp_engine::bus::BusKey;
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_model::{

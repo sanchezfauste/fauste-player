@@ -80,11 +80,6 @@
         {
           "type": "toml",
           "path": "Cargo.lock",
-          "jsonpath": "$.package[?(@.name.value==='fp-backends')].version"
-        },
-        {
-          "type": "toml",
-          "path": "Cargo.lock",
           "jsonpath": "$.package[?(@.name.value==='fp-control')].version"
         },
         {
@@ -96,16 +91,6 @@
           "type": "toml",
           "path": "Cargo.lock",
           "jsonpath": "$.package[?(@.name.value==='fp-mobile')].version"
-        },
-        {
-          "type": "toml",
-          "path": "Cargo.lock",
-          "jsonpath": "$.package[?(@.name.value==='fp-decode')].version"
-        },
-        {
-          "type": "toml",
-          "path": "Cargo.lock",
-          "jsonpath": "$.package[?(@.name.value==='fp-dsp')].version"
         },
         {
           "type": "toml",

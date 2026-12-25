@@ -27,7 +27,7 @@ use std::thread::JoinHandle;
 use std::time::SystemTime;
 
 use crossbeam_channel::{Receiver, Sender};
-use fp_decode::priority::Priority;
+use fc_decode::priority::Priority;
 use fp_model::{AnalysisSettings, LOUDNESS_VERSION, Limits, LoudnessMeasurement, TrackId};
 
 use crate::analyze::{
@@ -250,7 +250,7 @@ impl Analyzer {
                     .spawn(move || {
                         // Background work (main spec §2.2): it must never
                         // take the processor from decoding or the interface.
-                        fp_decode::priority::set_current(Priority::Low, "analysis");
+                        fc_decode::priority::set_current(Priority::Low, "analysis");
                         // One worker tidies the cache before taking jobs.
                         if n == 0
                             && let Some(cache) = &shared.cache

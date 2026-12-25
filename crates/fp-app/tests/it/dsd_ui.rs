@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use egui::accesskit::Role;
 use egui_kittest::kittest::Queryable;
-use fp_backends::{AudioBackend, OfflineBackend};
+use fc_backends::{AudioBackend, OfflineBackend};
 use fp_model::{DsdOnAir, OutputDevice, OutputsView, PlayerRoutes, Route, Transport};
 use support::{Fake, harness, harness_with_backends, state};
 

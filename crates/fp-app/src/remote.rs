@@ -74,7 +74,7 @@ fn analyse_low(
     std::thread::Builder::new()
         .name("remote-analysis".into())
         .spawn(move || {
-            fp_decode::priority::set_current(fp_decode::priority::Priority::Low, "remote analysis");
+            fc_decode::priority::set_current(fc_decode::priority::Priority::Low, "remote analysis");
             fp_analysis::analyze_file(&path, &settings, &limits).map_err(|e| e.to_string())
         })
         .map_err(|e| format!("cannot start the analysis thread: {e}"))?

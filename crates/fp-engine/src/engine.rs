@@ -9,7 +9,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use crossbeam_channel::{Receiver, Sender};
-use fp_backends::{AudioBackend, Availability, NullBackend, StreamConfig, choose_default_backend};
+use fc_backends::{AudioBackend, Availability, NullBackend, StreamConfig, choose_default_backend};
 use fp_model::{
     CartwallRoutes, Config, DeviceSettings, EngineAction, EngineEvent, EntryId, Holder,
     LibraryRoutes, OutputDevice, PlayerId, PlayerRoutes, Route, SourceRequest, Target,
@@ -3985,7 +3985,7 @@ impl Engine {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
-    use fp_backends::OfflineBackend;
+    use fc_backends::OfflineBackend;
 
     #[test]
     fn a_tune_waits_for_room_in_the_command_queue() {

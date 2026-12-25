@@ -5,9 +5,9 @@
     clippy::indexing_slicing
 )]
 //! Level meter ballistics and loudness readout (meters spec M1–M3); the
-//! filters themselves are tested in `fp-dsp`.
+//! filters themselves are tested in `fc-dsp`.
 
-use fp_dsp::kweight::KWeighting;
+use fc_dsp::kweight::KWeighting;
 
 use fp_engine::meter::{MeterInput, MeterReading, MeterState};
 use fp_model::{LoudnessReadout, MeterBallistics, MeterConfig};

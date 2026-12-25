@@ -5,6 +5,11 @@ Line numbers are those of that commit. Third-party code is cited from the
 locked versions (`Cargo.lock`): cpal 0.18.2, dasp_sample 0.11.0, rubato
 5.0.0, symphonia 0.6.1, under `~/.cargo/registry/src/*/`.
 
+Since then `fp-backends`, `fp-decode`, `fp-dsp`, `ramp.rs` and `resample.rs`
+moved to [Fauste Core](https://github.com/sanchezfauste/fauste-core) as
+`fc-backends`, `fc-decode` and `fc-dsp`, with their tests. This page keeps
+the names of its commit.
+
 The probes added for this audit are in
 `crates/fp-engine/tests/it/audio_path_audit.rs` and
 `crates/fp-backends/tests/it/audio_path_audit.rs`. A probe that demonstrates a

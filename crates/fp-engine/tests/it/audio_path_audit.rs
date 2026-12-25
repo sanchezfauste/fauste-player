@@ -23,7 +23,7 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 use assert_no_alloc::assert_no_alloc;
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice, Renderer, SampleFormat};
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice, Renderer, SampleFormat};
 use fp_engine::atomic::AtomicF32;
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_engine::mixer::{BusCommand, Mixer, MixerConfig, MixerRenderer, SlotStorage};
@@ -1023,7 +1023,7 @@ fn a_three_channel_file_downmixes_above_full_scale() {
 fn what_an_exclusive_device_receives_above_full_scale_and_for_nan() {
     let samples = [1.5f32, -1.5, f32::NAN, 1.0];
     let mut bytes = [0u8; 16];
-    fp_backends::exclusive::write_samples(SampleFormat::I24, &samples, &mut bytes);
+    fc_backends::exclusive::write_samples(SampleFormat::I24, &samples, &mut bytes);
     let words: Vec<i32> = bytes
         .chunks(4)
         .map(|b| i32::from_le_bytes(b.try_into().unwrap()))
@@ -1034,14 +1034,14 @@ fn what_an_exclusive_device_receives_above_full_scale_and_for_nan() {
         "I24 clips (saturating), NaN is silence"
     );
     let mut bytes = [0u8; 8];
-    fp_backends::exclusive::write_samples(SampleFormat::I16, &samples, &mut bytes);
+    fc_backends::exclusive::write_samples(SampleFormat::I16, &samples, &mut bytes);
     let words: Vec<i16> = bytes
         .chunks(2)
         .map(|b| i16::from_le_bytes(b.try_into().unwrap()))
         .collect();
     assert_eq!(words, vec![i16::MAX, i16::MIN, 0, i16::MAX]);
     let mut bytes = [0u8; 16];
-    fp_backends::exclusive::write_samples(SampleFormat::F32, &samples, &mut bytes);
+    fc_backends::exclusive::write_samples(SampleFormat::F32, &samples, &mut bytes);
     let floats: Vec<f32> = bytes
         .chunks(4)
         .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
@@ -1093,7 +1093,7 @@ fn the_renderer_the_device_calls_and_the_sample_writer_never_allocate() {
             SampleFormat::I32,
             SampleFormat::F32,
         ] {
-            fp_backends::exclusive::write_samples(format, &out, &mut bytes);
+            fc_backends::exclusive::write_samples(format, &out, &mut bytes);
         }
     });
     assert!(h.commands.push(BusCommand::Detach { slot: 0 }).is_ok());

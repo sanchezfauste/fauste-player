@@ -3,8 +3,8 @@
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::Path;
 
-use fp_decode::FileDecoder;
-use fp_dsp::loudness::{LoudnessMeter, gating_block_frames};
+use fc_decode::FileDecoder;
+use fc_dsp::loudness::{LoudnessMeter, gating_block_frames};
 use fp_model::{
     AnalysisSettings, AudioFormat, LOUDNESS_VERSION, Limits, LoudnessMeasurement, TrackAnalysis,
 };

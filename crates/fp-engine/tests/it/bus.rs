@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use crate::support::capture;
-use fp_backends::{OfflineBackend, OfflineDevice, StreamConfig};
+use fc_backends::{OfflineBackend, OfflineDevice, StreamConfig};
 use fp_engine::atomic::AtomicF32;
 use fp_engine::bus::{Bus, BusHealth, BusKey, BusTiming};
 use fp_engine::mixer::{BusCommand, MixerConfig};
@@ -292,7 +292,7 @@ fn a_failed_reconnection_keeps_the_virtual_clock_running() {
 
 #[test]
 fn a_native_dsd_stream_sends_dsd_silence_before_dsd_mode_reaches_the_mixer() {
-    use fp_backends::dsd::{DsdStream, silence_sample};
+    use fc_backends::dsd::{DsdStream, silence_sample};
     let backend = OfflineBackend::new();
     let device = backend.add_device("dac", 2);
     device.set_exclusive_capable(true);
@@ -630,37 +630,37 @@ fn a_new_timing_applies_at_the_next_supervision() {
 /// An Offline backend whose streams cannot tell what they hold.
 struct Untold(OfflineBackend);
 
-struct UntoldStream(Box<dyn fp_backends::OutputStream>);
+struct UntoldStream(Box<dyn fc_backends::OutputStream>);
 
-impl fp_backends::OutputStream for UntoldStream {
+impl fc_backends::OutputStream for UntoldStream {
     fn config(&self) -> StreamConfig {
         self.0.config()
     }
-    fn sample_format(&self) -> fp_backends::SampleFormat {
+    fn sample_format(&self) -> fc_backends::SampleFormat {
         self.0.sample_format()
     }
 }
 
-impl fp_backends::AudioBackend for Untold {
-    fn id(&self) -> fp_backends::BackendId {
+impl fc_backends::AudioBackend for Untold {
+    fn id(&self) -> fc_backends::BackendId {
         self.0.id()
     }
-    fn availability(&self) -> fp_backends::Availability {
+    fn availability(&self) -> fc_backends::Availability {
         self.0.availability()
     }
-    fn enumerate_devices(&self) -> Result<Vec<fp_backends::DeviceInfo>, fp_backends::BackendError> {
+    fn enumerate_devices(&self) -> Result<Vec<fc_backends::DeviceInfo>, fc_backends::BackendError> {
         self.0.enumerate_devices()
     }
-    fn default_device(&self) -> Option<fp_backends::DeviceId> {
+    fn default_device(&self) -> Option<fc_backends::DeviceId> {
         self.0.default_device()
     }
     fn open_output(
         &self,
-        device: &fp_backends::DeviceId,
+        device: &fc_backends::DeviceId,
         config: StreamConfig,
-        renderer: Box<dyn fp_backends::Renderer>,
-        errors: Arc<dyn fp_backends::StreamErrorSink>,
-    ) -> Result<Box<dyn fp_backends::OutputStream>, fp_backends::BackendError> {
+        renderer: Box<dyn fc_backends::Renderer>,
+        errors: Arc<dyn fc_backends::StreamErrorSink>,
+    ) -> Result<Box<dyn fc_backends::OutputStream>, fc_backends::BackendError> {
         let inner = self.0.open_output(device, config, renderer, errors)?;
         Ok(Box::new(UntoldStream(inner)))
     }

@@ -17,7 +17,7 @@ fp-model.workspace = true
 [target.'cfg(target_os = "android")'.dependencies]
 fp-app = { path = "../fp-app" }
 fp-store.workspace = true
-fp-backends.workspace = true
+fc-backends.workspace = true
 eframe = { workspace = true, features = ["android-game-activity"] }
 winit.workspace = true
 tracing.workspace = true

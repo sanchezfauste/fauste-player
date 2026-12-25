@@ -13,10 +13,10 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice};
 use fp_analysis::analyze_file_cancellable;
 use fp_analysis::analyzer::{AnalyzeFn, Analyzer, LoudnessFn};
 use fp_app::services::{MediaCache, Services};
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice};
 use fp_engine::conductor::{Conductor, ConductorHandle};
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_engine::worker::file_opener;

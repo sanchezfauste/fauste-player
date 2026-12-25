@@ -13,7 +13,7 @@ use egui::accesskit::Role;
 use egui_kittest::kittest::{NodeT, Queryable};
 use std::sync::Arc;
 
-use fp_backends::{AudioBackend, OfflineBackend};
+use fc_backends::{AudioBackend, OfflineBackend};
 use fp_model::{Command, PlayerRoutes, Route};
 use support::{harness, harness_with_backends, state};
 
@@ -577,7 +577,7 @@ fn outputs_built(
     bit_perfect: Vec<fp_model::OutputDevice>,
     cue: &str,
     cartwall: Option<(&str, &str)>,
-    tweak: impl FnOnce(&fp_backends::OfflineDevice, &mut fp_model::AppState),
+    tweak: impl FnOnce(&fc_backends::OfflineDevice, &mut fp_model::AppState),
 ) -> (
     egui_kittest::Harness<'static, fp_app::ui::app::AppUi>,
     Arc<support::Fake>,
@@ -716,7 +716,7 @@ fn outputs_with_null(
     s.config.outputs.backend = configured.map(str::to_owned);
     let backends: Vec<Arc<dyn AudioBackend>> = vec![
         Arc::new(OfflineBackend::new()),
-        Arc::new(fp_backends::NullBackend),
+        Arc::new(fc_backends::NullBackend),
     ];
     let (mut h, _) = harness_with_backends(s, backends);
     h.get_by_label("Settings").click();

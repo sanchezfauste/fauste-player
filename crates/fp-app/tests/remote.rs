@@ -6,8 +6,8 @@ use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use fc_backends::{AudioBackend, OfflineBackend};
 use fp_app::services::MediaCache;
-use fp_backends::{AudioBackend, OfflineBackend};
 use fp_engine::conductor::Conductor;
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_engine::worker::file_opener;

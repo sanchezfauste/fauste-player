@@ -9,8 +9,8 @@ license.workspace = true
 
 [dependencies]
 fp-model.workspace = true
-fp-decode.workspace = true
-fp-dsp.workspace = true
+fc-decode.workspace = true
+fc-dsp.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 tracing.workspace = true

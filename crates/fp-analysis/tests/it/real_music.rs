@@ -9,9 +9,9 @@
 
 use crate::corpus;
 
+use fc_decode::FileDecoder;
 use fp_analysis::analyze_file;
 use fp_analysis::signal::EnvelopeBuilder;
-use fp_decode::FileDecoder;
 use fp_model::{AnalysisSettings, Limits};
 
 #[test]
