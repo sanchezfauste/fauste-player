@@ -1,5 +1,56 @@
 # Changelog
 
+## [0.16.1](https://github.com/sanchezfauste/fauste-player/compare/v0.16.0...v0.16.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **analysis:** keep DSD tags read-only with lofty 0.26 ([89ee11c](https://github.com/sanchezfauste/fauste-player/commit/89ee11c948badc44afbb562591e0fca4bad91d54))
+* **deps:** move off the yanked serde and owned_ttf_parser ([d88e9e0](https://github.com/sanchezfauste/fauste-player/commit/d88e9e0ca38f07ca1619151a8ab04ff12f993577))
+* **deps:** move off the yanked serde and owned_ttf_parser ([12859c8](https://github.com/sanchezfauste/fauste-player/commit/12859c8e541ffd2d75ae35de8292fc7c77dabeac))
+
+
+### Code Refactoring
+
+* take the audio libraries from Fauste Core ([ffcd961](https://github.com/sanchezfauste/fauste-player/commit/ffcd96124bfb29fdc796777f5a320fa9db595a45))
+* take the audio libraries from Fauste Core ([a5e3a54](https://github.com/sanchezfauste/fauste-player/commit/a5e3a5402ceecf7077f22eb297b299ad066c4090))
+
+
+### Documentation
+
+* add Fauste Audio Inspector to the family ([f5f8bcc](https://github.com/sanchezfauste/fauste-player/commit/f5f8bcc1389bc3499f50f3c62062b439b5a7f86c))
+* add Fauste Audio Inspector to the family ([2044879](https://github.com/sanchezfauste/fauste-player/commit/204487936d14308ad438525a887ab187708da46b))
+* link the Fauste family ([34f8f0a](https://github.com/sanchezfauste/fauste-player/commit/34f8f0a74667e6e7580c3316cde91f41a71db691))
+* link the Fauste family ([3e7024d](https://github.com/sanchezfauste/fauste-player/commit/3e7024d2025d4cee9527fc646c2c9ddedcec9969))
+* link the websites of the family from the footer ([bf0856e](https://github.com/sanchezfauste/fauste-player/commit/bf0856e1758457f5e35411d859cd5671c89d9fc8))
+* link the websites of the family from the footer ([cba7714](https://github.com/sanchezfauste/fauste-player/commit/cba77143a8beb52e9cffb0b155d82713661e2cb8))
+* retake screenshots ([13e8e8e](https://github.com/sanchezfauste/fauste-player/commit/13e8e8e10c0e9f2557f4cd409ae31990541187be))
+* retake screenshots ([48fd779](https://github.com/sanchezfauste/fauste-player/commit/48fd77901ff07a35d64b7e02025ec34d2e277a35))
+* retake screenshots ([083b78f](https://github.com/sanchezfauste/fauste-player/commit/083b78ff4a8447ebbe7d2f441b4f3c56fc595100))
+* retake screenshots ([6c77d6f](https://github.com/sanchezfauste/fauste-player/commit/6c77d6f30e36ca69f3f66bb61ad7cbc09464db93))
+* retake the Google Play screenshots ([8d15287](https://github.com/sanchezfauste/fauste-player/commit/8d152878dbceb8fc13ac40dddbb943f24d7da314))
+* retake the Google Play screenshots ([73e86bf](https://github.com/sanchezfauste/fauste-player/commit/73e86bf39a363c5ec7ec8524bb85271de234b9b6))
+* say where the shared code lives ([d76d914](https://github.com/sanchezfauste/fauste-player/commit/d76d9147cd959b4aff0fccf275351c9e3ca96ea5))
+* say where the shared code lives ([b093d4a](https://github.com/sanchezfauste/fauste-player/commit/b093d4a22927ff922ba49f526fbf1e101f4c0c13))
+* **user:** regenerate the guides in the ten languages ([00cb5f8](https://github.com/sanchezfauste/fauste-player/commit/00cb5f81fa82381ef625f0324f198e1dab600913))
+* **user:** regenerate the guides in the ten languages ([a760d11](https://github.com/sanchezfauste/fauste-player/commit/a760d11cf17fbe17c3baab6fe1b93b6d9d889d53))
+
+
+### Build System
+
+* delete old builds from target by themselves ([7d8a07f](https://github.com/sanchezfauste/fauste-player/commit/7d8a07f60a77219aa525487b94846189931abb9f))
+* delete old builds from target by themselves ([7c5f8e9](https://github.com/sanchezfauste/fauste-player/commit/7c5f8e9abeb0e3b4f3c5e7a064eadbf04f381eda))
+* **deps:** Bump lofty from 0.25.5 to 0.26.0 ([a0e61ec](https://github.com/sanchezfauste/fauste-player/commit/a0e61ec6ab72745342233fcbf985dc1473b0cf4f))
+* **deps:** Bump lofty from 0.25.5 to 0.26.0 ([8f31865](https://github.com/sanchezfauste/fauste-player/commit/8f3186568d106719d46515c241069263e05879ec))
+* **deps:** Bump rusqlite from 0.43.0 to 0.44.0 ([57872cc](https://github.com/sanchezfauste/fauste-player/commit/57872cc42784b6a7a2579ba2fbc8308f8ee66583))
+* **deps:** Bump rusqlite from 0.43.0 to 0.44.0 ([98cea2d](https://github.com/sanchezfauste/fauste-player/commit/98cea2d081b3de16ca69139d9c0ef73f76003e8a))
+* **deps:** Bump the cargo-patch group across 1 directory with 4 updates ([8135b91](https://github.com/sanchezfauste/fauste-player/commit/8135b910bbac13dc5058ac9bf4546b1902530311))
+* **deps:** Bump the cargo-patch group across 1 directory with 4 updates ([92a5e51](https://github.com/sanchezfauste/fauste-player/commit/92a5e5150215ebe3f3c98578080cef578aabc43c))
+* **deps:** move to egui 0.38 ([d604b6b](https://github.com/sanchezfauste/fauste-player/commit/d604b6baa0d1c2dc1ff70989c68771839fe21221))
+* **deps:** move to egui 0.38 ([6df31ce](https://github.com/sanchezfauste/fauste-player/commit/6df31ce6a0dbc9ce4f3a21505cb7605f3c555a6e))
+* **deps:** update tokio, imbl, tracing, notify and the SonarQube action ([5d0af48](https://github.com/sanchezfauste/fauste-player/commit/5d0af48ce47cd90efb83c6698e0acfce34ddd69d))
+* **deps:** update tokio, imbl, tracing, notify and the SonarQube action ([a296aa0](https://github.com/sanchezfauste/fauste-player/commit/a296aa018504c443bad77e85bfa4f347cefc5f13))
+
 ## [0.16.0](https://github.com/sanchezfauste/fauste-player/compare/v0.15.0...v0.16.0) (2026-12-08)
 
 
