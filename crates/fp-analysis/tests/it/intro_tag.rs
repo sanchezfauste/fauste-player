@@ -141,8 +141,7 @@ fn an_intro_tag_is_read_from_wavpack_and_monkeys_audio() {
 
     let ape = dir.path().join("a.ape");
     std::fs::copy(
-        Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../fp-decode/tests/fixtures/ape/sine_24s_c2000.ape"),
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ape/sine_24s_c2000.ape"),
         &ape,
     )
     .unwrap();

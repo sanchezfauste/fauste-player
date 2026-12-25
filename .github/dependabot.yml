@@ -33,8 +33,6 @@ updates:
       # (`[patch.crates-io]` in the workspace Cargo.toml). A newer release
       # from crates.io would no longer match the copy, so they are updated by
       # hand together with it (see `vendor/*/VENDORED.md`).
-      - dependency-name: opus-decoder
-      - dependency-name: symphonia-format-mkv
       - dependency-name: eframe
       # A new egui minor version needs the matching eframe, which comes from
       # `vendor/eframe`: the egui crates move with it, by hand (see
@@ -55,9 +53,11 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-major
-      # The patched Matroska reader must match the symphonia version.
-      - dependency-name: symphonia
-      - dependency-name: symphonia-*
+      # Fauste Core: every line of the workspace Cargo.toml that names it
+      # moves to the same release, by hand, the patched Matroska reader too
+      # (see docs/technical/release-process.md).
+      - dependency-name: fc-*
+      - dependency-name: symphonia-format-mkv
       # `midir` (MIDI on Android) still uses jni 0.21, whose API 0.22
       # rewrote: fp-mobile moves with it, not before (two jni versions in
       # the APK otherwise). Patch releases still arrive.

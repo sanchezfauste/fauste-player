@@ -3,7 +3,7 @@
 //! then the DSD settings every device shares.
 
 use egui::Ui;
-use fp_backends::DeviceInfo;
+use fc_backends::DeviceInfo;
 use fp_model::{DsdCaps, DsdDevice, DsdMix, DsdNotOffered, DsdOutput, OutputDevice};
 
 use super::{
@@ -24,7 +24,7 @@ pub(super) fn find<'a>(
         .find(|b| b.id == device.backend)
         .map(|b| b.devices.as_slice())
         .unwrap_or_default();
-    let labels = fp_backends::device_labels(list);
+    let labels = fc_backends::device_labels(list);
     list.iter()
         .zip(labels)
         .find(|(d, _)| d.id.0 == device.device)

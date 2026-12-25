@@ -84,9 +84,9 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
-            echo "FEATURES=fp-backends/pipewire,fp-backends/jack" >> "$GITHUB_ENV"
+            echo "FEATURES=fp-app/pipewire,fp-app/jack" >> "$GITHUB_ENV"
           else
-            echo "FEATURES=fp-backends/jack" >> "$GITHUB_ENV"
+            echo "FEATURES=fp-app/jack" >> "$GITHUB_ENV"
           fi
       - name: Install the pinned toolchain
         if: env.CODE == 'true'

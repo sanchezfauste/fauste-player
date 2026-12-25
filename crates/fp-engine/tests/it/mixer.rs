@@ -10,7 +10,7 @@ use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
 
 use assert_no_alloc::assert_no_alloc;
-use fp_backends::Renderer;
+use fc_backends::Renderer;
 use fp_engine::atomic::AtomicF32;
 use fp_engine::mixer::{
     BusCommand, BusEvent, Mixer, MixerConfig, MixerHandle, MixerRenderer, Retired, SlotStorage,

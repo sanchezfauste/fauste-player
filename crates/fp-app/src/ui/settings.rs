@@ -9,7 +9,7 @@ use std::sync::Arc;
 use crossbeam_channel::{Receiver, Sender};
 use egui::{Align, Color32, Layout, RichText, Sense, Ui, vec2};
 use egui_phosphor::regular as icon;
-use fp_backends::{AudioBackend, Availability, DeviceInfo};
+use fc_backends::{AudioBackend, Availability, DeviceInfo};
 use fp_model::{
     Command, Config, OutputsView, PlayMode, PlayerId, PlayerRoutes, PlaylistId, Route,
     SettingsSection,
@@ -1144,7 +1144,7 @@ fn backend_name(t: &crate::i18n::I18n, id: &str) -> String {
     if id == "null" {
         t.tr("settings-backend-null")
     } else {
-        fp_backends::display_name(id).to_owned()
+        fc_backends::display_name(id).to_owned()
     }
 }
 
@@ -1644,7 +1644,7 @@ fn device_box(
     none_text: &str,
 ) {
     let device = route.map(|r| r.device.clone());
-    let labels = fp_backends::device_labels(devices);
+    let labels = fc_backends::device_labels(devices);
     let shown = device
         .as_ref()
         .map(|d| {

@@ -4,16 +4,16 @@
 
 | Thread | Name | Priority | Owns | May block? |
 |---|---|---|---|---|
-| Device callback, one per open output | set by the backend | real-time (rtkit/SCHED_FIFO on Linux, MMCSS on Windows, time-constraint on macOS, through cpal's `audio_thread_priority`; on cpal's PulseAudio host, which leaves its client thread at normal priority, through `fp-rt-promote`) | nothing: it borrows the bus `Mixer` through `try_lock` | **never** |
-| Real-time helper, one per PulseAudio stream (Linux) | `fp-rt-promote` | normal | the callback's thread ids, handed over once through a one-slot `rtrb` ring | waits (parked) for the first callback, asks rtkit over D-Bus, then ends |
-| Null output, one per open Null device | `fp-null-output` | normal | paces the mixer of a Null bus in real time | sleeps between blocks |
-| Native DSD output, one per open native stream (Linux) | `fp-alsa-dsd` | real-time (`audio_thread_priority`) | an ALSA PCM in a DSD format, and the bus renderer | waits for room in the device buffer with a timeout (at least 20 ms), never in the render |
+| Device callback, one per open output | set by the backend | real-time (rtkit/SCHED_FIFO on Linux, MMCSS on Windows, time-constraint on macOS, through cpal's `audio_thread_priority`; on cpal's PulseAudio host, which leaves its client thread at normal priority, through `fc-rt-promote`) | nothing: it borrows the bus `Mixer` through `try_lock` | **never** |
+| Real-time helper, one per PulseAudio stream (Linux) | `fc-rt-promote` | normal | the callback's thread ids, handed over once through a one-slot `rtrb` ring | waits (parked) for the first callback, asks rtkit over D-Bus, then ends |
+| Null output, one per open Null device | `fc-null-output` | normal | paces the mixer of a Null bus in real time | sleeps between blocks |
+| Native DSD output, one per open native stream (Linux) | `fc-alsa-dsd` | real-time (`audio_thread_priority`) | an ALSA PCM in a DSD format, and the bus renderer | waits for room in the device buffer with a timeout (at least 20 ms), never in the render |
 | Virtual clock, one per lost bus | `fp-virtual-clock` | normal | renders the same mixer at real-time pace while the device is lost | sleeps between blocks |
-| Decode worker, one per player, and one for the cartwall | `fp-player-<id>`, `fp-cartwall` | above normal, not real time (`fp_decode::priority`) | producer halves of the player's sources; decoders and resamplers | file I/O |
+| Decode worker, one per player, and one for the cartwall | `fp-player-<id>`, `fp-cartwall` | above normal, not real time (`fc_decode::priority`) | producer halves of the player's sources; decoders and resamplers | file I/O |
 | Conductor | `fp-conductor` | normal | `AppState`, the `Engine` and all bus bookkeeping | no: it polls with a tick of `tuning.conductor_tick_ms` (5 ms) |
 | Services | `fp-services` | normal | the analyzer handle, the store, the media cache writer | file I/O (saves) |
 | Remote | `fp-remote` | normal | the tokio runtime of the HTTP API, the event publisher (every 50 ms) and the OSC socket; follows `config.remote` every 250 ms | network I/O (async); covers and peaks in `spawn_blocking` |
-| Analysis pool (2) | `fp-analysis-<n>` | low (`fp_decode::priority`) | one job at a time each | file I/O, CPU |
+| Analysis pool (2) | `fp-analysis-<n>` | low (`fc_decode::priority`) | one job at a time each | file I/O, CPU |
 | Helpers | `fp-file-dialog`, `fp-folder-dialog`, `fp-drop-scan`, `fp-device-scan` | normal | native dialogs, folder scans and device enumeration, off the UI thread | yes (by design) |
 | Folder scan (desktop) | `fp-folder-scan` | normal | walks watched folders and answers with the audio files found (`watch::scan::Scanner`), and looks at every watched folder at each retry; the services thread only sends jobs and polls answers | file I/O (an offline share may block it) |
 | Folder watch (desktop) | `fp-folder-watch` | normal | the calls `watch` and `unwatch` of the `FolderWatcher`, so the services thread never touches the file system; requests and results go over channels. A retry sends no new call for a folder while one is unanswered; if the thread ends, every watched folder shows as not followed | file system calls |
@@ -24,7 +24,7 @@
 
 Main spec §2.2: only the device callback is real time. The two other classes
 of thread that do heavy work are tuned with the `thread-priority` crate,
-through `fp_decode::priority::set_current(Priority, role)` called by the thread
+through `fc_decode::priority::set_current(Priority, role)` called by the thread
 itself as its first action:
 
 | Class | Request | Linux | Windows | macOS |
@@ -49,7 +49,7 @@ itself as its first action:
   normal priority. The services thread's saves are short and bursty, and the
   spec's "persistence writes on the background pool" is served by it running
   beside the pool, not inside it.
-- Tests: `fp-decode` (`priority.rs`) reads the thread's nice value from
+- Tests: `fc-decode` (`priority.rs`) reads the thread's nice value from
   `/proc` on Linux; `fp-engine/tests/decoder_priority.rs` checks that decode
   workers ask and that two refusals are one log line; `fp-analysis`
   (`the_pool_runs_at_low_priority`) checks nice 19 inside a job.
@@ -89,7 +89,7 @@ helper. Asking rtkit is D-Bus I/O, so it happens on the helper.
 DSD adds no exception. In DSD mode the mixer copies words and fills with the
 DSD silence word, the DoP encoder (`DopEncoder::encode_in_place`) works in
 place on the block, and the native packing (`pack_native`) writes into a
-buffer the `fp-alsa-dsd` thread allocated before its loop. None allocates,
+buffer the `fc-alsa-dsd` thread allocated before its loop. None allocates,
 locks or logs; DSD sources and switches arrive through `BusCommand`, and
 sources leave through `Retired` as usual.
 

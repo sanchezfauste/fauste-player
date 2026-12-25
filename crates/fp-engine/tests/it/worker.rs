@@ -11,7 +11,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fp_backends::dsd::sample_to_word;
+use fc_backends::dsd::sample_to_word;
 use fp_engine::source::{SourceConsumer, source_pair, source_pair_dsd};
 use fp_engine::worker::{
     LoadOptions, PlayerWorker, SampleSource, SourceKey, SourceOpener, WorkerFailure,

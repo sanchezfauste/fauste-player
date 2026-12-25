@@ -9,7 +9,7 @@ use crossbeam_channel::{Receiver, Sender};
 use egui::{
     Align, Color32, Key, Layout, Rect, RichText, Sense, TextureHandle, Ui, UiBuilder, vec2,
 };
-use fp_backends::AudioBackend;
+use fc_backends::AudioBackend;
 use fp_engine::bus::BusHealth;
 use fp_engine::conductor::Telemetry;
 use fp_model::{
@@ -2289,7 +2289,7 @@ fn platform_label(t: &I18n, state: &AppState) -> String {
     match state.live.audio_system_in_use.as_deref() {
         None => os,
         Some("null") => format!("{os} · {}", t.tr("settings-backend-null")),
-        Some(id) => format!("{os} · {}", fp_backends::display_name(id)),
+        Some(id) => format!("{os} · {}", fc_backends::display_name(id)),
     }
 }
 

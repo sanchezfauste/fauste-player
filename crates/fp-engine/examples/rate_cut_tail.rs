@@ -33,7 +33,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
-use fp_backends::{
+use fc_backends::{
     AudioBackend, Availability, BackendError, BackendId, DeviceId, DeviceInfo, OutputStream,
     Renderer, SampleFormat, StreamConfig, StreamErrorSink,
 };
@@ -129,7 +129,7 @@ impl Renderer for TapRenderer {
         self.inner.render(out, channels);
         let channels = channels.max(1);
         let base = self.counters.rendered.load(Ordering::Relaxed);
-        let silence = fp_backends::dsd::silence_sample();
+        let silence = fc_backends::dsd::silence_sample();
         let quiet = |s: f32| s == 0.0 || (self.dsd && s == silence);
         let mut last = None;
         for (i, frame) in out.chunks(channels).enumerate() {
@@ -156,7 +156,7 @@ struct TapStream {
     /// The inner stream's, read at its open.
     config: StreamConfig,
     format: SampleFormat,
-    dsd: Option<fp_backends::dsd::DsdStream>,
+    dsd: Option<fc_backends::dsd::DsdStream>,
     counters: Arc<Counters>,
     probe: Arc<Probe>,
     proc_dir: PathBuf,
@@ -169,7 +169,7 @@ impl OutputStream for TapStream {
     fn sample_format(&self) -> SampleFormat {
         self.format
     }
-    fn dsd(&self) -> Option<fp_backends::dsd::DsdStream> {
+    fn dsd(&self) -> Option<fc_backends::dsd::DsdStream> {
         self.dsd
     }
     /// What the engine waits for before it closes the stream.
@@ -518,7 +518,7 @@ fn run() -> Fallible<()> {
     let card = std::env::args()
         .nth(1)
         .unwrap_or_else(|| "AUDIO".to_owned());
-    let alsa = fp_backends::system_backends()
+    let alsa = fc_backends::system_backends()
         .into_iter()
         .find(|b| b.id().0 == "alsa")
         .ok_or("no ALSA host")?;

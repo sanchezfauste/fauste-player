@@ -6,12 +6,12 @@
 use std::process::ExitCode;
 use std::time::Duration;
 
+use fc_backends::system_backends;
 use fp_app::i18n::I18n;
 use fp_app::session::AppSession;
 use fp_app::ui::shell::Shell;
 use fp_app::ui::theme;
 use fp_app::{APP_ID, bootstrap, cli, crash, instance, logging};
-use fp_backends::system_backends;
 
 /// How often the running instance looks for playlists handed over.
 const INBOX_INTERVAL: Duration = Duration::from_millis(500);

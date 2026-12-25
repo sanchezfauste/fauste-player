@@ -9,7 +9,7 @@
 //! without a pop. All of this runs on the conductor thread.
 
 use super::*;
-use fp_backends::dsd::DsdStream;
+use fc_backends::dsd::DsdStream;
 use fp_model::{DsdFacts, DsdFallback, DsdMix, DsdOutput, DsdStreamMode, dsd_decision};
 
 /// Where a bus carrying DSD is.

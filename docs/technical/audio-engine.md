@@ -6,7 +6,7 @@ A `Source` (`source.rs`) is one decoded stream of one file, split in two
 halves:
 
 - the **producer**, owned by the player's worker thread. It decodes with
-  `fp-decode`, resamples to the bus rate with rubato (windowed sinc, filter
+  `fc-decode`, resamples to the bus rate with rubato (windowed sinc, filter
   delay removed so timelines stay exact), and pushes interleaved stereo `f32`
   into an `rtrb` ring;
 - the **consumer**, attached to a mixer slot.
@@ -75,13 +75,13 @@ Metering is split across the threads (spec [`2026-09-27-meters-design.md`](../su
   thread, without allocating.
   - The peak: the sample peak, or with `BusShared::true_peak` the largest
     of the four phases of the ITU-R BS.1770-5 Annex 2 interpolator
-    (`truepeak.rs` in [`fp-dsp`](dsp.md), the published coefficients).
+    (`truepeak.rs` in [`fc-dsp`](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/dsp.md), the published coefficients).
   - For programme meters, the peak goes through a two-stage rectifier
     integrator (`BusShared::ppm_tau1_ms`/`ppm_tau2_ms`, fall
     `fall_db_per_sec`), fitted so that 5 kHz bursts meet EBU Tech 3205
     table 2.
   - Sums of squares, rectified sums (for the VU), and K-weighted sums of
-    squares (`kweight.rs` in [`fp-dsp`](dsp.md), the ITU-R BS.1770
+    squares (`kweight.rs` in [`fc-dsp`](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/dsp.md), the ITU-R BS.1770
     filters derived for the bus rate, `BusShared::sample_rate`). Filter
     states are flushed below 1e-20, so silence never runs on subnormal
     numbers.
@@ -148,7 +148,7 @@ Metering is split across the threads (spec [`2026-09-27-meters-design.md`](../su
   The tick colours are the
   `METER_TICK*` and `METER_ALIGNMENT_TICK` constants in `ui/theme.rs`.
 - **Tests** (`tests/it/metering.rs`, `tests/it/mixer.rs`, and
-  `crates/fp-dsp/tests/it/filters.rs` for the filters):
+  `filters.rs` of `fc-dsp` for the filters):
   - the BS.1770 coefficients and the 1 kHz gain at every rate;
   - EBU Tech 3341 cases 1, 2, 9, 11, 12 and 14 (loudness) and 15–23
     (true peak);
@@ -168,7 +168,7 @@ error, or no block asked for by the device for `tuning.watchdog_timeout_ms`
 virtual clock never moves. A virtual-clock thread then renders the same
 mixer into a discard buffer at real-time pace, so countdowns, segues and
 chaining continue. It keeps the same absolute schedule as the Null output
-(`fp_backends::Pacer`, see [backends](backends.md)): a late wake-up renders
+(`fc_backends::Pacer`, see [backends](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/backends.md)): a late wake-up renders
 the blocks it owes, so the lost device's timeline does not fall behind the
 wall clock. A loss the watchdog finds starts that schedule at the end of
 the device's last block, not at the loss: the timeout it waited is made

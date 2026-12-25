@@ -17,10 +17,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fp_backends::dsd::{DsdStream, sample_to_word};
-use fp_backends::exclusive::write_samples;
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice, SampleFormat};
-use fp_decode::{DsdRawReader, FileDecoder};
+use fc_backends::dsd::{DsdStream, sample_to_word};
+use fc_backends::exclusive::write_samples;
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice, SampleFormat};
+use fc_decode::{DsdRawReader, FileDecoder};
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_engine::worker::file_opener;
 use fp_model::{

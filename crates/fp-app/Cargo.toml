@@ -15,9 +15,9 @@ path = "src/main.rs"
 fp-model.workspace = true
 fp-store.workspace = true
 fp-engine.workspace = true
-fp-backends.workspace = true
+fc-backends.workspace = true
 fp-analysis.workspace = true
-fp-decode.workspace = true
+fc-decode.workspace = true
 getrandom.workspace = true
 arc-swap.workspace = true
 crossbeam-channel.workspace = true
@@ -59,10 +59,10 @@ winit = { workspace = true, features = ["wayland-csd-adwaita"] }
 
 [features]
 default = []
-# Audio systems (see crates/fp-backends/Cargo.toml).
-pipewire = ["fp-backends/pipewire"]
-jack = ["fp-backends/jack"]
-asio = ["fp-backends/asio"]
+# Audio systems (see fc-backends in Fauste Core).
+pipewire = ["fc-backends/pipewire"]
+jack = ["fc-backends/jack"]
+asio = ["fc-backends/asio"]
 # Hooks that inject failures, for the integration tests only.
 test-hooks = []
 

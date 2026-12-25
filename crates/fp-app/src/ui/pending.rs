@@ -63,7 +63,7 @@ fn audio_system_label(t: &I18n, backend: Option<&str>) -> String {
     match backend {
         None => t.tr("settings-default-backend"),
         Some("null") => t.tr("settings-backend-null"),
-        Some(id) => fp_backends::display_name(id).to_owned(),
+        Some(id) => fc_backends::display_name(id).to_owned(),
     }
 }
 

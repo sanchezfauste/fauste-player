@@ -14,9 +14,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fp_backends::dsd::{DsdStream, sample_to_word, silence_sample};
-use fp_backends::exclusive::write_samples;
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice, SampleFormat};
+use fc_backends::dsd::{DsdStream, sample_to_word, silence_sample};
+use fc_backends::exclusive::write_samples;
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice, SampleFormat};
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_engine::worker::{dsd_file_opener, file_opener};
 use fp_model::{

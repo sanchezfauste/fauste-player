@@ -85,14 +85,14 @@ paused or pre-listening, or a cart playing or pre-listening.
   and its callback swallows every media button; the notification has no
   buttons.
 - **The default output (MB5).** cpal's AAudio host names its default
-  device `aaudio:-1`, which `device_by_id` cannot find; `fp-backends`
+  device `aaudio:-1`, which `device_by_id` cannot find; `fc-backends`
   opens the default device by that id, so a player without a route sounds
   on the phone's output instead of the Null device.
 - **Outputs (MB5, MB6).** Settings → Audio outputs lists what Android
   reports as outputs, and each player, the cartwall and their Cue routes
   pick from it as on the desktop. Android gives a device a new id each
   time it connects, so the AAudio host lists its outputs under stable ids
-  (`fp_backends::aaudio_ids`): the interface and the type as the module's
+  (`fc_backends::aaudio_ids`): the interface and the type as the module's
   own tokens and cpal's name, percent-escaped and joined with `/`
   (`aaudio:bluetooth/unknown/JBL Flip`). A Bluetooth device with an
   address adds it (`…@XX:XX:XX:XX:AB:CD`; Android hides part of it but

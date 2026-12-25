@@ -12,7 +12,7 @@ use crate::support;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice, StreamErrorKind};
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice, StreamErrorKind};
 use fp_engine::conductor::{Conductor, ConductorHandle, REPORT_WINDOW};
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_model::{AppState, Config, Route};

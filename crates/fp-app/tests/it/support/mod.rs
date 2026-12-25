@@ -144,7 +144,7 @@ pub fn harness_with(
 /// As `harness`, with audio systems for Settings → Audio outputs.
 pub fn harness_with_backends(
     state: AppState,
-    backends: Vec<Arc<dyn fp_backends::AudioBackend>>,
+    backends: Vec<Arc<dyn fc_backends::AudioBackend>>,
 ) -> (Harness<'static, AppUi>, Arc<Fake>) {
     harness_from(state, |ui| ui.with_backends(backends))
 }
