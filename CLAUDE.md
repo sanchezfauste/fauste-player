@@ -57,6 +57,11 @@ Windows, macOS), with an Android app in development on the same core
 11. **Licence.** The project is `GPL-3.0-or-later` plus the attribution term
     in `NOTICE` (section 7(b)): the About window must keep showing the author
     attribution with its link. New crates inherit `license.workspace = true`.
+12. **Shared code** lives in [Fauste Core](https://github.com/sanchezfauste/fauste-core).
+    It enters when two applications use it, or when one uses it and others
+    could reuse it as it is. Look there before writing something general with
+    audio. [Its guide](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/using.md)
+    says how to use it, update it and bring code to it.
 
 ## Commands
 
