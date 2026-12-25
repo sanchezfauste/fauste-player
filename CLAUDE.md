@@ -96,7 +96,8 @@ scripts/site/localized-screenshots.sh <dir> [lang…]  # the same in English and
 scripts/site/compare-screenshots.sh [--fuzz 5] [--threshold 50] [--masks f] [--apply] [--prune] <new-dir> [docs/images]  # which screenshots really changed (the screenshots workflow uses it)
 scripts/package/android.sh <debug|release>     # Android APK (release: also the AAB, signed with FAUSTE_ANDROID_KEY* when set; --self-test; see docs/technical/mobile.md)
 scripts/check-mobile-isolation.sh             # the fp-mobile unsafe exception stays isolated (CI runs it)
-scripts/prune-target.sh [minutes]             # free disk: drop test binaries and caches unused for 60 min
+scripts/prune_target.py                       # free disk: old builds (`pre-push` runs it over 10 GB)
+python3 -m unittest discover -s scripts/tests  # its tests
 cargo test --release -p fp-analysis --test it real_music:: -- --ignored   # real-music corpus (local only)
 cargo test --release -p fp-engine --test it automation_day:: -- --ignored --nocapture   # simulated night and day on air (local; SIM_SEED=<n>)
 cargo run --release -p fp-analysis --example marker_report -- [--set key=value]… [dir]

@@ -33,11 +33,13 @@ The tests of the `fc-…` crates are in
 Dev builds keep only line tables (`debug = "line-tables-only"` for the
 workspace crates, no debug info for dependencies, in `Cargo.toml`): file and
 line stay in backtraces, and a test binary is about 7 MB instead of 540 MB.
-Even so, every change of features or dependencies leaves another copy of each
-test binary in `target/`. `scripts/prune-target.sh [minutes]` (60 by default)
-deletes the test and example executables, and the incremental caches, that no
-build has touched for that long. It keeps libraries and build-script outputs,
-so the next build only relinks.
+Even so, Cargo never deletes what it built before, and `target/` grows by
+gigabytes a day. `scripts/prune_target.py` deletes the executables and
+incremental caches that no build has written for an hour, and all that belongs to crates that no
+build has used for two days. It touches nothing else, and what is missing is
+built again when it is needed. `--minutes` and `--days` change the times.
+
+With the git hooks on, `pre-push` runs it when `target/` is over 10 GB.
 
 Each crate's integration tests are one binary: `tests/it/main.rs` declares
 every test file as a module, and the shared helpers live in
