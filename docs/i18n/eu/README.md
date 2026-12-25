@@ -1,6 +1,6 @@
 # Fauste Player — Erabiltzailearen gida
 
-<div class="ai-notice" role="note">Gida hau AArekin itzuli da ingelesezko gidatik abiatuta (v0.15.0-97-g8b55a070, 8b55a07 commita), eta akatsak izan ditzake. Desberdintasunik badago, ingelesezko bertsioa da baliozkoa. <a href="../index.html" hreflang="en">Irakurri jatorrizkoa ingelesez</a></div>
+<div class="ai-notice" role="note">Gida hau AArekin itzuli da ingelesezko gidatik abiatuta (v0.16.0-44-g7d8a07f6, 7d8a07f commita), eta akatsak izan ditzake. Desberdintasunik badago, ingelesezko bertsioa da baliozkoa. <a href="../index.html" hreflang="en">Irakurri jatorrizkoa ingelesez</a></div>
 
 Fauste Player irrati-estudioetarako emisio-aplikazio (playout) bat da.
 Hainbat **erreproduzitzaile** independente exekutatzen ditu, bata bestearen

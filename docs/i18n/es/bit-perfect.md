@@ -318,8 +318,9 @@ comprobar uno:
    Salidas de audio, Avanzado).
 3. Inicia un cartucho u otro player en el mismo dispositivo, una vez con
    cada ajuste de mezcla, y comprueba el comportamiento descrito arriba.
-4. En Linux, para comprobar el DSD nativo sin la aplicación, ejecuta
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. En Linux, para comprobar el DSD nativo sin la aplicación, ejecuta, en una
+   copia de [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Abre el dispositivo en DSD nativo a DSD64 y reproduce un segundo de
    silencio DSD. Debe pasar, y el convertidor debería engancharse a DSD64.
 5. Con archivos DSD en `test-music/`,

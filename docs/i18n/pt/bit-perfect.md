@@ -311,8 +311,9 @@ verificar um:
    Avançado).
 3. Inicie um cartucho ou outro leitor no mesmo dispositivo, uma vez com cada
    definição de mistura, e verifique o comportamento descrito acima.
-4. No Linux, para verificar o DSD nativo sem a aplicação, execute
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. No Linux, para verificar o DSD nativo sem a aplicação, execute, numa
+   cópia de [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Abre o dispositivo em DSD nativo a DSD64 e toca um segundo de silêncio
    DSD. Tem de passar, e o conversor deve sincronizar em DSD64.
 5. Com ficheiros DSD em `test-music/`, `cargo test --release -p fp-engine --test it dsd_real_music:: -- --ignored`
