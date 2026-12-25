@@ -208,7 +208,7 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar
       - name: SonarQube scan
         if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
 
   release-baseline:
     name: release build and Linux packages on the release image
