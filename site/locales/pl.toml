@@ -9,7 +9,7 @@ english-link = "Przeczytaj oryginał po angielsku"
 
 [source-hash]
 common = "d4080e3e671d2848255cc4caff571e1565669fb8973eb65bfe44b4d6319765dd"
-index = "39e637b9026f3c09c2fb9f4fe0b3069ecfe86eb33cbada86dea4b294e9aeeadd"
+index = "d99bb130436cfea7c71149f5e088609c770caebbfa8474c642af8f5330dec0f6"
 privacy = "30dc8257ee6551a19f08944e2ca64be2ca5584553fafaa01ee67955d9adac83c"
 
 [common]
@@ -70,6 +70,11 @@ getting-started-before = "Instalację, aktualizacje i pierwsze uruchomienie niep
 getting-started-link = "Pierwsze kroki"
 getting-started-after = "."
 footer-guide-languages = "(także w dziesięciu innych językach, przetłumaczony za pomocą AI)"
+family = "Rodzina Fauste"
+family-player = "emisja radiowa"
+family-keys = "keyboard aranżacyjny"
+family-live = "cue dźwiękowe do spektakli na żywo"
+family-core = "wspólne biblioteki audio"
 
 [privacy]
 title = "Polityka prywatności — Fauste Player"
