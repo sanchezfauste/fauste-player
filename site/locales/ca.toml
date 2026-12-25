@@ -9,7 +9,7 @@ english-link = "Llegeix l'original en anglès"
 
 [source-hash]
 common = "d4080e3e671d2848255cc4caff571e1565669fb8973eb65bfe44b4d6319765dd"
-index = "39e637b9026f3c09c2fb9f4fe0b3069ecfe86eb33cbada86dea4b294e9aeeadd"
+index = "d99bb130436cfea7c71149f5e088609c770caebbfa8474c642af8f5330dec0f6"
 privacy = "30dc8257ee6551a19f08944e2ca64be2ca5584553fafaa01ee67955d9adac83c"
 
 [common]
@@ -70,6 +70,11 @@ getting-started-before = "La instal·lació, les actualitzacions i el primer ini
 getting-started-link = "Primers passos"
 getting-started-after = "."
 footer-guide-languages = "(també en deu idiomes més, traduïda amb IA)"
+family = "La família Fauste"
+family-player = "emissió de ràdio"
+family-keys = "un teclat arranjador"
+family-live = "cues de so per a espectacles"
+family-core = "les biblioteques d'àudio que comparteixen"
 
 [privacy]
 title = "Política de privadesa — Fauste Player"
