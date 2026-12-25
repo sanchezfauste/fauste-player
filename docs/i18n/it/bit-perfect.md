@@ -322,8 +322,9 @@ verificarne uno:
 3. Avvia un cart o un altro lettore sullo stesso dispositivo, una volta con
    ciascuna impostazione di mixaggio, e verifica il comportamento descritto
    sopra.
-4. Su Linux, per verificare il DSD nativo senza l'applicazione, esegui
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. Su Linux, per verificare il DSD nativo senza l'applicazione, esegui, in una
+   copia di [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Apre il dispositivo in DSD nativo a DSD64 e riproduce un secondo di
    silenzio DSD. Deve passare, e il convertitore dovrebbe agganciarsi a
    DSD64.

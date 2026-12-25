@@ -313,8 +313,9 @@ uitgeprobeerd. Om er een te controleren:
    Audio-uitgangen, Geavanceerd).
 3. Start een cart of een andere speler op hetzelfde apparaat, één keer met
    elke mixinstelling, en controleer het hierboven beschreven gedrag.
-4. Om native DSD op Linux zonder de applicatie te controleren, voer je uit:
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. Om native DSD op Linux zonder de applicatie te controleren, voer je in
+   een kopie van [Fauste Core](https://github.com/sanchezfauste/fauste-core) uit:
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Het opent het apparaat in native DSD op DSD64 en speelt één seconde
    DSD-stilte. Het moet slagen, en de converter zou op DSD64 moeten
    vergrendelen.

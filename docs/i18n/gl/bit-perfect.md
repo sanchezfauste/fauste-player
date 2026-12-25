@@ -305,8 +305,9 @@ non probou DoP nin DSD nativo nun conversor real. Para comprobar un:
    **Silencio DSD** máis longo (Configuración → Saídas de audio, Avanzado).
 3. Inicia un cartucho ou outro reprodutor no mesmo dispositivo, unha vez con
    cada axuste de mestura, e comproba o comportamento descrito arriba.
-4. En Linux, para comprobar o DSD nativo sen a aplicación, executa
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. En Linux, para comprobar o DSD nativo sen a aplicación, executa, nunha
+   copia de [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Abre o dispositivo en DSD nativo a DSD64 e reproduce un segundo de silencio
    DSD. Debe pasar, e o conversor debería enganchar a DSD64.
 5. Con ficheiros DSD en `test-music/`, `cargo test --release -p fp-engine --test it dsd_real_music:: -- --ignored`

@@ -324,8 +324,10 @@ Bat egiaztatzeko:
 3. Hasi kartutxo bat edo beste erreproduzitzaile bat gailu berean, behin
    nahasketa-ezarpen bakoitzarekin, eta egiaztatu goian deskribatutako
    portaera.
-4. Linuxen, DSD natiboa aplikaziorik gabe egiaztatzeko, exekutatu
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. Linuxen, DSD natiboa aplikaziorik gabe egiaztatzeko, exekutatu,
+   [Fauste Core](https://github.com/sanchezfauste/fauste-core) biltegiaren
+   kopia batean,
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Gailua DSD natiboan irekitzen du DSD64an eta segundo bateko DSD
    isiltasuna jotzen du. Gainditu egin behar du, eta bihurgailua DSD64ra
    sinkronizatu beharko litzateke.

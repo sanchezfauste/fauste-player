@@ -306,8 +306,9 @@ prüfst du einen:
    Erweitert).
 3. Starte ein Cart oder einen anderen Player auf demselben Gerät, einmal mit
    jeder Mischeinstellung, und prüfe das oben beschriebene Verhalten.
-4. Um unter Linux natives DSD ohne die Anwendung zu prüfen, führe
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`
+4. Um unter Linux natives DSD ohne die Anwendung zu prüfen, führe in
+   einer Kopie von [Fauste Core](https://github.com/sanchezfauste/fauste-core)
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`
    aus. Es öffnet das Gerät in nativem DSD bei DSD64 und spielt eine Sekunde
    DSD-Stille. Es muss bestehen, und der Wandler sollte auf DSD64 einrasten.
 5. Mit DSD-Dateien in `test-music/` spielt

@@ -312,8 +312,9 @@ un:
    d'àudio, Avançat).
 3. Inicia un cartutx o un altre reproductor al mateix dispositiu, una vegada
    amb cada ajust de mescla, i comprova el comportament descrit més amunt.
-4. A Linux, per comprovar el DSD natiu sense l'aplicació, executa
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. A Linux, per comprovar el DSD natiu sense l'aplicació, executa, en una
+   còpia de [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Obre el dispositiu en DSD natiu a DSD64 i reprodueix un segon de silenci
    DSD. Ha de passar, i el convertidor hauria d'enganxar-se a DSD64.
 5. Amb fitxers DSD a `test-music/`, `cargo test --release -p fp-engine --test it dsd_real_music:: -- --ignored`

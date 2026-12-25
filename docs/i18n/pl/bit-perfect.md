@@ -312,8 +312,9 @@ Aby sprawdzić jeden:
    Zaawansowane).
 3. Uruchom cart lub inny odtwarzacz na tym samym urządzeniu, raz przy każdym
    ustawieniu miksowania, i sprawdź zachowanie opisane powyżej.
-4. W Linuksie, aby sprawdzić natywne DSD bez aplikacji, uruchom
-   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fp-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
+4. W Linuksie, aby sprawdzić natywne DSD bez aplikacji, uruchom w kopii
+   [Fauste Core](https://github.com/sanchezfauste/fauste-core)
+   `FAUSTE_NATIVE_DSD_DEVICE=alsa:hw:CARD=<card>,DEV=0 cargo test -p fc-backends --test it -- --ignored conformance::native_dsd_on_a_real_device`.
    Otwiera urządzenie w natywnym DSD przy DSD64 i odtwarza sekundę ciszy
    DSD. Test musi przejść, a przetwornik powinien zsynchronizować się na
    DSD64.
