@@ -76,6 +76,13 @@ Use the established terms of radio broadcasting and pro audio (broadcast practic
 | `fp-store` | Persistence (atomic JSON), schema migrations, M3U/M3U8/PLS, cart-page import/export. | `forbid` |
 | `fp-app` | egui UI; produces the `fauste-player` binary. | `forbid` |
 
+> **Amended 2026-12-25.** `fp-backends`, and the later `fp-decode` and
+> `fp-dsp`, moved to [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+> shared with the other Fauste applications, as `fc-backends`, `fc-decode`
+> and `fc-dsp`, with the ramps and the resampler of `fp-engine`. Behaviour
+> does not change. §5 still says what a backend must do; the code and its
+> tests live there.
+
 Dependency direction: `fp-app → fp-engine → {fp-backends, fp-model}`, `fp-app → {fp-store, fp-analysis} → fp-model`. `fp-model` depends on nothing internal. Rust stable, edition 2024.
 
 ### 2.2 Threads

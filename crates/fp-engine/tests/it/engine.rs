@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fp_backends::{AudioBackend, OfflineBackend, OfflineDevice};
+use fc_backends::{AudioBackend, OfflineBackend, OfflineDevice};
 use fp_engine::engine::{Engine, EngineSettings};
 use fp_model::{
     Config, EngineAction, EngineEvent, EntryId, Normalization, NormalizationStatus, PlayerId,
@@ -666,28 +666,28 @@ fn settle_engine(engine: &mut Engine, now: Instant) {
 struct Unavailable;
 
 impl AudioBackend for Unavailable {
-    fn id(&self) -> fp_backends::BackendId {
-        fp_backends::BackendId("jack".into())
+    fn id(&self) -> fc_backends::BackendId {
+        fc_backends::BackendId("jack".into())
     }
-    fn availability(&self) -> fp_backends::Availability {
-        fp_backends::Availability::Unavailable("server not running".into())
+    fn availability(&self) -> fc_backends::Availability {
+        fc_backends::Availability::Unavailable("server not running".into())
     }
-    fn enumerate_devices(&self) -> Result<Vec<fp_backends::DeviceInfo>, fp_backends::BackendError> {
-        Err(fp_backends::BackendError::Unavailable(
+    fn enumerate_devices(&self) -> Result<Vec<fc_backends::DeviceInfo>, fc_backends::BackendError> {
+        Err(fc_backends::BackendError::Unavailable(
             "server not running".into(),
         ))
     }
-    fn default_device(&self) -> Option<fp_backends::DeviceId> {
+    fn default_device(&self) -> Option<fc_backends::DeviceId> {
         None
     }
     fn open_output(
         &self,
-        _: &fp_backends::DeviceId,
-        _: fp_backends::StreamConfig,
-        _: Box<dyn fp_backends::Renderer>,
-        _: Arc<dyn fp_backends::StreamErrorSink>,
-    ) -> Result<Box<dyn fp_backends::OutputStream>, fp_backends::BackendError> {
-        Err(fp_backends::BackendError::Unavailable(
+        _: &fc_backends::DeviceId,
+        _: fc_backends::StreamConfig,
+        _: Box<dyn fc_backends::Renderer>,
+        _: Arc<dyn fc_backends::StreamErrorSink>,
+    ) -> Result<Box<dyn fc_backends::OutputStream>, fc_backends::BackendError> {
+        Err(fc_backends::BackendError::Unavailable(
             "server not running".into(),
         ))
     }

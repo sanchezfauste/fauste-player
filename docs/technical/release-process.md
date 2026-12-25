@@ -64,14 +64,12 @@ and `ci(deps): bump …`, which the commit checks and release-please accept.
   because before 1.0 a minor release may break the API.
 - The GitHub Actions update in one pull request.
 
-Like any pull request they merge once CI is green on every OS. `opus-decoder`,
-`symphonia`, `symphonia-*` (the wildcard includes `symphonia-format-mkv`) are
-ignored: they are replaced by the patched copies in `vendor/`
-(`[patch.crates-io]`), so they are updated by hand together with the copy.
-Ignored crates get no Dependabot security pull requests either; `cargo deny
+Like any pull request they merge once CI is green on every OS. The crates
+of Fauste Core (`fc-*`) and `symphonia-format-mkv`, which comes from it, are
+ignored: they move together, by hand (see [Fauste Core](#fauste-core)). Ignored crates get no Dependabot security pull requests either; `cargo deny
 check` in CI still reports their advisories.
 
-`eframe` is ignored for the same reason (`vendor/eframe`), and so are the
+`eframe` is ignored because `vendor/eframe`, a patched copy, replaces it, and so are the
 minor and major updates of the other egui crates (`egui*`, `epaint`,
 `emath`, `ecolor`, which includes `egui_extras`, `egui_kittest` and
 `egui-phosphor`): a new egui minor version needs the matching eframe, which
@@ -81,6 +79,32 @@ release (see its `VENDORED.md`), raise every egui crate in the workspace
 `Cargo.toml` together, and check the release notes for changes in the look
 (egui 0.38, for example, started to pad and stripe tables, which the theme
 turns off). Their patch releases still arrive in the egui group.
+
+### Fauste Core
+
+The audio output, the decoding and the signal processing come from
+[Fauste Core](https://github.com/sanchezfauste/fauste-core) by release tag, so
+nothing there reaches Fauste Player until its tag is changed here. To
+update:
+
+1. change the tag in **every** line of the workspace `Cargo.toml` that names
+   that repository, the one in `[patch.crates-io]` included;
+2. run `cargo update -p fc-decode` and check that `Cargo.lock` names one
+   version of Fauste Core;
+3. read its changelog, and run the whole suite here.
+
+A bug in those crates is fixed there first, with its test and a release, and
+reaches Fauste Player with the new tag. The commit here says what the
+operator notices (`fix(decode): …`), since Fauste Core's changelog is not in
+these release notes.
+
+To work on both at once, point Cargo to a local copy in
+`.cargo/config.toml`, and do not commit it:
+
+```toml
+[patch."https://github.com/sanchezfauste/fauste-core"]
+fc-decode = { path = "../fauste-core/crates/fc-decode" }
+```
 
 ## How a release happens
 

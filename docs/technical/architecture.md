@@ -6,23 +6,29 @@
 |---|---|---|
 | `fp-model` | Domain types and the **pure** state machine: player rules (spec §3, with the bit-perfect players' hard transitions and locked fader in `bit_perfect`, pre-listen on an on-air output in `cue_on_air`: what sounds there, the confirmation request, the notice), the main window's layout in `layout`: the players' shares, hidden panels, the cartwall's dock and size, the lock (resizable layout spec), cartwall rules (Phase 2 spec P2.3), markers, shortcuts, the track library: `AppState` holds the `library` (one track per file, with a path index; tracks stay when nothing uses them) and `categories` (the category tree in `category`, a flat list in display order), and `library_rules` holds the pure rules for adding, moving, re-kinding and removing tracks and categories (refused whole while something is on air). Commands in, new state and `EngineAction`s out. No I/O, no threads. | — |
 | `fp-store` | Crash-safe persistence: atomic writes, rotating backups, the SQLite database of the library, playlists, carts and session (saved by changed rows, rotating backups, quarantine of corrupt files, numbered migrations) with the one-time import of the JSON documents of earlier versions, versioned and lenient `config.json`; M3U/M3U8/PLS and cart page files | `fp-model` |
-| `fp-decode` | File decoding to interleaved stereo `f32` (downmix per ITU-R BS.775): symphonia, plus DSD, WavPack, Monkey's Audio and Opus backends ([Decoding](decoding.md)) | — |
-| `fp-dsp` | Signal processing shared by the level meters and the analysis: the ITU-R BS.1770 K-weighting, the true-peak interpolator and the gated integrated-loudness meter ([Shared signal processing](dsp.md)). No I/O, no threads. | — |
-| `fp-backends` | The `AudioBackend` trait; `CpalBackend` (ALSA, WASAPI shared, Core Audio), `NullBackend`, `OfflineBackend` | — |
-| `fp-engine` | Real-time mixer, buses with watchdog and virtual clock, per-player decode workers, resampling, the `Engine` and the `Conductor` thread | `fp-model`, `fp-backends`, `fp-decode`, `fp-dsp` |
-| `fp-analysis` | Tags and covers (lofty, image), waveform peaks, automatic markers, the loudness measurement, the analysis cache and the background pool | `fp-model`, `fp-decode`, `fp-dsp` |
+| `fp-engine` | Real-time mixer, buses with watchdog and virtual clock, per-player decode workers, resampling, the `Engine` and the `Conductor` thread | `fp-model`, Fauste Core |
+| `fp-analysis` | Tags and covers (lofty, image), waveform peaks, automatic markers, the loudness measurement, the analysis cache and the background pool | `fp-model`, Fauste Core |
 | `fp-control` | Control surfaces: MIDI parsing, bindings to commands (edge detection, soft takeover, availability), LED feedback, learn, reconnect on request, the diagnostics log, and the MIDI service thread over `midir` (ALSA, CoreMIDI, WinMM) | `fp-model` |
 | `fp-remote` | Remote control over the network: the HTTP/JSON API with SSE events (axum on a tokio current-thread runtime), OSC over UDP (rosc), the security guard and the remote thread; reaches the application through the `RemoteControl` trait ([Remote control API](remote-api.md)) | `fp-model` |
 | `fp-app` | The egui application and the `fauste-player` binary: bootstrap, logging, crash reports, the shared session start-up (`AppSession`), the platform seam (`Platform`), services thread, the `watch` module (watched folders, desktop only: `notify` is not built on Android), UI. On Android it builds without `fp-control`, `fp-remote` and the desktop dialogs | all of the above |
-| `fp-mobile` | The Android library: `android_main`, the IME bridge, the safe area, the Android platform and the JNI calls of the Kotlin shell in `mobile/android` ([Mobile](mobile.md)). Never a dependency of the desktop build | `fp-app`, `fp-model`, `fp-store`, `fp-backends` |
+| `fp-mobile` | The Android library: `android_main`, the IME bridge, the safe area, the Android platform and the JNI calls of the Kotlin shell in `mobile/android` ([Mobile](mobile.md)). Never a dependency of the desktop build | `fp-app`, `fp-model`, `fp-store`, `fc-backends` |
+
+Three more crates come from [Fauste Core](https://github.com/sanchezfauste/fauste-core),
+the libraries that the Fauste applications share, by release tag:
+[`fc-backends`](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/backends.md) (audio output),
+[`fc-decode`](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/decoding.md) (files to stereo
+`f32`) and [`fc-dsp`](https://github.com/sanchezfauste/fauste-core/blob/master/docs/technical/dsp.md) (ramps,
+resampling, K-weighting, true peak and loudness). They know nothing of
+players, carts or sessions. A fix in one of them is made there (see
+[Release process](release-process.md#fauste-core)).
 
 ```
 fp-mobile (Android only) ──► fp-app
-fp-app ──► fp-engine ──► fp-backends
-   │            │  ├────► fp-decode
-   │            │  └────► fp-dsp
+fp-app ──► fp-engine ──► fc-backends
+   │            │  ├────► fc-decode
+   │            │  └────► fc-dsp
    │            └───────► fp-model
-   ├──► fp-analysis ──► fp-decode, fp-dsp, fp-model
+   ├──► fp-analysis ──► fc-decode, fc-dsp, fp-model
    ├──► fp-control ───► fp-model
    ├──► fp-remote ────► fp-model
    └──► fp-store ─────► fp-model
@@ -30,9 +36,9 @@ fp-app ──► fp-engine ──► fp-backends
 
 All crates forbid `unsafe_code` through the workspace lints, except
 `fp-mobile`, which denies it and allows it only at its Android entry
-points (mobile spec §8; checked by `scripts/check-mobile-isolation.sh`). `fp-engine`,
-`fp-backends`, `fp-decode`, `fp-analysis` and `fp-dsp` also deny
-`clippy::indexing_slicing`. No crate may `unwrap`, `expect`
+points (mobile spec §8; checked by `scripts/check-mobile-isolation.sh`). `fp-engine`
+and `fp-analysis` also deny `clippy::indexing_slicing`, as the crates of
+Fauste Core do. No crate may `unwrap`, `expect`
 or `panic` outside tests.
 
 ## Data flow

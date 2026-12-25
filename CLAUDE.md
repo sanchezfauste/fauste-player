@@ -42,8 +42,8 @@ Windows, macOS), with an Android app in development on the same core
      each with `#[allow(unsafe_code)]` and a `// SAFETY:` comment. No other
      crate may depend on it; `scripts/check-mobile-isolation.sh` checks.
    - `unwrap`, `expect` and `panic` are denied outside tests.
-   - `fp-engine`, `fp-backends`, `fp-decode`, `fp-analysis` and `fp-dsp` deny
-     `clippy::indexing_slicing` (use `get`); prefer `get` everywhere.
+   - `fp-engine` and `fp-analysis` deny `clippy::indexing_slicing` (use
+     `get`); prefer `get` everywhere.
    - Test-only hooks go behind the `test-hooks` feature of `fp-app`.
 7. **Behaviour lives in `fp-model`.** Player rules are pure functions
    (`apply`, `on_event`, `plan_for`, `reconcile`), one test per rule in spec
@@ -223,9 +223,7 @@ hand: release-please writes it from the commits.
 |---|---|
 | `crates/fp-model` | State, commands, reducer (rules), config, sessions |
 | `crates/fp-store` | Persistence, backups, migrations, lenient config |
-| `crates/fp-decode` | File decoding (symphonia, DSD, WavPack, Monkey's Audio, Opus) and downmix |
-| `crates/fp-dsp` | K-weighting, true peak, BS.1770 gating: pure signal processing shared by the engine and the analysis |
-| `crates/fp-backends` | `AudioBackend` trait, cpal, Null, Offline |
+| [Fauste Core](https://github.com/sanchezfauste/fauste-core) | `fc-backends` (audio output), `fc-decode` (files to stereo `f32`) and `fc-dsp` (ramps, resampling, K-weighting, true peak, loudness): shared with the other Fauste applications and used by release tag. Change them there, never here; see "Fauste Core" in `docs/technical/release-process.md` |
 | `crates/fp-engine` | Mixer, sources, buses, workers, engine, conductor |
 | `crates/fp-analysis` | Metadata, signal analysis, cache, pool |
 | `crates/fp-control` | MIDI control surfaces: parsing, bindings, soft takeover, LED feedback, learn, the MIDI thread |
@@ -237,9 +235,7 @@ hand: release-please writes it from the commits.
 | `docs/superpowers/plans` | Implementation plans (one per step of a phase) |
 | `docs/user`, `docs/technical` | User and technical documentation. Keep them in sync with behaviour. |
 | `docs/i18n/<lang>`, `docs/book-assets` | The guide's AI translations (regenerated before each release, never in feature PRs; see `docs/technical/release-process.md`) and the language menu and notice script |
-| `vendor/opus-decoder` | A patched copy of `opus-decoder` (a real FFT), used through `[patch.crates-io]`; excluded from the workspace. See its `VENDORED.md` |
-| `vendor/symphonia-format-mkv` | A patched copy of symphonia's Matroska reader (seeking through cues, blocks without duration), used the same way. See its `VENDORED.md` |
-| `vendor/winit` | A patched copy of `winit` 0.30.13 (Android: the event loop ends when the activity is destroyed and a new one may start), used the same way. See its `VENDORED.md` |
+| `vendor/winit` | A patched copy of `winit` 0.30.13 (Android: the event loop ends when the activity is destroyed and a new one may start), used through `[patch.crates-io]`; excluded from the workspace. See its `VENDORED.md` |
 | `vendor/eframe` | A patched copy of `eframe` 0.38.1 (Android: no panic when a suspended activity is destroyed; the swap time and the GL renderer reported to the app), used the same way. See its `VENDORED.md` |
 | `packaging/`, `scripts/package/` | Icons, desktop entry, AppStream, Flatpak, WiX, MSIX and Info.plist, the AUR PKGBUILD template, the Google Play listing (`packaging/android/play`) and the fastlane that uploads it (`packaging/android/fastlane`); the per-format package scripts |
 | `snap/` | The snap recipe (`snapcraft.yaml`, where snapcraft looks for it) |

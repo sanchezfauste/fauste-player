@@ -118,7 +118,7 @@ fn session(app: &AndroidApp) -> Option<&'static AppSession> {
         paths.log_dir.clone(),
         fp_model::Limits::default().max_crash_reports,
     );
-    match AppSession::start(paths, fp_backends::system_backends(), Some(cap)) {
+    match AppSession::start(paths, fc_backends::system_backends(), Some(cap)) {
         Ok(session) => {
             let session = SESSION.get_or_init(|| session);
             // The media list may have come before the session: its

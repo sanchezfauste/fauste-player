@@ -8,7 +8,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 
 use crossbeam_channel::{Receiver, Sender};
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 use fp_model::TrackId;
 
 /// The length `path`'s header declares, in seconds. `None` when the file

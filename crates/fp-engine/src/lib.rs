@@ -11,8 +11,8 @@ pub mod decode;
 pub mod engine;
 pub mod meter;
 pub mod mixer;
-pub mod ramp;
 pub mod reporting;
-pub mod resample;
 pub mod source;
 pub mod worker;
+
+pub use fc_dsp::{ramp, resample};

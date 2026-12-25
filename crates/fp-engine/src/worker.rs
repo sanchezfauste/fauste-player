@@ -11,12 +11,12 @@ use std::thread::JoinHandle;
 use std::time::Duration;
 
 use crossbeam_channel::{Receiver, Sender, TryRecvError};
-use fp_decode::priority::Priority;
+use fc_decode::priority::Priority;
 
 use crate::decode::FileDecoder;
 use crate::resample::{StreamResampler, aligned_preroll};
 use crate::source::SourceProducer;
-use fp_backends::dsd::{DSD_SILENCE, silence_sample, word_to_sample};
+use fc_backends::dsd::{DSD_SILENCE, silence_sample, word_to_sample};
 
 /// Produces interleaved stereo at the bus rate.
 pub trait SampleSource: Send {
@@ -122,7 +122,7 @@ const DSD_QUEUE_MIN: usize = 8_192;
 /// conversion at the same rate for the meters and for a switch to PCM.
 struct DsdFileSource {
     pcm: Box<dyn SampleSource>,
-    raw: fp_decode::DsdRawReader,
+    raw: fc_decode::DsdRawReader,
     /// Bytes read per channel and not yet made into words.
     bytes: Vec<Vec<u8>>,
     pcm_queue: Vec<f32>,
@@ -134,7 +134,7 @@ struct DsdFileSource {
 /// Opener for DSD files: `(path, from_secs, word_rate)`.
 pub fn dsd_file_opener() -> DsdOpener {
     Arc::new(|path, from_secs, word_rate| {
-        let mut raw = fp_decode::DsdRawReader::open(path)?;
+        let mut raw = fc_decode::DsdRawReader::open(path)?;
         if !(1..=2).contains(&raw.channels()) {
             return Err("only mono or stereo DSD goes out unchanged".to_owned());
         }
@@ -410,7 +410,7 @@ fn run(
     // Above normal, never real time (main spec §2.2): the ring buffers must
     // not run dry because the interface or the analysis pool took the
     // processor. A system that refuses leaves the thread at normal priority.
-    fp_decode::priority::set_current(Priority::AboveNormal, "decoder");
+    fc_decode::priority::set_current(Priority::AboveNormal, "decoder");
     let mut jobs: Vec<Job> = Vec::new();
     loop {
         let busy = jobs.iter().any(|j| !j.done && j.producer.free_frames() > 0);

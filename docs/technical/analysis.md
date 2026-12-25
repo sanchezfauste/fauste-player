@@ -172,7 +172,7 @@ Its value is seconds (`12.5`) or `m:ss(.f)`. The model's
 
 The analysis also measures the file's loudness (loudness normalization spec
 N4–N6), in the same decode as the envelope: every decoded block goes to
-`fp_dsp::loudness::LoudnessMeter` too. What is measured is what the players
+`fc_dsp::loudness::LoudnessMeter` too. What is measured is what the players
 play: the stereo downmix `FileDecoder` gives, at the file's own rate, both
 channels weighted 1.0 (ITU-R BS.1770 gated integrated loudness and the true
 peak of both channels). A damaged stretch that ends decoding early is

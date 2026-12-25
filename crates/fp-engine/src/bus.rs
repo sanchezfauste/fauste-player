@@ -15,8 +15,8 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use fp_backends::dsd::{DopEncoder, DsdStream};
-use fp_backends::{
+use fc_backends::dsd::{DopEncoder, DsdStream};
+use fc_backends::{
     AudioBackend, BackendError, DeviceId, OutputStream, Pacer, StreamConfig, StreamErrorSink,
 };
 
@@ -457,7 +457,7 @@ impl Bus {
     }
 
     /// The open stream's sample format, if a device stream is open.
-    pub fn sample_format(&self) -> Option<fp_backends::SampleFormat> {
+    pub fn sample_format(&self) -> Option<fc_backends::SampleFormat> {
         self.stream.as_ref().map(|s| s.sample_format())
     }
 
@@ -544,7 +544,7 @@ impl Bus {
             && match stream {
                 DsdStream::Dop => matches!(
                     self.sample_format(),
-                    Some(fp_backends::SampleFormat::I24 | fp_backends::SampleFormat::I32)
+                    Some(fc_backends::SampleFormat::I24 | fc_backends::SampleFormat::I32)
                 ),
                 DsdStream::Native => self.stream_dsd() == Some(DsdStream::Native),
             }
