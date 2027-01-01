@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.2](https://github.com/sanchezfauste/fauste-player/compare/v0.16.1...v0.16.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** zbus 5.19.3, without a deadlock of its services ([782b944](https://github.com/sanchezfauste/fauste-player/commit/782b9440b9b13e23901d63094ea0311c96f7fa51))
+* **deps:** zbus 5.19.3, without a deadlock of its services ([9a063a9](https://github.com/sanchezfauste/fauste-player/commit/9a063a9d67693dd37024d993ed590ed8e2d2b4f3))
+
 ## [0.16.1](https://github.com/sanchezfauste/fauste-player/compare/v0.16.0...v0.16.1) (2026-12-25)
 
 
